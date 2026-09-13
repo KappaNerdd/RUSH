@@ -37,6 +37,11 @@ blastTimer5 = 60;
 blast13 = false;
 blast14 = false;
 blast15 = false;
+blast16 = false;
+blast17 = false;
+blast18 = false;
+blast19 = false;
+blast20 = false;
 
 moveDownPlayer = false;
 

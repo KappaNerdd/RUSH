@@ -1,7 +1,3 @@
-if !global.ShowGhost {
-	instance_destroy();
-}
-
 repeatGhost = false;
 frame = 0;
 image_blend = c_white;
@@ -23,3 +19,6 @@ if file_exists(ghostFileName) {
 
 alarm_set(0, 2);
 
+if !global.ShowGhost {
+	instance_destroy();
+}

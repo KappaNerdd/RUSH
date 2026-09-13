@@ -647,7 +647,7 @@ function scr_YCollision() { //Didn't feel like renaming this shit
 					if !global.Death && ground {
 						checkSpringB = _ramp;
 						
-						if jump_Key && abs(vel) >= max_Speed {
+						if jump_Key && abs(vel) >= max_Speed / 1.5 {
 							obj_SFXManager.trickPanel = true;
 							checkSpringB = noone;
 							
@@ -724,7 +724,7 @@ function scr_YCollision() { //Didn't feel like renaming this shit
 					}
 				} else if !ground {
 					if checkSpringB != noone {
-						if !playerHurt && abs(vel) >= max_Speed {
+						if !playerHurt && abs(vel) >= max_Speed / 1.5 {
 							#region //Actual Function
 								jumping = true;
 								PlayerSetGround(false);

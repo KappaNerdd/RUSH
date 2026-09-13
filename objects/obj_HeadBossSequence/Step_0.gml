@@ -276,49 +276,105 @@ if doneWave3 && !doneWave4 {
 			if blastingTimer > 120 {
 				if blastingTimer > 292 {
 					if !blast13 {
-						scr_GasterBlaster(384, 216, depth - 1, 2, 30, 0, 15, 25);
-						blastTimer5 = 15;
+						scr_GasterBlaster(384, 216, depth - 1, 2, 30, 0, 10, 25);
+						blastTimer5 = 10;
 						blast13 = true;
 					} else {
 						if !blast14 {
-							scr_GasterBlaster(384, 216, depth - 1, 2, 30, 45, 15, 25);
-							blastTimer5 = 15;
+							scr_GasterBlaster(384, 216, depth - 1, 2, 30, 22.5, 10, 25);
+							blastTimer5 = 10;
 							blast14 = true;
 						} else {
 							if !blast15 {
-								scr_GasterBlaster(384, 216, depth - 1, 40, 2, 0, 15, 25);
-								blastTimer5 = 15;
+								scr_GasterBlaster(384, 216, depth - 1, 2, 30, 45, 10, 25);
+								blastTimer5 = 10;
 								blast15 = true;
 							} else {
-								scr_GasterBlaster(384, 216, depth - 1, 40, 2, 45, 15, 25);
-								blastTimer5 = 15;
-								blast13 = false;
-								blast14 = false;
-								blast15 = false;
+								if !blast16 {
+									scr_GasterBlaster(384, 216, depth - 1, 2, 30, 67.5, 10, 25);
+									blastTimer5 = 10;
+									blast16 = true;
+								} else {
+									if !blast17 {
+										scr_GasterBlaster(384, 216, depth - 1, 40, 2, 0, 10, 25);
+										blastTimer5 = 10;
+										blast17 = true;
+									} else {
+										if !blast18 {
+											scr_GasterBlaster(384, 216, depth - 1, 2, 30, -67.5, 10, 25);
+											blastTimer5 = 10;
+											blast18 = true;
+										} else {
+											if !blast19 {
+												scr_GasterBlaster(384, 216, depth - 1, 2, 30, -45, 10, 25);
+												blastTimer5 = 10;
+												blast19 = true;
+											} else {											
+												scr_GasterBlaster(384, 216, depth - 1, 2, 30, -22.5, 10, 25);
+												blastTimer5 = 10;
+												blast13 = false;
+												blast14 = false;
+												blast15 = false;
+												blast16 = false;
+												blast17 = false;
+												blast18 = false;
+												blast19 = false;
+											}
+										}
+									}
+								}
 							}
 						}
 					}
 				} else {
 					if !blast13 {
-						scr_GasterBlaster(384, 216, depth - 1, 2, 30, 0, 10, 20);
-						blastTimer5 = 10;
+						scr_GasterBlaster(384, 216, depth - 1, 1, 30, 0, 5, 20);
+						blastTimer5 = 5;
 						blast13 = true;
 					} else {
 						if !blast14 {
-							scr_GasterBlaster(384, 216, depth - 1, 2, 30, 45, 10, 20);
-							blastTimer5 = 10;
+							scr_GasterBlaster(384, 216, depth - 1, 1, 30, 22.5, 5, 20);
+							blastTimer5 = 5;
 							blast14 = true;
 						} else {
 							if !blast15 {
-								scr_GasterBlaster(384, 216, depth - 1, 40, 2, 0, 10, 20);
-								blastTimer5 = 10;
+								scr_GasterBlaster(384, 216, depth - 1, 1, 30, 45, 5, 20);
+								blastTimer5 = 5;
 								blast15 = true;
 							} else {
-								scr_GasterBlaster(384, 216, depth - 1, 40, 2, 45, 10, 20);
-								blastTimer5 = 10;
-								blast13 = false;
-								blast14 = false;
-								blast15 = false;
+								if !blast16 {
+									scr_GasterBlaster(384, 216, depth - 1, 1, 30, 67.5, 5, 20);
+									blastTimer5 = 5;
+									blast16 = true;
+								} else {
+									if !blast17 {
+										scr_GasterBlaster(384, 216, depth - 1, 40, 1, 0, 5, 20);
+										blastTimer5 = 5;
+										blast17 = true;
+									} else {
+										if !blast18 {
+											scr_GasterBlaster(384, 216, depth - 1, 1, 30, -67.5, 5, 20);
+											blastTimer5 = 5;
+											blast18 = true;
+										} else {
+											if !blast19 {
+												scr_GasterBlaster(384, 216, depth - 1, 1, 30, -45, 5, 20);
+												blastTimer5 = 5;
+												blast19 = true;
+											} else {											
+												scr_GasterBlaster(384, 216, depth - 1, 1, 30, -22.5, 5, 20);
+												blastTimer5 = 5;
+												blast13 = false;
+												blast14 = false;
+												blast15 = false;
+												blast16 = false;
+												blast17 = false;
+												blast18 = false;
+												blast19 = false;
+											}
+										}
+									}
+								}
 							}
 						}
 					}

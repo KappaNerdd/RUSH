@@ -78,21 +78,11 @@ if can_MoveFULL {
 						}
 					} else {
 						if face_Left {
-							if speedBreak {
-								sprite_index = sprFullSpeedRunLeft;
-								image_speed = 3;
-							} else {
-								sprite_index = sprRunLeft;
-								image_speed = 2.5;
-							}
+							sprite_index = sprFullSpeedRunLeft;
+							image_speed = 2.5;
 						} else {
-							if speedBreak {
-								sprite_index = sprFullSpeedRunRight;
-								image_speed = 3;
-							} else {
-								sprite_index = sprRunRight;
-								image_speed = 2.5;
-							}
+							sprite_index = sprFullSpeedRunRight;
+							image_speed = 2.5;
 						}
 					}
 			   
