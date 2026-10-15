@@ -17,7 +17,6 @@ if is_string(targetSongAsset) {
 			//Add the fadeOutInstance's fade out frames
 			array_push(fadeOutInstTime, endFadeOutTime);
 		
-		
 			//Reset songInstance and songAsset variables
 			songInstance = noone;
 			songAsset = noone;

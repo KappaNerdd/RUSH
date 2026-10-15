@@ -17,7 +17,6 @@ if place_meeting(x, y, obj_Player) && !goal && !global.Death {
 	scr_StopCharControls();
 	
 	obj_Player.enemyComboTimer = 1;
-	
 	obj_Player.speedBreak = false;
 	obj_Player.speedBreakTimer = obj_Player.speedBreakFrames;
 	
@@ -110,10 +109,8 @@ if goal {
 
 if goal && !resultsCreate {
 	if createSoundTimer > 0 {
-		createSoundTimer -= 1;
-	}
-		
-	if createSoundTimer <= 0 {
+		createSoundTimer--;
+	} else {
 		createSoundTimer = createSoundFrames;
 		
 		var _randomX = random_range(sprite_width / 2, -sprite_width / 2);
@@ -126,7 +123,7 @@ if goal && !resultsCreate {
 }
 
 if goal && goalTimer > 0 {
-	goalTimer -= 1;
+	goalTimer--;
 	//obj_SFXManager.rushRingLoop = true;
 	
 	if !audio_is_playing(snd_RushRingLoop) {
@@ -141,12 +138,7 @@ if goalTimer < 0 {
 if goalTimer <= 0 {
 	if image_speed > 0 {
 		image_speed -= 0.02;
-		
-		if global.MIND {
-			iconSprite = global.PlayerSelection[0][28][2];
-		} else {
-			iconSprite = global.PlayerSelection[global.PlayerChar][28][2];
-		}
+		iconSprite = scr_GetOtherChar()[global.PlayerChar].level.goalRingHand;
 	}
 	
 	if image_speed <= 1.175 {
@@ -241,8 +233,13 @@ if goalTimer <= 0 {
 		
 					global.Replay = false;
 					global.PlayerChar = global.SelectedPlayer;
+					global.PartnerChar = global.SelectedPartner;
 					global.PlayerCostume = global.SelectedCostume;
-					global.Girly = global.PlayerSelection[global.SelectedPlayer][0][1];
+					global.PartnerCostume = global.SelectedPartCost;
+					
+					if !scr_GetOtherChar()[global.SelectedPlayer].check.askGirly {
+						global.Girly = scr_GetOtherChar()[global.SelectedPlayer].check.girly;
+					}
 				}
 				
 				with(instance_create_depth(x, y - 1000000, depth, obj_RushTransition)) {
@@ -253,10 +250,8 @@ if goalTimer <= 0 {
 			}
 		
 			if resultsSparklesTimer > 0 {
-				resultsSparklesTimer -= 1;
-			}
-		
-			if resultsSparklesTimer <= 0 {
+				resultsSparklesTimer--;
+			} else {
 				resultsSparklesTimer = 5;
 		
 				var _randomX = random_range(sprite_width / 2, -sprite_width / 2);

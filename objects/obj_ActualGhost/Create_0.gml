@@ -2,8 +2,8 @@ repeatGhost = false;
 frame = 0;
 image_blend = c_white;
 
-var _dir = working_directory + "/ghosts" + string(global.speedStageData[global.SpeedSelected].folder_Name);
-var _recordName = _dir + string(global.speedStageData[global.SpeedSelected].record_File) + ".sav";
+var _dir = working_directory + "/ghosts" + string(scr_SLevelCheck().folder_Name);
+var _recordName = _dir + string(scr_SLevelCheck().record_File) + ".sav";
 
 ghostFileName = _recordName;
 

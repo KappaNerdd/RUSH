@@ -1,5 +1,3 @@
 ///-----Change based on character-----///
-
-scr_GetCharLives();
-
+sprite_index = scr_GetCharLife();
 image_index = global.PlayerCostume;

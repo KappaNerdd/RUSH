@@ -6,9 +6,9 @@ function scr_BPMCreate(_bpm = 120, _frames = 60) {
 }
 
 function scr_BPMStep() {
-	var _musOff = 0.1;
+	var _musOff = 0;	
 	var _currentPos = audio_sound_get_track_position(obj_MusicManager.songInstance) + _musOff;
-	
+
 	global.MainBeat = _currentPos % global.Beat;
 }
 

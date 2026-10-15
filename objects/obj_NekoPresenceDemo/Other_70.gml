@@ -25,7 +25,7 @@ if ev_type == "DiscordReady" {
 		_charCheck = 0;
 	}
 
-	var _charIcon = global.PlayerSelection[global.PlayerChar][27][_charCheck];
+	var _charIcon = scr_GetCharSel()[global.PlayerChar].costume[global.PlayerCostume].discordIcon;
 	
 	if instance_exists(obj_Player) {
 		if !instance_exists(obj_StageTrackerSpeed) && !instance_exists(obj_StageTrackerAction) {
@@ -70,7 +70,7 @@ if ev_type == "DiscordReady" {
 				}
 			} else if room == rm_CharSelectNew {
 				_roomName = "freeplay_CharSelect";
-				_altShit = global.PlayerSelection[global.PlayerChar][0][0];
+				_altShit = scr_GetCharSel()[global.SelectedPlayer].naming.full;
 			}
 		} else {
 			_roomName = "menu_Paused";

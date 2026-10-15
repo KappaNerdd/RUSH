@@ -1,13 +1,3 @@
-scr_GetCharRushBoostIcon();
-
-if !global.MIND && global.PlayerChar != 0 {
-	sprite_index = _charCheck3;
-	colChar = c_black;
-} else {
-	sprite_index = spr_HeadCollectable;
-	colChar = c_white;
-}
-
 if uncollectable {
 	uncollectableTimer--;
 	
@@ -40,7 +30,7 @@ ringYSpeed += grav;
 if place_meeting(x + ringXSpeed, y, obj_Solid) or 
 (terrainLayer == 0 && place_meeting(x + ringXSpeed, y, obj_SolidA)) or 
 (terrainLayer == 1 && place_meeting(x + ringXSpeed, y, obj_SolidB)) {
-	ringXSpeed = -ringXSpeed;
+	ringXSpeed = -(ringXSpeed / 1.1);
 }
 
 if place_meeting(x, y + ringYSpeed, obj_Solid) or 

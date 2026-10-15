@@ -1,4 +1,4 @@
-image_blend = global.fullRGB;
+image_blend = scr_AltRGB("player", "alt");
 
 x += xspd;
 y += yspd;
@@ -9,13 +9,9 @@ if global.SimplifyVFX {
 	sprite_index = spr_PowerOrb;
 }
 
-
-
 if kysTimer > 0 {
-	kysTimer -= 1;
-}
-
-if kysTimer <= 0 {
+	kysTimer--;
+} else {
 	if image_xscale > 0 {
 		image_xscale -= 0.01;
 	}

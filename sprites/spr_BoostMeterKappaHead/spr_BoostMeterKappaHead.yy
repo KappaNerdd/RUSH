@@ -12,11 +12,11 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"5d0ba457-75d6-4bb3-9ea1-0e3977165e15","name":"5d0ba457-75d6-4bb3-9ea1-0e3977165e15","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"27dd6ddb-be2b-4968-8bcd-da42e405a093","name":"27dd6ddb-be2b-4968-8bcd-da42e405a093","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"7709ea7c-db23-4e63-a881-dca0b7c80a94","name":"7709ea7c-db23-4e63-a881-dca0b7c80a94","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"98440242-e7fb-4835-8c0f-817143438b5b","name":"98440242-e7fb-4835-8c0f-817143438b5b","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"35a4a182-69ef-47e4-8dc0-1bf0ca59db69","name":"35a4a182-69ef-47e4-8dc0-1bf0ca59db69","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"98440242-e7fb-4835-8c0f-817143438b5b","name":"98440242-e7fb-4835-8c0f-817143438b5b","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"7709ea7c-db23-4e63-a881-dca0b7c80a94","name":"7709ea7c-db23-4e63-a881-dca0b7c80a94","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"27dd6ddb-be2b-4968-8bcd-da42e405a093","name":"27dd6ddb-be2b-4968-8bcd-da42e405a093","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"5d0ba457-75d6-4bb3-9ea1-0e3977165e15","name":"5d0ba457-75d6-4bb3-9ea1-0e3977165e15","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
@@ -27,7 +27,7 @@
   ],
   "name":"spr_BoostMeterKappaHead",
   "nineSlice":null,
-  "origin":0,
+  "origin":4,
   "parent":{
     "name":"Head",
     "path":"folders/Sprites/HUD/Boost Meter/Head.yy",
@@ -73,26 +73,26 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"5d0ba457-75d6-4bb3-9ea1-0e3977165e15","path":"sprites/spr_BoostMeterKappaHead/spr_BoostMeterKappaHead.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"2e295efd-97ec-42e5-8b2f-b64e55ddba24","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"35a4a182-69ef-47e4-8dc0-1bf0ca59db69","path":"sprites/spr_BoostMeterKappaHead/spr_BoostMeterKappaHead.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"501e1186-7221-49b3-aaf1-a0b7bc908625","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"27dd6ddb-be2b-4968-8bcd-da42e405a093","path":"sprites/spr_BoostMeterKappaHead/spr_BoostMeterKappaHead.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"72842b84-a17c-41af-845d-31c4e278e9d9","IsCreationKey":false,"Key":1.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"98440242-e7fb-4835-8c0f-817143438b5b","path":"sprites/spr_BoostMeterKappaHead/spr_BoostMeterKappaHead.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"50b0b3a7-e270-4742-9f89-b6eeaa19d3ba","IsCreationKey":false,"Key":1.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
                 "0":{"$SpriteFrameKeyframe":"","Id":{"name":"7709ea7c-db23-4e63-a881-dca0b7c80a94","path":"sprites/spr_BoostMeterKappaHead/spr_BoostMeterKappaHead.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"2ec695dc-46ee-40b3-8b68-44528ff0eacb","IsCreationKey":false,"Key":2.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"98440242-e7fb-4835-8c0f-817143438b5b","path":"sprites/spr_BoostMeterKappaHead/spr_BoostMeterKappaHead.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"50b0b3a7-e270-4742-9f89-b6eeaa19d3ba","IsCreationKey":false,"Key":3.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"27dd6ddb-be2b-4968-8bcd-da42e405a093","path":"sprites/spr_BoostMeterKappaHead/spr_BoostMeterKappaHead.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"72842b84-a17c-41af-845d-31c4e278e9d9","IsCreationKey":false,"Key":3.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"35a4a182-69ef-47e4-8dc0-1bf0ca59db69","path":"sprites/spr_BoostMeterKappaHead/spr_BoostMeterKappaHead.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"501e1186-7221-49b3-aaf1-a0b7bc908625","IsCreationKey":false,"Key":4.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"5d0ba457-75d6-4bb3-9ea1-0e3977165e15","path":"sprites/spr_BoostMeterKappaHead/spr_BoostMeterKappaHead.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"2e295efd-97ec-42e5-8b2f-b64e55ddba24","IsCreationKey":false,"Key":4.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,
     "volume":1.0,
-    "xorigin":0,
-    "yorigin":0,
+    "xorigin":7,
+    "yorigin":6,
   },
   "swatchColours":null,
   "swfPrecision":0.5,

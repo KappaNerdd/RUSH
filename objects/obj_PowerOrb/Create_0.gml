@@ -1,4 +1,4 @@
-image_blend = global.fullRGB;
+image_blend = scr_AltRGB("player", "alt");
 
 powers = [
 	[100], //Boost Power 1
@@ -10,8 +10,6 @@ powers = [
 	[50], //50 Rings
 	[1, 5, 10, 20, 50, 100] //Random Rings
 ]
-
-scr_GetCharShitCreate();
 
 randomPower = false;
 randomTimer = 0;

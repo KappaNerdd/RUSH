@@ -33,19 +33,15 @@ function scr_EnemyStep() {
 	//Kys *LowTierGod lightning image*
 	if launched {
 		if launchedTimer > 0 {
-			launchedTimer -= 1;
-		}
-		
-		if launchedTimer <= 0 {
+			launchedTimer--;
+		} else {
 			launched = false;
 		}
 	}
-	
-	if enemyHealth < 0 {
-		enemyHealth = 0;
-	}
-	
+
 	if enemyHealth <= 0 {
+		enemyHealth = 0;
+		
 		if !enemySonicDeath {
 			if !launched {
 				if global.Particles {
@@ -54,36 +50,28 @@ function scr_EnemyStep() {
 				
 				scr_ScreenShake();
 				scr_ControllerRumble();
-					
-				global.PlayerID.enemyCombo++;
 				
-				if global.PlayerID.enemyCombo < 10 {
-					global.PlayerID.enemyComboTimer = global.PlayerID.enemyComboFrames;
-				} else {
-					global.PlayerID.enemyComboTimer = global.PlayerID.enemyComboFrames / 1.5;
-				}
-				
-				obj_EnemyComboCounterSpeed.sizeChange = 1.3;
+				scr_EnemyCombo();
 					
 				if instance_exists(obj_GOALColl) {
 					if !obj_GOALColl.goal {
-						if global.PlayerID.enemyCombo < 4 {
+						if scr_GetEnemyCombo() < 4 {
 							scr_EnergyPlayer(10, charKiller);
 						} else {
-							scr_EnergyPlayer(10 * charKiller.enemyCombo / 4, charKiller);
+							scr_EnergyPlayer(10 * scr_GetEnemyCombo() / 4, charKiller);
 						}
 					}
 				} else {
 					if !global.FreeFall {
-						if global.PlayerID.enemyCombo < 4 {
+						if scr_GetEnemyCombo() < 4 {
 							scr_EnergyPlayer(10, charKiller);
 						} else {
-							scr_EnergyPlayer(10 * charKiller.enemyCombo / 4, charKiller);
+							scr_EnergyPlayer(10 * scr_GetEnemyCombo() / 4, charKiller);
 						}
 					}
 				}
 				
-				scr_GivePoints(100 * global.PlayerID.enemyCombo);
+				scr_GivePoints(100 * scr_GetEnemyCombo());
 				
 				if instance_exists(obj_Timer) {
 					global.EnemyCount++;
@@ -107,7 +95,6 @@ function scr_EnemyStep() {
 			}
 		}
 	}
-	
 	
 	if launched && !killed {
 		killed = true;
@@ -219,7 +206,6 @@ function scr_PlayerToEnemyShit() {
 					} else if megaAttacking {
 						scr_ScreenShake(1, 20, true, false);
 						scr_ControllerRumble(0.25, 20);
-						scr_HitStop(true, 3);
 						
 						scr_DRDamageNumbers(-_tojiList[| i].enemyHealth, _tojiList[| i].x, _tojiList[| i].y);
 						_tojiList[| i].launched = true;
@@ -259,14 +245,48 @@ function scr_EnemySpawn(_health, _type, _damage, _enemy, _sonicDeath) {
 	instance_destroy();
 }
 
+function scr_EnemyCombo(_combo = 1, _time = 300, _size = 1.3) {
+	with(obj_EnemyComboSpeed) {
+		enemyCombo += _combo;
+		
+		if enemyComboTimer + _time < enemyComboFrames {
+			if enemyCombo < 10 {
+				enemyComboTimer += _time;
+			} else {
+				enemyComboTimer += ceil(_time / 1.25);
+			}
+		} else {
+			if enemyCombo < 10 {
+				enemyComboTimer = enemyComboFrames;
+			} else {
+				enemyComboTimer = ceil(enemyComboFrames / 1.5);
+			}
+		}
+		
+		if _combo > 0 {
+			sizeChange = _size;
+		}
+	}
+}
 
-
-
+function scr_EnemyKillCombo() {
+	with(obj_EnemyComboSpeed) {
+		createBonus = true;
+		enemyCombo = 0;
+		enemyComboTimer = 0;
+	}
+}
+	
+function scr_GetEnemyCombo() {
+	with(obj_EnemyComboSpeed) {
+		return enemyCombo;
+	}
+}
 
 //Stop Char Shit
 function scr_StopCharShit() {
 	//All Chars
-	obj_Player.stomping = false
+	/*obj_Player.stomping = false
 	obj_Player.stomped = false;
 	obj_Player.sliding = false;
 	obj_Player.wallJump = false;
@@ -274,16 +294,10 @@ function scr_StopCharShit() {
 	obj_Player.afterWallJump = false;
 	obj_Player.rushTrickScore = 0;
 	
-	obj_TrickScore.trickScore = 0;
-	obj_TrickScore.extraScore = 0;
-	obj_TrickScore.visible = false;
-	obj_TrickScore.comboTimer = 0;
-	
 	//Kappa
 	if instance_exists(obj_KappaHeadSpeed) or instance_exists(obj_KappaSpeed) {
 		obj_Player.airDash = false;
 	}
-	
 	
 	//Sarah
 	if instance_exists(obj_SarahSpeed) {
@@ -294,7 +308,6 @@ function scr_StopCharShit() {
 		obj_Player.omegaStomp = false;
 		obj_Player.omegaStompingTimer = 0;
 	}
-	
 	
 	//Rush
 	if instance_exists(obj_RushSpeed) {
@@ -311,7 +324,6 @@ function scr_StopCharShit() {
 		obj_Player.superPeeloutTimer = 0;
 	}
 	
-	
 	//Ivy
 	if instance_exists(obj_IvySpeed) {
 		obj_Player.shootAir = false;
@@ -319,5 +331,5 @@ function scr_StopCharShit() {
 		obj_Player.hShootWeak = false;
 		obj_Player.hShoot = false;
 		obj_Player.preStomp = false;
-	}
+	}*/
 }

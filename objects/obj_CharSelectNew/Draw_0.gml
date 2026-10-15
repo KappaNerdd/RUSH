@@ -3,25 +3,57 @@ display_set_gui_size(768, 432);
 var _camX = 0;
 var _camY = 0;
 
-//[28][3]
+var _charChecking = global.PlayerSelection;
+var _charChecking1 = global.PlayerSelection;
+var _charChecking2 = global.PlayerSelection;
+var _costumeLength = global.CostumeNum;
+var _playerSel = global.SelectedPlayer;
+var _playerCost = global.SelectedCostume;
+
+if !partner {
+	if global.ExtraPart {
+		_charChecking2 = global.ExtraSelection;
+	}
+	
+	if global.ExtraChar {
+		_charChecking = global.ExtraSelection;
+		_charChecking1 = global.ExtraSelection;
+		_costumeLength = global.ExtraCostNum;
+	}
+} else {
+	if global.ExtraChar {
+		_charChecking1 = global.ExtraSelection;
+	}
+	
+	if global.ExtraPart {
+		_charChecking = global.ExtraSelection;
+		_charChecking2 = global.ExtraSelection;
+		_costumeLength = global.ExtraCostNum;
+	}
+	
+	_playerSel = global.SelectedPartner;
+	_playerCost = global.SelectedCostume;
+}
 
 #region //BG	
 	draw_sprite_ext(sprite_index, image_index, _camX, _camY, image_xscale, image_yscale, 0, global.fullRGB, image_alpha);
 	draw_sprite_ext(sprite_index, image_index, _camX, _camY, image_xscale, image_yscale, 0, c_white, confirmedOpacity * image_alpha);
+	
+	draw_sprite_ext(spr_TextboxSonicRushWhite, image_index, 0, 0, 38.5, 22, 0, c_white, mainMenuAlpha);
 #endregion
 	
 #region //UI
 	#region //Box & Name
-		var _charSel = global.PlayerSelection[global.SelectedPlayer];
-		var _charName = _charSel[0][0];
-		var _charBox = _charSel[6][0];
-		var _charBoxAnim = _charSel[6][1];
+		var _charSel = _charChecking[_playerSel];
+		var _charName = _charSel.naming.full;
+		var _charBox = _charSel.ui.box;
+		var _charBoxAnim = sprite_get_number(_charBox);
 		var _col = c_white;
 		
-		if _charSel[2] {
+		if _charSel.check.locked {
 			_charName = "?????";
 		} else {
-			_charName = _charSel[0][0];
+			_charName = _charSel.naming.full;
 		}
 		
 		if charBoxFrames < _charBoxAnim && !global.SimplifyVFX {
@@ -51,30 +83,46 @@ var _camY = 0;
 		draw_sprite_ext(spr_CharSelectRushBall2, 1, _camX + _x, _camY + 210, otherBallScale + (iconScale / 1.5), otherBallScale + (iconScale / 1.5), -ballAngle, c_white, 1);
 		draw_sprite_ext(spr_CharSelectRushBall2, 1, _camX + _x, _camY + 210, otherBallScale + (iconScale / 1.5), otherBallScale + (iconScale / 1.5), -ballAngle, c_white, confirmedOpacity);
 		
-		if global.PlayerSelection[global.SelectedPlayer][2] {
-			_iconCol = c_black;
+		if !partner {
+			if _charSel.check.locked {
+				_iconCol = c_black;
+			}
+		} else {
+			if _charSel.check.locked {
+				_iconCol = c_black;
+			}
+			
+			if global.SelectedPartner == global.PlayerChar && global.ExtraPart == global.ExtraChar {
+				_iconCol = c_dkgrey;
+			}
 		}
 		
-		draw_sprite_ext(global.PlayerSelection[global.SelectedPlayer][28][3], 0, _camX + _x, _camY + 210, ballScale + iconScale, ballScale + iconScale, iconAngle, _iconCol, 1);
+		draw_sprite_ext(_charChecking[_playerSel].ui.charSelectLogo, 0, _camX + _x, _camY + 210, ballScale + iconScale, ballScale + iconScale, iconAngle, _iconCol, 1);
 	#endregion
 	
 	#region //Characters
-		for(var i = 0; i < array_length(global.PlayerSelection); i++) {
-			var _char = global.PlayerSelection[i];
-			var _actChar = _char[26][0];
+		for(var i = 0; i < array_length(_charChecking); i++) {
+			var _char = _charChecking[i];
+			var _actChar = _char.renders.charSelect.list.idle;
 			var _gap = 700;
 			var _col = c_white;
 			
-			if _char[2] or !global.PlayerSelection[global.SelectedPlayer][4][global.PlayerCostume][0] {
+			if _char.check.locked or _charChecking[_playerSel].costume[_playerCost].locked {
 				_col = c_black;
 			}
 			
-			if _char[1] {
+			if partner {
+				if global.ExtraPart == global.ExtraChar && global.PlayerChar == i {
+					_col = c_dkgrey;
+				}
+			}
+			
+			if _char.check.playable {
 				gpu_set_fog(true, c_white, 0, 0);
-					draw_sprite_ext(_actChar, global.PlayerCostume, _camX + charX + (_gap * i) - 10, _camY + 70 + charY, 0.5, 0.5, 0, _col, 1);
+					draw_sprite_ext(_actChar, _playerCost, _camX + charX + (_gap * i) - 10, _camY + 70 + charY, 0.5, 0.5, 0, _col, 1);
 				gpu_set_fog(false, c_black, 0, 0);
 					
-				draw_sprite_ext(_actChar, global.PlayerCostume, _camX + charX + (_gap * i), _camY + 60 + charY, 0.5, 0.5, 0, _col, 1);
+				draw_sprite_ext(_actChar, _playerCost, _camX + charX + (_gap * i), _camY + 60 + charY, 0.5, 0.5, 0, _col, 1);
 			}
 		}
 	#endregion
@@ -82,26 +130,26 @@ var _camY = 0;
  	#region //Bottom Shit
 		draw_sprite_ext(spr_CharSelectWhiteBar, 0, _camX + 384, _camY + bottomShitY - 120, whiteBarScale, 1, 0, c_white, 1);
 	
-		for(var i = 0; i < array_length(global.PlayerSelection); i++) {
-			var _char = global.PlayerSelection[i];
-			var _col1 = _char[5][0];
-			var _col2 = _char[5][1];
-			var _col3 = _char[5][2];
+		for(var i = 0; i < array_length(_charChecking); i++) {
+			var _char = _charChecking[i];
+			var _col1 = _char.col.main[0];
+			var _col2 = _char.col.main[1];
+			var _col3 = _char.col.main[2];
 			var _col = make_color_rgb(_col1, _col2, _col3);
 			var _alpha = 1;
 			var _lockAnim = 0;
 			var _gap = 120;
 			
-			if global.SelectedPlayer == i {
+			if _playerSel == i {
 				_lockAnim = lockFrames;
 			}
 			
-			if _char[2] && _char[1] {
+			if _char.check.locked && _char.check.playable {
 				_alpha = 0.5;
 				draw_sprite_ext(spr_FreeplayLock, _lockAnim, _camX + whiteBallX + (_gap * i), _camY + bottomShitY - 190, 1, 1, 0, c_white, 1);
 			}
 			
-			if !_char[1] {
+			if _char.check.locked {
 				_col = c_black;
 			}
 			
@@ -120,19 +168,26 @@ var _camY = 0;
 		draw_sprite_ext(spr_CharSelectBottom, 0, _camX, _camY + bottomShitY, 1.47977, 1, 0, global.fullRGB, 1);
 		draw_sprite_ext(spr_CharSelectBottom, 0, _camX, _camY + bottomShitY, 1.47977, 1, 0, c_white, confirmedOpacity);
 		
-		if !global.PlayerSelection[global.PlayerChar][2] && global.PlayerSelection[global.PlayerChar][1] {
-			var _gloChar = global.PlayerSelection[global.SelectedPlayer];
+		if _charChecking[_playerSel].check.playable && !_charChecking[_playerSel].check.locked {
+			var _gloChar = _charChecking[_playerSel];
 			var _colChar = c_white;
-			var _costName = _gloChar[4][global.PlayerCostume][3];
+			var _costName = _gloChar.costume[_playerCost].name;
+			var _logoCol = c_white;
 			
-			if !_gloChar[4][global.PlayerCostume][0] {
+			if _gloChar.costume[_playerCost].locked {
 				_colChar = c_black;
 				_costName = "?????";
 			}
 			
-			draw_sprite_ext(_gloChar[12][0], 0, _camX + 384, _camY + charNameY + bottomShitY - 95, nameScale, nameScale, 0, c_white, 1);
+			if partner {
+				if global.SelectedPartner == global.PlayerChar && global.ExtraPart == global.ExtraChar {
+					_logoCol = c_dkgray;
+				}
+			}
 			
-			draw_sprite_ext(_gloChar[4][global.PlayerCostume][1], charSpriteFrames, _camX + 384, _camY + 240 + (charSpriteX - 30), 1, 1, 0, _colChar, charSpriteAlpha);
+			draw_sprite_ext(_gloChar.ui.charLogo, 0, _camX + 384, _camY + charNameY + bottomShitY - 95, nameScale, nameScale, 0, _logoCol, 1);
+			
+			draw_sprite_ext(_gloChar.costume[_playerCost].idleSpr, charSpriteFrames, _camX + 384, _camY + 240 + (charSpriteX - 30), 1, 1, 0, _colChar, charSpriteAlpha);
 			
 			draw_set_halign(fa_right);
 				draw_text_transformed_color(_camX + 725, _camY + 50 + (charSpriteX - 50), scr_LocalText("cost_Cost") + ": " + scr_LocalText(_costName), 1, 1, 0, c_white, c_white, c_white, c_white, charSpriteAlpha);
@@ -153,32 +208,83 @@ var _camY = 0;
 		draw_sprite_ext(spr_CharSelectArrow, _arrowAnim2, _camX + 214, _camY + bottomShitY - 95, -arrowScale, arrowScale, 0, c_white, 1);
 		draw_sprite_ext(spr_CharSelectArrow, _arrowAnim, _camX + 554, _camY + bottomShitY - 95, arrowScale, arrowScale, 0, c_white, 1);
 		
-		var _iconSprite = global.PlayerSelection[global.PlayerChar][17][0];
-		//var _iconSprite2 = global.PlayerSelection[global.PartnerChar][17][0];
+		var _iconSprite = _charChecking1[global.PlayerChar].hud.life.normal;
+		var _iconSprite2 = _charChecking2[global.PartnerChar].hud.life.normal;
 		var _iconBlack = c_white;
+		var _iconBlack2 = c_white;
 		
-		if global.PlayerSelection[global.PlayerChar][2] or !_gloChar[4][global.PlayerCostume][0] {
-			_iconBlack = c_black;
+		if !partner {
+			if _charChecking1[global.PlayerChar].check.locked 
+			or _charChecking1[global.PlayerChar].costume[global.PlayerCostume].locked {
+				_iconBlack = c_black;
+			}
+		} else {
+			if _charChecking2[global.PartnerChar].check.locked 
+			or _charChecking2[global.PartnerChar].costume[global.PartnerCostume].locked {
+				_iconBlack2 = c_black;
+			}
+			
+			if global.SelectedPartner == global.PlayerChar && global.ExtraPart == global.ExtraChar {
+				_iconBlack2 = c_dkgrey;
+			}
 		}
 		
-		draw_sprite_ext(_iconSprite, global.PlayerCostume, _camX + 715, _camY + bottomShitY - 120, circleScale - 0.35, circleScale - 0.35, 0, _iconBlack, 1);
-		//draw_sprite_ext(_iconSprite2, global.PartnerCostume, _camX + 710, _camY + bottomShitY - 95, circleScale - 0.35, circleScale - 0.35, 0, _iconBlack, 1);
+		var _playerIndex = 0;
+		var _partnerSpr = spr_PlayerCPU;
 		
+		if partner {
+			if global.Player2Con != 13 {
+				_playerIndex = 1;
+				_partnerSpr = spr_Player2;
+			} else {
+				_playerIndex = 2;
+			}
+		}
+		
+		draw_sprite_ext(spr_CharSelectPlayerType, _playerIndex, _camX + 570, _camY - bottomShitY + 582, nameScale - 0.5, nameScale - 0.5, 0, c_white, 1);
+		
+		draw_sprite_ext(spr_Player1, 3, _camX + 35, _camY + bottomShitY - 155, 0.5, 0.5, 0, c_white, 1);
+		draw_sprite_ext(_partnerSpr, 3, _camX + 95, _camY + bottomShitY - 155, 0.5, 0.5, 0, c_white, 1);
+		
+		draw_sprite_ext(_iconSprite, global.PlayerCostume, _camX + 35, _camY + bottomShitY - 95, circleScale - 0.35, circleScale - 0.35, 0, _iconBlack, 1);
+		draw_sprite_ext(_iconSprite2, global.PartnerCostume, _camX + 95, _camY + bottomShitY - 95, circleScale - 0.35, circleScale - 0.35, 0, _iconBlack2, 1);
 	#endregion
-	
 #endregion
 	
 #region //Buttons (Kinda)
 	#region //Confirm
 		var _button = obj_CustomJumpKeySpeed.sprite_index;
-
-		if !global.PlayerSelection[global.SelectedPlayer][2] {
-			draw_sprite_ext(_button, obj_CustomJumpKeySpeed.image_index, _camX + 352, _camY + bottomShitY - 190, 1, 1, 0, c_white, 1);
+		
+		if !partner {
+			if !_charChecking[global.SelectedPlayer].check.locked {
+				draw_sprite_ext(_button, obj_CustomJumpKeySpeed.image_index, _camX + 352, _camY + bottomShitY - 190, 1, 1, 0, c_white, 1);
+			}
+		} else {
+			if !_charChecking[global.SelectedPartner].check.locked {
+				draw_sprite_ext(_button, obj_CustomJumpKeySpeed.image_index, _camX + 352, _camY + bottomShitY - 190, 1, 1, 0, c_white, 1);
+			}
 		}
 	#endregion
 	
+	#region //Extra Chars
+		var _extrasText = "title_Extras";
+		
+		if !partner {
+			if global.ExtraChar {
+				_extrasText = "charSel_Main";
+			}
+		} else {
+			if global.ExtraPart {
+				_extrasText = "charSel_Main";
+			}
+		}
+
+		draw_sprite_ext(_button, obj_CustomAct2KeySpeed.image_index, _camX + 620, _camY + bottomShitY - 95, 1, 1, 0, c_white, 1);
+		draw_text_transformed(_camX + 675, _camY + bottomShitY - 106, scr_LocalText(_extrasText), 0.75, 1, 0);
+	#endregion
+	
 	#region //Costumes
-		var _costumeLength = array_length(global.PlayerSelection[global.SelectedPlayer][4]);
+		var _costumeLength = _costumeLength;
 	
 		if _costumeLength > 1 {
 			var _arrowAnim3 = 0;
@@ -196,116 +302,18 @@ var _camY = 0;
 			
 			draw_set_halign(fa_center);
 			draw_set_valign(fa_middle);
-				draw_text_transformed_color(_camX + 350, _camY + 100, string(global.PlayerCostume + 1), 1 + (iconScale), 1 + (iconScale), 0, c_white, c_white, c_white, c_white, arrowAlpha);
+				if !partner {
+					draw_text_transformed_color(_camX + 350, _camY + 100, string(global.SelectedCostume + 1), 1 + (iconScale), 1 + (iconScale), 0, c_white, c_white, c_white, c_white, arrowAlpha);
+				} else {
+					draw_text_transformed_color(_camX + 350, _camY + 100, string(global.SelectedCostume + 1), 1 + (iconScale), 1 + (iconScale), 0, c_white, c_white, c_white, c_white, arrowAlpha);
+				}
 			draw_set_valign(fa_top);
 			draw_set_halign(fa_left);
 		}
 	#endregion
-	
-	#region //Stats & Moves
-		var _charStat = global.PlayerSelection[global.SelectedPlayer][13];
-		var _questionStat = "??";
-	
-		draw_sprite_ext(spr_SideBarR, 0, _camX - 970 + checkStatsX, _camY, 1, 1, 0, global.fullRGB, 1);
-		draw_sprite_ext(spr_SideBarR, 1, _camX - 970 + checkStatsX, _camY, 1, 1, 0, c_white, 0.1);
-		draw_sprite_ext(spr_SideBarR, 0, _camX - 1450 + checkStatsX, _camY, 1, 1, 0, global.fullRGB, 1);
-		
-		draw_set_halign(fa_right);
-			draw_text_transformed(_camX - 420 + checkStatsX, _camY + 10, scr_LocalText("freeplay_Speed"), 1.4, 1.5, 0);
-		draw_set_halign(fa_left);
-		
-		if checkStats {
-			var _accStat = _charStat[1];
-			var _accText = scr_LocalText("charSel_Acc");
-			
-			var _jumpStat = _charStat[2];
-			var _jumpText = scr_LocalText("charSel_Jump");
-			
-			var _gravStat = _charStat[3];
-			var _gravText = scr_LocalText("charSel_Grav");
-			
-			var _maxStat = _charStat[4];
-			var _maxText = scr_LocalText("charSel_Max");
-			
-			var _breakStat = _charStat[5];
-			var _breakText = scr_LocalText("charSel_Break");
-			
-			var _boostStat = _charStat[6];
-			var _boostText = scr_LocalText("charSel_Boost");
-			
-			if global.PlayerSelection[global.SelectedPlayer][2] {
-				_accStat = 0;
-				_jumpStat = 0;
-				_gravStat = 0;
-				_maxStat = 0;
-				_breakStat = 0;
-				_boostStat = 0;
-			}
-		
-			draw_text_transformed(_camX - 650 + checkStatsX, _camY + 80, scr_LocalText("charSel_Acc") + ": ", 1, 1, 0);
-			draw_sprite_ext(spr_CharSelectSpeedStat, _accStat, _camX - (640 - string_width(_accText)) + checkStatsX, _camY + 80, 1, 1, 0, c_white, 1);
-			
-			draw_text_transformed(_camX - 625 + checkStatsX, _camY + 120, scr_LocalText("charSel_Jump") + ": ", 1, 1, 0);
-			draw_sprite_ext(spr_CharSelectOtherStat, _jumpStat, _camX - (615 - string_width(_jumpText)) + checkStatsX, _camY + 120, 1, 1, 0, c_white, 1);
-			
-			draw_text_transformed(_camX - 600 + checkStatsX, _camY + 160, scr_LocalText("charSel_Grav") + ": ", 1, 1, 0);
-			draw_sprite_ext(spr_CharSelectOtherStat, _gravStat, _camX - (595 - string_width(_gravText)) + checkStatsX, _camY + 160, 1, 1, 0, c_white, 1);
-			
-			draw_text_transformed(_camX - 575 + checkStatsX, _camY + 200, scr_LocalText("charSel_Max") + ": ", 1, 1, 0);
-			draw_sprite_ext(spr_CharSelectSpeedStat, _maxStat, _camX - (563 - string_width(_maxText)) + checkStatsX, _camY + 200, 1, 1, 0, c_white, 1);
-			
-			draw_text_transformed(_camX - 550 + checkStatsX, _camY + 240, scr_LocalText("charSel_Break") + ": ", 1, 1, 0);
-			draw_sprite_ext(spr_CharSelectSpeedStat, _breakStat, _camX - (540 - string_width(_breakText)) + checkStatsX, _camY + 240, 1, 1, 0, c_white, 1);
-			
-			draw_text_transformed(_camX - 525 + checkStatsX, _camY + 280, scr_LocalText("charSel_Boost") + ": ", 1, 1, 0);
-			draw_sprite_ext(spr_CharSelectSpeedStat, _boostStat, _camX - (510 - string_width(_boostText)) + checkStatsX, _camY + 280, 1, 1, 0, c_white, 1);
-		}
-		
-			
-		if checkMoves {
-			//draw_text_transformed(_camX - 660 + checkStatsX, _camY + 50, "UNIVERSAL MOVES", 0.8, 1, 0);
-			//draw_sprite_ext(obj_CustomAct3KeySpeed.sprite_index, obj_CustomAct3KeySpeed.image_index, _camX - 510 + checkStatsX, _camY + 62, 1, 1, 0, c_white, 1);
-			
-			for(var i = 0; i < array_length(charMoveList[global.SelectedPlayer]); i++) {
-				var _gapX = 34;
-				var _gapY = 45;
-				var _text = charMoveList[global.SelectedPlayer][i];
-				var _textWidth = string_width(_text);
-				var _xCheck = _camX - 660 + checkStatsX + (_gapX * i);
-				var _yCheck = _camY + 80 + (_gapY * i);
-				
-				draw_text_transformed(_xCheck, _yCheck, string(_text), 0.8, 1, 0);
-			}
-		}
-		
-		var _charSel = global.PlayerSelection[global.SelectedPlayer];
-		var _charBox = _charSel[6][0];
-				
-		draw_sprite_ext(_charBox, charBoxFrames, _camX + 768 + checkUniversalMovesX, _camY, 15, 15, 0, c_grey, 1);
-		draw_sprite_ext(_charBox, 0, _camX + 768 + checkUniversalMovesX, _camY, 15, 15, 0, c_black, 0.4);
-		draw_sprite_ext(spr_TextboxTrans, 0, _camX + 768 + checkUniversalMovesX, _camY, 15, 15, 0, c_white, 1);
-		
-		for(var i = 0; i < array_length(universalMoves); i++) {
-			var _gapX = 0;
-			var _gapY = 40;
-			
-			if i >= 8 {
-				_gapY = 42;
-			}
-					
-			draw_text_ext_transformed(_camX + 778 + checkUniversalMovesX + (_gapX * i), _camY + 4 + (_gapY * i), string(universalMoves[i]), 15, 625, 0.75, 1, 0);
-		}
-	
-		//draw_sprite_ext(_button, obj_CustomAct2KeySpeed.image_index, _camX + 10, _camY + bottomShitY - 85, 1, 1, 0, c_white, 1);
-		//draw_sprite_ext(spr_CharSelectSpeedStatPre, 0, _camX + 42, _camY + bottomShitY - 110, 1, 1, 0, c_white, 1);
-		
-		draw_sprite_ext(_button, obj_CustomAct4KeySpeed.image_index, _camX + 80, _camY + bottomShitY - 85, 1, 1, 0, c_white, 1);
-		draw_sprite_ext(spr_CharSelectOtherStatPre, 0, _camX + 112, _camY + bottomShitY - 110, 1, 1, 0, c_white, 1);
-	#endregion
 
 	#region //Ask Girly
-		var _charSel2 = global.PlayerSelection[global.SelectedPlayer];
-		var _charBox2 = _charSel2[6][0];
+		var _charBox2 = scr_GetCharSel(false)[global.SelectedPlayer].ui.box;
 		var _cellCol1 = c_white; //Check out my perfect form. It's perfect.
 		var _cellCol2 = c_white; //Check out my super perfect form. It's super perfect.
 		var _setBoxX = 192;

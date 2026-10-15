@@ -405,8 +405,8 @@ if !ultrakilled {
 				scr_BPMCreate(165);
 			}
 			
-			if room == rm_FreeplayNew {
-				set_song_ingame(global.PlayerSelection[global.PlayerChar][20], 60);
+			if room == rm_FreeplayNew or room == rm_FreeplayNewer {
+				set_song_ingame(scr_GetOtherChar()[global.PlayerChar].music.freeplay.main, 60);
 				scr_BPMCreate(160);
 			}
 		}

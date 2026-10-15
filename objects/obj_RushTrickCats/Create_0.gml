@@ -10,14 +10,14 @@ catSpr = 0;
 sprite_index = cats[catSpr];
 image_index = 0;
 image_speed = 0;
-depth = -1;
+depth = -6;
 x = -1000000;
 
 newX = 0;
 newY = 700;
 
 xspd = 0;
-yspd = -23;
+yspd = -22;
 
 grav = 0.5;
 

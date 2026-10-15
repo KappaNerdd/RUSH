@@ -1,7 +1,7 @@
 getCharacterControls();
 scr_ChangeControlSprites();
 scr_SetControl();
-scr_GetCharRushBoostIcon();
+//scr_GetCharRushBoostIcon();
 
 if !done {
 	#region //Animations
@@ -215,14 +215,6 @@ if !done {
 				
 				if choice == 6 {
 					global.Footstep = !global.Footstep;
-				}
-				
-				if choice == 7 {
-					if global.Invincible < 2 {
-						global.Invincible++;
-					} else {
-						global.Invincible = 0;
-					}
 				}
 			}
 		#endregion

@@ -10,8 +10,8 @@
   "name":"obj_RushTrickCats",
   "overriddenProperties":[],
   "parent":{
-    "name":"Rush Trick",
-    "path":"folders/Objects/HUD/General/Rush Trick.yy",
+    "name":"Trick UI",
+    "path":"folders/Objects/HUD/General/Trick UI.yy",
   },
   "parentObjectId":null,
   "persistent":false,

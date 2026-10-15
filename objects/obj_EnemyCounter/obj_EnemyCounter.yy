@@ -10,8 +10,8 @@
   "name":"obj_EnemyCounter",
   "overriddenProperties":[],
   "parent":{
-    "name":"Enemy Counter",
-    "path":"folders/Objects/HUD/General/Enemy Counter.yy",
+    "name":"Misc",
+    "path":"folders/Objects/HUD/General/Misc.yy",
   },
   "parentObjectId":null,
   "persistent":false,

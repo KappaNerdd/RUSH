@@ -1,7 +1,8 @@
-if global.MIND or global.PlayerChar == 0 {
+if global.MIND {
 	sprite_index = spr_CassetteC90Collected;
+	image_blend = scr_AltRGB("player", "alt");
 }
 
-if global.speedStageData[global.SpeedSelected].musicSecret {
+if scr_SLevelCheck().musicSecret {
 	alive = false;
 }

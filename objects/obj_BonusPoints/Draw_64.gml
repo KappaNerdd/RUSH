@@ -1,5 +1,12 @@
 display_set_gui_size(768, 432);
 
+if !global.MIND {
+	sprite_index = scr_GetCharTrinket();
+} else {
+	sprite_index = spr_HeadCollectable;
+	image_blend = scr_AltRGB();
+}
+
 var _arrow = spr_PauseArrow;
 
 if global.MIND or global.PlayerChar == 0 {

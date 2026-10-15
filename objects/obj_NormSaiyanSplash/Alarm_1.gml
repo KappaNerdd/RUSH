@@ -1,1 +1,1 @@
-scr_RoomTrans(obj_RoomTransitionSEGAMenu, rm_SAGE26);
+scr_RoomTrans(obj_RoomTransitionSEGAMenu, rm_NewTitleIntro);

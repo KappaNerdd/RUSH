@@ -29,7 +29,7 @@
   "origin":0,
   "parent":{
     "name":"Xbox",
-    "path":"folders/Sprites/User Interface/Old/Xbox.yy",
+    "path":"folders/Sprites/UI/Old/Xbox.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

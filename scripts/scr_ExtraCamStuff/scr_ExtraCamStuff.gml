@@ -96,3 +96,15 @@ function scr_MoveCam(_type = "", _num = 1) {
 		break;
 	}
 }
+	
+function scr_GetCamObjPosX(_xPos) {
+	var _camX = camera_get_view_x(view_camera[0]);
+
+	return _xPos - _camX;
+}
+
+function scr_GetCamObjPosY(_yPos) {
+	var _camY = camera_get_view_y(view_camera[0]);
+
+	return _yPos - _camY;
+}

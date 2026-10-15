@@ -10,8 +10,8 @@
   "name":"obj_PlayerExtraLives",
   "overriddenProperties":[],
   "parent":{
-    "name":"Extra Life",
-    "path":"folders/Objects/HUD/General/Extra Life.yy",
+    "name":"Old",
+    "path":"folders/Objects/HUD/Old.yy",
   },
   "parentObjectId":null,
   "persistent":false,

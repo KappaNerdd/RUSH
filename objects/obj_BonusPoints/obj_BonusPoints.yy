@@ -9,8 +9,8 @@
   "name":"obj_BonusPoints",
   "overriddenProperties":[],
   "parent":{
-    "name":"Speed",
-    "path":"folders/Objects/HUD/Speed.yy",
+    "name":"Points",
+    "path":"folders/Objects/HUD/General/Points.yy",
   },
   "parentObjectId":null,
   "persistent":false,

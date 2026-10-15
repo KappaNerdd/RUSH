@@ -64,9 +64,11 @@ getCharacterControls();
 		if !storyChosen && !goContinue && !goNewGame {
 			if nerd == 0 {
 				global.PlayerChar = 1;
+				global.PartnerChar = 2;
 				global.Girly = false;
 			} else {
 				global.PlayerChar = 2;
+				global.PartnerChar = 1;
 				global.Girly = true;
 			}
 		}
@@ -299,6 +301,12 @@ if !confirm {
 		if menuChosen {
 			if waitTimer > 0 {
 				waitTimer--;
+				
+				if goFreeplay && waitTimer <= 45 {
+					menuX = lerp(menuX, 900, 0.1);
+					menuY = lerp(menuY, -900, 0.1);
+					backTextAlpha = lerp(backTextAlpha, 0, 0.1);
+				}
 			} else {
 				menuChosen = false;
 				
@@ -319,7 +327,14 @@ if !confirm {
 				}
 				
 				if goFreeplay {
-					scr_RoomTrans(obj_RoomTransitionSEGAMenu, rm_FreeplayNew);
+					//scr_RoomTrans(obj_RoomTransitionSEGAMenu, rm_FreeplayNew);
+					global.BaseX = backTextX;
+					global.BaseScale = extraScale;
+					global.BaseSpikes = srSpikesIndex;
+					menuX = lerp(menuX, 900, 0.1);
+					menuY = lerp(menuY, -900, 0.1);
+					backTextAlpha = lerp(backTextAlpha, 0, 0.1);
+					room_goto(rm_FreeplayNewer);
 				}
 				
 				if goContinue {
@@ -370,6 +385,7 @@ if !confirm {
 				}
 			}
 		} else {
+			backTextAlpha = lerp(backTextAlpha, 1, 0.1);
 			waitTimer = waitFrames;
 		}
 	#endregion

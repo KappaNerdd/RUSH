@@ -14,7 +14,7 @@ if sprayAlpha > 0 {
 }
 
 if distance_to_point(_camX, _camY) < global.CamSafeArea {
-	draw_sprite_ext(sprays[count + 5], 0, setX, setY + _extraY, 1.5, 1.5, 0, c_white, 0.5);
+	draw_sprite_ext(sprays[count][1], 0, setX, setY + _extraY, 1.5, 1.5, 0, c_white, 0.5);
 	
 	if doneTimer > 0 {
 		scr_Outline();

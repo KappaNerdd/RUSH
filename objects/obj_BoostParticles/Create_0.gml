@@ -9,13 +9,6 @@ scaleRandom = random_range(0.1, 1);
 image_xscale = scaleRandom;
 image_yscale = scaleRandom;
 
-
 depth = obj_Player.depth + 2;
 
-
 yspd = random_range(-0.1, -4);
-
-
-scr_GetCharBoostIcon();
-
-sprite_index = iconSprite;

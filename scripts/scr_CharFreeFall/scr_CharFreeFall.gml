@@ -440,7 +440,7 @@ function scr_FreeFallControl() {
 	if enemyComboTimer > 0 {
 		enemyComboTimer--;
 	} else {
-		with(obj_EnemyComboCounterSpeed) {
+		with(obj_EnemyComboSpeed) {
 			if !createBonus {
 				createBonus = true;
 				scr_BonusPoints((500 * other.enemyCombo) * mult);

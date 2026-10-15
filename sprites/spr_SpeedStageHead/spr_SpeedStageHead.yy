@@ -28,7 +28,7 @@
   "origin":0,
   "parent":{
     "name":"Head",
-    "path":"folders/Sprites/Level Cards/Head.yy",
+    "path":"folders/Sprites/Freeplay/Names/Choices/Head.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

@@ -36,6 +36,8 @@ otherBaseTextX = -384;
 
 srSpikesIndex = 0;
 
+backTextAlpha = 1;
+
 menuX = 250;
 menuY = -200;
 

@@ -23,7 +23,8 @@ display_set_gui_size(768, 432);
 		//draw_sprite_ext(_charSprite, global.PlayerCostume, _charX2, _charY2, 0.5, 0.5, charAngle, c_black, 1);
 	gpu_set_fog(false, c_black, 0, 1);
 		
-	draw_sprite_ext(_charSprite, global.PlayerCostume, _charX, _charY, 0.5, 0.5, charAngle, c_white, 1);
+	draw_sprite_ext(scr_GetCharFreeplay(), global.PlayerCostume, _charX, _charY, 0.5, 0.5, charAngle, c_white, 1);
+	draw_sprite_ext(scr_GetCharFreeplay("idle", global.PartnerChar), global.PartnerCostume, _charX - 200, _charY, 0.5, 0.5, charAngle, c_white, 1);
 #endregion
 
 #region //Top 'n' Bottom
@@ -32,10 +33,10 @@ display_set_gui_size(768, 432);
 		draw_sprite_ext(spr_CharSelectBottom, 0, 0, 500 + bottomY, 1.5, 1, 0, global.fullRGB, 1);
 	}
 	
-	var _charSel = global.PlayerSelection[global.PlayerChar];
-	var _charName = _charSel[0][0];
-	var _charBox = _charSel[6][0];
-	var _charBoxAnim = _charSel[6][1];
+	var _charSel = scr_GetCharSel()[global.PlayerChar];
+	var _charName = _charSel.naming.full;
+	var _charBox = _charSel.ui.box;
+	var _charBoxAnim = sprite_get_number(_charBox);
 	var _col = c_white;
 		
 	if charBoxFrames < _charBoxAnim && !global.SimplifyVFX {
@@ -63,7 +64,7 @@ display_set_gui_size(768, 432);
 	draw_set_halign(fa_left);
 	
 	
-	var _stage = global.speedStageData[chosenSpeed];
+	var _stage = global.speedStageData[global.S_StageSelected][chosenSpeed];
 	var _textCol = global.fullRGB;
 		
 	if actionStage {
@@ -107,12 +108,12 @@ display_set_gui_size(768, 432);
 		}
 	}
 	
-	draw_sprite_ext(global.PlayerSelection[global.PlayerChar][6][2], 0, -15 + srSpikesX + _bigX + _extraX, 130 + (cursorY), 1, 1, 0, c_white, 1);
+	draw_sprite_ext(scr_GetCharSel()[global.PlayerChar].ui.cursor, 0, -15 + srSpikesX + _bigX + _extraX, 130 + (cursorY), 1, 1, 0, c_white, 1);
 #endregion
 
 #region //Levels (Speed)
-	for(var s = 0; s < array_length(global.speedStageData); s++) {
-		var _speedStages = global.speedStageData[s];
+	for(var s = 1; s < array_length(global.speedStageData[global.S_StageSelected]); s++) {
+		var _speedStages = global.speedStageData[global.S_StageSelected][s];
 		var _gapX = 125;
 		var _selCol = c_grey;
 		var _levelCol = c_white;
@@ -163,7 +164,7 @@ display_set_gui_size(768, 432);
 
 #region //Level Info
 	var _textCol2 = c_white;
-	var _levelDesc = global.speedStageData[chosenSpeed];
+	var _levelDesc = global.speedStageData[global.S_StageSelected][chosenSpeed];
 	var _plusUltra = 0;
 	var _boxCol = c_white;
 	
@@ -171,7 +172,7 @@ display_set_gui_size(768, 432);
 		_plusUltra = 7;
 	}
 
-	var _animCheck = 60
+	var _animCheck = 60;
 
 	if _levelDesc.mind {
 		_animCheck = 3;
@@ -232,7 +233,6 @@ display_set_gui_size(768, 432);
 				
 				_fog = false;
 			}
-	
 	
 			draw_sprite_ext(_sprite, mindFrames, 212 + _levelWidth + (_sprayGap * i), 108, 1, 1, 0, c_black, chosenTextAlpha);
 	
@@ -398,9 +398,9 @@ display_set_gui_size(768, 432);
 				var _replayCol = c_grey;
 				var _replayText = scr_LocalText("results_ReplayText");
 				var _replayBut = obj_CustomAct2KeySpeed.image_index;
-				var _dir = working_directory + "/replay" + string(global.speedStageData[global.SpeedSelected].folder_Name);
+				var _dir = working_directory + "/replay" + string(global.speedStageData[global.S_StageSelected][global.SpeedSelected].folder_Name);
 			
-				if file_exists(_dir + string(global.speedStageData[global.SpeedSelected].record_File) + "Replay.sav") && file_exists(_dir + "Char" + string(global.speedStageData[global.SpeedSelected].record_File) + "Replay.sav") {
+				if file_exists(_dir + string(global.speedStageData[global.S_StageSelected][global.SpeedSelected].record_File) + "Replay.sav") && file_exists(_dir + "Char" + string(global.speedStageData[global.S_StageSelected][global.SpeedSelected].record_File) + "Replay.sav") {
 					_replayCol = c_white;
 				}
 				

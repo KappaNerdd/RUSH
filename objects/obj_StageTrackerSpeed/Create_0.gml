@@ -7,10 +7,9 @@ rankF_Time = 300;
 
 totalSeconds = 0;
 
-if !global.FreeFall {
-	global.Secrets = global.speedStageData[global.SpeedSelected].jsrSecrets;
-	global.MusicSecret = global.speedStageData[global.SpeedSelected].musicSecret;
+instance_create_depth(x, y, depth, obj_NewHealthHUD);
 
+if !global.FreeFall {
 	global.PRank = true;
 	global.StarterHealth = global.Health;
 
@@ -45,9 +44,9 @@ if !global.FreeFall {
 
 	if global.Jukebox == 0 {
 		if !global.Girly {
-			playTrack = global.speedStageData[global.SpeedSelected].musicTrack;
+			playTrack = global.speedStageData[global.S_StageSelected][global.SpeedSelected].musicTrack;
 		} else {
-			playTrack = global.speedStageData[global.SpeedSelected].musicTrackGirly;
+			playTrack = global.speedStageData[global.S_StageSelected][global.SpeedSelected].musicTrackGirly;
 		}
 	
 		set_song_ingame(playTrack);
@@ -57,7 +56,7 @@ if !global.FreeFall {
 		set_song_ingame(global.CustTrack);
 	}
 
-	scr_CreateSpeedHUD();
+	//scr_CreateSpeedHUD();
 	instance_create_depth(x, y, depth, obj_CameraSpeed);
 	scr_SetCamFollow(global.PlayerID);
 }

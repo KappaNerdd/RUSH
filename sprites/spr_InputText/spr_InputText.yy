@@ -35,7 +35,7 @@
   "origin":4,
   "parent":{
     "name":"Base",
-    "path":"folders/Sprites/User Interface/Input Display/Base.yy",
+    "path":"folders/Sprites/UI/Input Display/Base.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

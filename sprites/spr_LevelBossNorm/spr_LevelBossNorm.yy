@@ -12,21 +12,21 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"67918cee-73dd-4ef2-a399-0eedd13a5467","name":"67918cee-73dd-4ef2-a399-0eedd13a5467","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"bb328d66-77a8-4a42-84a1-d2dc5986cf9f","name":"bb328d66-77a8-4a42-84a1-d2dc5986cf9f","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":20,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"012d3df5-1427-439c-8423-8a7a76b49f8e","blendMode":0,"displayName":"default","isLocked":false,"name":"012d3df5-1427-439c-8423-8a7a76b49f8e","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"950f7cee-4d31-400b-b565-6d8f58f03d44","blendMode":0,"displayName":"default","isLocked":false,"name":"950f7cee-4d31-400b-b565-6d8f58f03d44","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_LevelBossNorm",
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"English",
-    "path":"folders/Sprites/Results Screen/Misc/Normal/English.yy",
+    "name":"Normal",
+    "path":"folders/Sprites/Freeplay/Names/Levels/Normal.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",
@@ -71,8 +71,8 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"67918cee-73dd-4ef2-a399-0eedd13a5467","path":"sprites/spr_LevelBossNorm/spr_LevelBossNorm.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"29186dd7-5304-4dfc-a0bd-3722838b2c0a","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"bb328d66-77a8-4a42-84a1-d2dc5986cf9f","path":"sprites/spr_LevelBossNorm/spr_LevelBossNorm.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"9a99434b-c015-4aa6-8056-4b0312cba811","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,

@@ -100,7 +100,7 @@ function scr_BasicVariablesSpeedCreate() {
 		image_index = 0;
 		mask_index = idle_Mask;
 	#endregion
-
+	
 	#region //Angles
 		scr_AngleShitCreate();
 	#endregion
@@ -802,77 +802,130 @@ function scr_GeneralAnimationsSpeed() {
 	#endregion
 		
 	#region //Tricking
-		if (afterRailJump or rampRing) && !rushTrick && !rushTrickFinish && !trick && !upTrick && !rightTrick && !leftTrick && !backTrick && !altTrick {
-			if rainbowLaunch {
-				if !leftFacer {
-					sprite_index = sprRailJump;
-				} else {
-					if !face_Left {
-						sprite_index = sprRailJumpRight;
+		#region //Not Tricking
+			if rampRing && !rushTrick && !rushTrickFinish && !trick && !upTrick && !rightTrick && !leftTrick && !backTrick && !altTrick {
+				if rainbowLaunch {
+					if !leftFacer {
+						sprite_index = sprRailJump;
 					} else {
-						sprite_index = sprRailJumpLeft;
+						if !face_Left {
+							sprite_index = sprRailJumpRight;
+						} else {
+							sprite_index = sprRailJumpLeft;
+						}
 					}
+					
+					if !leftFacer {
+						image_speed = 1.5;
+					} else {
+						if face_Left {
+							image_speed = -1.5;
+						} else {
+							image_speed = 1.5;
+						}
+					}
+				} else {
+					if upLaunch {
+						if !leftFacer {
+							sprite_index = sprUpLaunch;
+						} else {
+							if face_Left {
+								sprite_index = sprUpLaunchLeft;
+							} else {
+								sprite_index = sprUpLaunchRight;
+							}
+						}
+					
+						if yspd < 0 {
+							if floor(image_index) >= 2 {
+								image_index = 0;
+							}
+						} else {
+							if floor(image_index) == image_number - 1 {
+								image_index = image_number - 3;
+							}
+						}
+					}
+				
+					if sideLaunch {
+						if !leftFacer {
+							sprite_index = sprSideLaunch;
+						} else {
+							if face_Left {
+								sprite_index = sprSideLaunchLeft;
+							} else {
+								sprite_index = sprSideLaunchRight;
+							}
+						}
+					
+						if yspd <= 0 {
+							if floor(image_index) >= 2 {
+								image_index = 0;
+							}
+						} else {
+							if floor(image_index) == image_number - 1 {
+								image_index = image_number - 3;
+							}
+						}
+					}
+				
+					image_speed = 1;
 				}
 					
+				mask_index = idle_Mask;
+			}
+		#endregion
+		
+		#region //Pre-Tricking
+			if preTrickTimer > 0 {
 				if !leftFacer {
-					image_speed = 1.5;
-				} else {
-					if face_Left {
-						image_speed = -1.5;
-					} else {
-						image_speed = 1.5;
+					if rightTrick or leftTrick or backTrick {
+						sprite_index = sprTrickSidePre;
+					} else if upTrick {
+						sprite_index = sprTrickUpPre;
 					}
+				} else {
+					if rightTrick or backTrick {
+						sprite_index = sprTrickRightPre;
+					} else if leftTrick or backTrick {
+						sprite_index = sprTrickLeftPre;
+					} else if upTrick {
+						if !face_Left {
+							sprite_index = sprTrickUpPreRight;
+						} else {
+							sprite_index = sprTrickUpPreLeft;
+						}
+					}
+				}
+			}
+		#endregion
+		
+		#region //Actually Tricking
+			if leftFacer {
+				if face_Left {
+					trickSprs = [sprTrick1Left, sprTrick2Left, sprTrick3Left, sprTrick3FinLeft];
+				} else {
+					trickSprs = [sprTrick1Right, sprTrick2Right, sprTrick3Right, sprTrick3FinRight];
 				}
 			} else {
-				if upLaunch {
-					if !leftFacer {
-						sprite_index = sprUpLaunch;
-					} else {
-						if face_Left {
-							sprite_index = sprUpLaunchLeft;
-						} else {
-							sprite_index = sprUpLaunchRight;
-						}
-					}
-					
-					if yspd < 0 {
-						if floor(image_index) >= 2 {
-							image_index = 0;
-						}
-					} else {
-						if floor(image_index) == image_number - 1 {
-							image_index = image_number - 3;
-						}
-					}
-				}
-				
-				if sideLaunch {
-					if !leftFacer {
-						sprite_index = sprSideLaunch;
-					} else {
-						if face_Left {
-							sprite_index = sprSideLaunchLeft;
-						} else {
-							sprite_index = sprSideLaunchRight;
-						}
-					}
-					
-					if yspd <= 0 {
-						if floor(image_index) >= 2 {
-							image_index = 0;
-						}
-					} else {
-						if floor(image_index) == image_number - 1 {
-							image_index = image_number - 3;
-						}
-					}
-				}
-				
-				image_speed = 1;
+				trickSprs = [sprTrick1, sprTrick2, sprTrick3, sprTrick3Fin];
 			}
-					
-			mask_index = idle_Mask;
-		}
+		
+			if rushTrick {
+				image_speed = 2;
+				mask_index = idle_Mask;
+		
+				if floor(image_index) >= image_number - 1 {
+					image_index = image_number - 1;
+				}
+		
+				if !rushTrickFinish {
+					sprite_index = trickSprs[randomTrick];
+				} else {
+					sprite_index = trickSprs[3];
+				}
+			}
+		#endregion
 	#endregion
 			
 	#region //Player Hurt/Death	

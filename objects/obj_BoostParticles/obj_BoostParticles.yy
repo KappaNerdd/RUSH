@@ -9,8 +9,8 @@
   "name":"obj_BoostParticles",
   "overriddenProperties":[],
   "parent":{
-    "name":"Player",
-    "path":"folders/Objects/Characters/VFX/General/Obsolete/Boost/Player.yy",
+    "name":"Overall",
+    "path":"folders/Objects/Characters/VFX/General/Overall.yy",
   },
   "parentObjectId":null,
   "persistent":false,

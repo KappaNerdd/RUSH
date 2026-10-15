@@ -18,7 +18,7 @@ display_set_gui_size(768, 432);
 		}
 		
 		var _newX = -_change + (_gapX * i);
-		var _jacobAlpharad = 0.75;
+		var _jacobAlpharad = 0.75 * backTextAlpha;
 		
 		draw_text_transformed_color(_newX, _change, scr_LocalText(_text), 1, 1, 45, c_white, c_white, c_white, c_white, _jacobAlpharad);
 		

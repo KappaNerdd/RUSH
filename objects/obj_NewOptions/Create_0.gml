@@ -1,5 +1,5 @@
 if !global.MIND && global.PlayerChar != 0 {
-	sprite_index = global.PlayerSelection[global.PlayerChar][6][0]
+	sprite_index = global.PlayerSelection[global.PlayerChar].ui.box;
 } else {
 	sprite_index = spr_PauseMenuBGBasic;
 }
@@ -34,7 +34,6 @@ rightSpikesX = 0;
 spikesAnim = 1;
 spikesFrames = 0;
 
-scr_GetCharShitCreate();
 iconAnim = 1 / 8;
 iconFrames = 0;
 iconX = 0;
@@ -82,7 +81,6 @@ audio = [
 	["opt_Ambiance", "desc_Ambiance"],
 	["opt_Pause", "desc_Pause"],
 	["opt_Footstep", "desc_Footstep"],
-	["opt_Invincible", "desc_Invincible"]
 ]
 
 visual = [

@@ -19,7 +19,7 @@ levelXMove = lerp(levelXMove, 20, 0.05);
 levelXMove2 += 0.25;
 
 var _xMove = levelXMove + levelXMove2;
-var _char = global.PlayerSelection[global.PlayerChar][28][4];
+var _char = global.PlayerSelection[global.PlayerChar].ui.charQuote;
 
 var _mainCol1 = c_white;
 var _mainCol2 = c_black;
@@ -33,7 +33,7 @@ draw_sprite_ext(sprite_index, 0, 0, 0, 28, 16.5, 0, _mainCol1, whiteAlpha);
 draw_sprite_ext(sprite_index, 0, 0, 0, 28, 2, 0, _mainCol2, mainAlpha);
 draw_sprite_ext(sprite_index, 0, 0, 504, 28, -2, 0, _mainCol2, mainAlpha);
 
-draw_sprite_ext(_charCheck, global.PlayerCostume, -_xMove + spikeX + 434, -100, 1, 1, 0, c_white, (otheralpha / 2) * mainAlpha);
+draw_sprite_ext(scr_GetCharIntro(), global.PlayerCostume, -_xMove + spikeX + 434, -100, 1, 1, 0, c_white, (otheralpha / 2) * mainAlpha);
 draw_sprite_ext(_char, 0, 130, 35, 0.75, 0.75, 0, c_white, otheralpha * mainAlpha);
 
 mindFrames += mindAnim;
@@ -54,7 +54,7 @@ if !global.MIND && global.PlayerChar != 0 {
 	_rankFrameAnim = rankFrames;
 }
 
-var _level = global.speedStageData[global.SpeedSelected];
+var _level = global.speedStageData[global.S_StageSelected][global.SpeedSelected];
 var _timeSeconds = _level.seconds;
 var _timeMinutes = _level.minutes;
 var _extra0Minutes = "0";
@@ -192,8 +192,8 @@ if global.PlayerChar == 0 or global.MIND {
 //draw_sprite_ext(_spikes, spikeFrames, spikeX + 5, -5, 1, 12, 0, c_black, (otheralpha * mainAlpha) / 2);
 draw_sprite_ext(_spikes, spikeFrames, spikeX, 0, 1, 15, 0, global.fullRGB, otheralpha * mainAlpha);
 
-var _charSel = global.PlayerSelection[global.SelectedPlayer];
-var _charName = _charSel[0][0];
+var _charSel = global.PlayerSelection[global.PlayerChar];
+var _charName = _charSel.naming.full;
 var _col = c_white;
 		
 if charBoxFrames < 2 && !global.SimplifyVFX {

@@ -1,7 +1,3 @@
-if global.MIND or global.PlayerChar == 0 {
-	sprite_index = global.PlayerSelection[0][19][0];
-}
-
 charCheck = noone;
 scale = 0.5;
 

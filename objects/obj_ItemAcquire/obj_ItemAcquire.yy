@@ -10,8 +10,8 @@
   "name":"obj_ItemAcquire",
   "overriddenProperties":[],
   "parent":{
-    "name":"Item Acquire",
-    "path":"folders/Objects/HUD/General/Item Acquire.yy",
+    "name":"Old",
+    "path":"folders/Objects/HUD/Old.yy",
   },
   "parentObjectId":null,
   "persistent":false,

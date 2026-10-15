@@ -9,20 +9,42 @@ function scr_RingsPlayer(_amount = 1, _enemComb = true) {
 	}
 	
 	if _enemComb {
-		if global.PlayerID.enemyCombo > 0 {
-			if global.PlayerID.enemyCombo < 10 {
-				if global.PlayerID.enemyComboTimer + 15 < global.PlayerID.enemyComboFrames {
-					global.PlayerID.enemyComboTimer += 15;
-				} else {
-					global.PlayerID.enemyComboTimer = global.PlayerID.enemyComboFrames;
+		scr_EnemyCombo(0, 15, 1);
+	}			
+}
+	
+function scr_TrickCombo(_check = "") {
+	if instance_exists(obj_TrickCombo) {
+		with(obj_TrickCombo) {
+			if trickChar == other.id {
+				if !completed && !died {
+					extraTextY += 5;
 				}
-			} else {
-				if global.PlayerID.enemyComboTimer + 8 < global.PlayerID.enemyComboFrames / 1.5 {
-					global.PlayerID.enemyComboTimer += 8;
-				} else {
-					global.PlayerID.enemyComboTimer = global.PlayerID.enemyComboFrames / 1.5;
+		
+				if !completed {
+					switch(_check) {
+						case "complete":
+							charTrick++;
+							completed = true;
+						break;
+				
+						case "die":
+							died = true;
+						break;
+					}
 				}
 			}
 		}
-	}			
+	}
+}
+	
+function scr_BoostShake() {
+	if instance_exists(obj_NewTENSIONHUD) {
+		with(obj_NewTENSIONHUD) {
+			if trackChar == other.object_index {
+				boostShake = true;
+				boostShakeTimer = boostShakeFrames;
+			}
+		}
+	}
 }

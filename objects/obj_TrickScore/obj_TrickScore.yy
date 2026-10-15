@@ -10,8 +10,8 @@
   "name":"obj_TrickScore",
   "overriddenProperties":[],
   "parent":{
-    "name":"Trick UI",
-    "path":"folders/Objects/HUD/General/Trick UI.yy",
+    "name":"Old",
+    "path":"folders/Objects/HUD/Old.yy",
   },
   "parentObjectId":null,
   "persistent":false,

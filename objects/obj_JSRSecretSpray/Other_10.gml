@@ -2,8 +2,8 @@ alive = false;
 yspd = 2;
 sprayAlpha = 1;
 
-if !global.Secrets[count] {
-	global.Secrets[count] = true;
+if !scr_SLevelCheck().jsrSecrets[count] {
+	scr_SLevelCheck().jsrSecrets[count] = true;
 }
 
 instance_create_depth(x, y, depth - 1, obj_JSRSecretText);
@@ -12,6 +12,7 @@ switch(count) {
 	case 0:
 		if instance_exists(obj_StageTrackerSpeed) {
 			scr_RingsPlayer(50);
+			scr_EnemyCombo(0, 300, 1);
 			obj_SFXManager.funkinFav = true;
 		}
 	break;
@@ -32,6 +33,7 @@ switch(count) {
 	case 4:
 		if instance_exists(obj_StageTrackerSpeed) {
 			scr_RingsPlayer(25);
+			scr_EnemyCombo(0, 300, 1);
 		}
 		
 		scr_EnergyPlayer(75);

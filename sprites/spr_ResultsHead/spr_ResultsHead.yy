@@ -25,7 +25,7 @@
   ],
   "name":"spr_ResultsHead",
   "nineSlice":null,
-  "origin":0,
+  "origin":1,
   "parent":{
     "name":"Head",
     "path":"folders/Sprites/Results Screen/Misc/Head.yy",
@@ -83,7 +83,7 @@
     ],
     "visibleRange":null,
     "volume":1.0,
-    "xorigin":0,
+    "xorigin":112,
     "yorigin":0,
   },
   "swatchColours":null,

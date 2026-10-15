@@ -26,7 +26,7 @@
   "origin":4,
   "parent":{
     "name":"Controller",
-    "path":"folders/Sprites/User Interface/Input Display/Controller.yy",
+    "path":"folders/Sprites/UI/Input Display/Controller.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

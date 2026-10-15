@@ -1,21 +1,6 @@
 display_set_gui_size(768, 432);
 
-var _camX = camera_get_view_x(view_camera[0]);
-var _camY = camera_get_view_y(view_camera[0]);
-
-var _playX = 0;
-var _playY = 0;
-
-if instance_exists(obj_Player) {
-	_playX = obj_Player.x;
-	_playY = obj_Player.y;
-}
-
-var _relX = _playX - _camX;
-var _relY = _playY - _camY;
-
-
-if _relX >= 650 && _relY <= 115 {
+if scr_GetCamObjPosX(global.PlayerID.x) >= 650 && scr_GetCamObjPosY(global.PlayerID.y) <= 115 {
 	image_alpha = lerp(image_alpha, 0.5, 0.5);
 } else {
 	image_alpha = lerp(image_alpha, 1, 0.25);

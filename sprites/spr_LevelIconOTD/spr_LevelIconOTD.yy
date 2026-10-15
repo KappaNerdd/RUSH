@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Level Icons",
-    "path":"folders/Sprites/Freeplay/Level Icons.yy",
+    "name":"Stages",
+    "path":"folders/Sprites/Freeplay/Icons/Stages.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

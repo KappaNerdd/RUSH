@@ -1,12 +1,9 @@
 #region //Depth, Image Alpha, Image Scale & BPM
 	depth = -10;
-	image_alpha = 0;
+	image_alpha = 0.35;
 	image_xscale = 12;
 	image_yscale = 12;
-	
-	if global.SelectedPlayer == 0 {
-		global.SelectedPlayer = 1;
-	}
+	mainMenuAlpha = 0;
 	
 	scr_BPMCreate(140);
 #endregion
@@ -142,12 +139,29 @@
 	cancelled = false;
 	cancelledTimer = 30;
 	
+	global.SelectedPlayer = global.PlayerChar;
+	global.SelectedCostume = global.PlayerCostume;
+	
+	global.SelectedPartner = global.PartnerChar;
+	global.SelectedPartCost = global.PartnerCostume;
+	
 	setPlayer = global.PlayerChar;
-
+	setPartner = global.PartnerChar;
+	
+	setPlayCost = global.PlayerCostume;
+	setPartCost = global.PartnerCostume;
+	
+	setExtraChar = global.ExtraChar;
+	setExtraPart = global.ExtraPart;
+	
 	confirmed = false;
 	confirmedTimer = 0;
-	confirmedFrames = 60;
+	confirmedFrames = 45;
 	confirmedOpacity = 0;
+	
+	partner = false;
+	
+	changeChar = false;
 	
 	finished = false;
 #endregion

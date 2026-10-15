@@ -26,7 +26,7 @@
   "origin":9,
   "parent":{
     "name":"Sonic Rush",
-    "path":"folders/Sprites/User Interface/Old/Sonic Rush.yy",
+    "path":"folders/Sprites/UI/Old/Sonic Rush.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

@@ -1,5 +1,5 @@
 function scr_SaveGhost() {
-	var _dir = working_directory + "/ghosts" + string(global.speedStageData[global.SpeedSelected].folder_Name);
+	var _dir = working_directory + "/ghosts" + string(scr_SLevelCheck().folder_Name);
 	
 	if ds_exists(ghostRecordList, ds_type_list) {
 		//Save Main Ghost
@@ -8,7 +8,7 @@ function scr_SaveGhost() {
 		ds_map_add_list(_wrapper, "root", ghostRecordList);
 							
 		var _theLot = json_encode(_wrapper);
-		var _recordName = _dir + string(global.speedStageData[global.SpeedSelected].record_File) + ".sav";
+		var _recordName = _dir + string(scr_SLevelCheck().record_File) + ".sav";
 							
 		if file_exists(_recordName) {
 			file_delete(_recordName);
@@ -22,7 +22,7 @@ function scr_SaveGhost() {
 			
 		//Save Extra Shit
 		if lastSavedFrame != 0 {
-			var _filename = _dir + string(global.speedStageData[global.SpeedSelected].record_File) + "_extraFrameCheck" + ".sav";
+			var _filename = _dir + string(scr_SLevelCheck().record_File) + "_extraFrameCheck" + ".sav";
 			var _json = json_stringify(lastSavedFrame);
 			var _buffer = buffer_create(string_byte_length(_json) + 1, buffer_fixed, 1);
 	
@@ -35,8 +35,8 @@ function scr_SaveGhost() {
 
 function scr_LoadGhost() {
 	//Loading our save data
-	var _dir = working_directory + "/ghosts" + string(global.speedStageData[global.SpeedSelected].folder_Name);
-	var _filename = _dir + string(global.speedStageData[global.SpeedSelected].record_File) + "_extraFrameCheck" + ".sav";
+	var _dir = working_directory + "/ghosts" + string(scr_SLevelCheck().folder_Name);
+	var _filename = _dir + string(scr_SLevelCheck().record_File) + "_extraFrameCheck" + ".sav";
 
 	if !file_exists(_filename) {
 		return 0;

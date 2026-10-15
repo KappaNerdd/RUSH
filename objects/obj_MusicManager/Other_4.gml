@@ -70,7 +70,7 @@ if room == rm_FileSelect {
 
 ///-----Freeplay-----///
 if room == rm_Freeplay or room == rm_FreeplayNew {
-	set_song_ingame(global.PlayerSelection[global.PlayerChar][20], 60, 60);
+	set_song_ingame(scr_GetCharSel()[global.PlayerChar].music.freeplay.main, 60, 60);
 	scr_MusicTag();
 }
 
@@ -132,7 +132,7 @@ if room == rm_CharSelect or room == rm_CharSelectNew {
 		}
 	}
 
-	if room == rm_HeadOverworld9 && global.statData[1].head_Overworld9_Check1 {
+	if room == rm_HeadOverworld9 {
 		set_song_ingame(mus_DISCONNECTED, 60, 60);
 	
 		if !audio_is_playing(mus_DISCONNECTED) {

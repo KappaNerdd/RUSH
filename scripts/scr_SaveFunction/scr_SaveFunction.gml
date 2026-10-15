@@ -381,7 +381,6 @@ function scr_SaveFiles() {
 	buffer_delete(_buffer);
 }
 
-
 //Loading Files
 function scr_LoadFiles() {
 	//Loading our save data

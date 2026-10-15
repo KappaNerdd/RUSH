@@ -14,7 +14,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Speed",
-    "path":"folders/Objects/HUD/Speed.yy",
+    "path":"folders/Objects/HUD/Old/Speed.yy",
   },
   "parentObjectId":null,
   "persistent":false,

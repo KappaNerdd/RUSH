@@ -1,17 +1,11 @@
 count = 0;
 
 sprays = [
-	spr_JSRSprayYellow,
-	spr_JSRSprayBlue,
-	spr_JSRSprayRed,
-	spr_JSRSprayGreen,
-	spr_JSRSprayBlack,
-	
-	spr_JSRSprayHead,
-	spr_JSRSprayS,
-	spr_JSRSprayPlus,
-	spr_JSRSprayClouds,
-	spr_JSRSpraySpark,
+	[spr_JSRSprayYellow, spr_JSRSprayHead, c_yellow],
+	[spr_JSRSprayBlue, spr_JSRSprayS, c_aqua],
+	[spr_JSRSprayRed, spr_JSRSprayPlus, c_red],
+	[spr_JSRSprayGreen, spr_JSRSprayClouds, c_lime],
+	[spr_JSRSprayBlack, spr_JSRSpraySpark, c_olive],
 ]
 
 alive = true;

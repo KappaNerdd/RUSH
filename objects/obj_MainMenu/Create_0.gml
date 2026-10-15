@@ -2,7 +2,6 @@ depth = -2;
 
 randomize();
 
-global.Freeplay = false;
 global.MIND = false;
 global.FreeFall = false;
 global.DisableHUD = false;
@@ -11,21 +10,34 @@ scr_BPMCreate(165);
 scr_MusicTag();
 
 nerd = round(random(1));
+var _trackPos = scr_GetMusPos();
 
 if nerd == 0 {
+	if global.PlayerChar == 0 {
+		global.PlayerChar = 1;
+	}
+	
+	if global.PartnerChar == 0 {
+		global.PartnerChar = 2;
+	}
+	
 	if !audio_is_playing(mus_WrapItUpK) && !audio_is_playing(mus_WrapItUpL) {
 		set_song_ingame(mus_WrapItUpK);
 	} else {
-		var _trackPos = audio_sound_get_track_position(obj_MusicManager.songInstance);
-
 		set_song_ingame(mus_WrapItUpK, 0, 0, 1, _trackPos);
 	}
 } else {
+	if global.PlayerChar == 0 {
+		global.PlayerChar = 2;
+	}
+	
+	if global.PartnerChar == 0 {
+		global.PartnerChar = 1;
+	}
+	
 	if !audio_is_playing(mus_WrapItUpK) && !audio_is_playing(mus_WrapItUpL) {
 		set_song_ingame(mus_WrapItUpL);
 	} else {
-		var _trackPos = audio_sound_get_track_position(obj_MusicManager.songInstance);
-
 		set_song_ingame(mus_WrapItUpL, 0, 0, 1, _trackPos);
 	}
 }
@@ -94,7 +106,7 @@ menuMoveFrames = 10;
 menuChosen = false;
 cancelMenu = false;
 waitTimer = 60;
-waitFrames = 60;
+waitFrames = 75;
 retTimer = 5;
 
 confirm = false;
@@ -104,12 +116,14 @@ extraScale = global.BaseScale;
 backTextX = global.BaseX;
 otherBackTextX = -global.BaseX;
 
+srSpikesIndex = global.BaseSpikes;
+
+backTextAlpha = 1;
+
 baseTextX = 384;
 otherBaseTextX = -384;
 
 menuRet = false;
-
-srSpikesIndex = global.BaseSpikes;
 
 charX = 0;
 
@@ -132,3 +146,10 @@ newGameAlpha = 0;
 newGameAlpha2 = 0;
 newGameWait = 2;
 newGameFrame = 2;
+
+if global.Freeplay {
+	menuChoice = 1;
+	moveGameplay = true;
+	global.Freeplay = false;
+	backTextAlpha = 0;
+}

@@ -24,8 +24,8 @@ function scr_CreateSpeedHUD(_timer = true, _resetTime = true, _countUp = false, 
 		instance_create_depth(-10000, 0, -9, obj_HUDRankDisplayer);
 	}
 	
-	if _combo && !instance_exists(obj_EnemyComboCounterSpeed) {
-		instance_create_depth(-10000, 0, -9, obj_EnemyComboCounterSpeed);
+	if _combo && !instance_exists(obj_EnemyComboSpeed) {
+		instance_create_depth(-10000, 0, -9, obj_EnemyComboSpeed);
 	}
 	
 	if _boost && !instance_exists(obj_BoostMeter) {

@@ -10,8 +10,8 @@
   "name":"obj_BoostMeter",
   "overriddenProperties":[],
   "parent":{
-    "name":"Boost Meter",
-    "path":"folders/Objects/HUD/General/Boost Meter.yy",
+    "name":"Old",
+    "path":"folders/Objects/HUD/Old.yy",
   },
   "parentObjectId":null,
   "persistent":false,

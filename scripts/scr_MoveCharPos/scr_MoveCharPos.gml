@@ -7,7 +7,7 @@ function scr_CharMovePos(_prevX = 0, _prevY = 0, _tarX = 100, _tarY = 100, _move
 	x += lengthdir_x(_dt, _moveDir);
 	y += lengthdir_y(_dt, _moveDir);
 
-	if point_distance(x, y, _tarX, _tarY) <= _dt {
+	if _moveDir <= _dt {
 	    x = _tarX;
 	    y = _tarY;
 	}

@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_RGBShifter",
   "parent":{
-    "name":"RGB",
-    "path":"folders/Scripts/RGB.yy",
+    "name":"RGB System",
+    "path":"folders/Scripts/Systems/RGB System.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

@@ -118,7 +118,7 @@ if instance_exists(obj_Player) {
 
 	var _top = spr_BoostMeterBackBottom;
 	var _mid = spr_BoostMeterBackMid;
-	var _bottom = spr_Speedometer;
+	var _bottom = spr_SpeedometerVerti;
 	var _speedMeter = abs(obj_Player.vel) / 1.33;
 	
 	if abs(obj_Player.vel) >= 40 {
@@ -126,7 +126,7 @@ if instance_exists(obj_Player) {
 	}
 	
 	if global.MIND or global.PlayerChar == 0 {
-		_bottom = spr_SpeedometerHead;
+		_bottom = spr_SpeedometerVertiHead;
 	}
 	
 	draw_sprite_ext(_bottom, _speedMeter, 2 + newX, 153 + newY, 1, 1, 0, c_black, image_alpha);

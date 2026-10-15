@@ -10,8 +10,8 @@
   "name":"obj_DRDamage",
   "overriddenProperties":[],
   "parent":{
-    "name":"Damage Numbers",
-    "path":"folders/Objects/HUD/General/Damage Numbers.yy",
+    "name":"Old",
+    "path":"folders/Objects/HUD/Old.yy",
   },
   "parentObjectId":null,
   "persistent":false,

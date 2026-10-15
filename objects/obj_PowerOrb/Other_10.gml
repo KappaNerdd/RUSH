@@ -1,7 +1,5 @@
 active = false;
-
-scr_ULTRAPARRY(180);
-						
+scr_ULTRAPARRY(180);		
 scr_ControllerRumble();
 						
 //Powers
@@ -13,10 +11,12 @@ if powerUp == 0 or powerUp == 1 or powerUp == 2 {
 	}
 } else if powerUp == 3 or powerUp == 4 or powerUp == 5 or powerUp == 6 {
 	scr_RingsPlayer(powers[powerUp][0]);
+	scr_EnemyCombo(0, 300, 1);
 } else if powerUp == 7 {
 	var _randomRing = random(round(5));
 		
 	scr_RingsPlayer(powers[powerUp][_randomRing]);
+	scr_EnemyCombo(0, 300, 1);
 }
 	
 if global.Particles {

@@ -1496,11 +1496,10 @@ function scr_YCollision() { //Didn't feel like renaming this shit
 						}
 					}
 	
-					_checkpoint.sprColor = c_gray;
+					_checkpoint.image_blend = c_gray;
 					_checkpoint.active = true;
 					
 					scr_EnergyPlayer(50, "both");
-	
 					obj_SFXManager.rushCheckpoint = true;
 	
 					if global.Particles {
@@ -2011,15 +2010,17 @@ function scr_YCollision() { //Didn't feel like renaming this shit
 }
 
 
-function scr_Landing(_type = "hard") { //Oh, I'm hard. -Dino, Rhymestyle
+function scr_Landing(_type = "hard") { //Oh, I'm hard. -Dino (Dean-o), Rhymestyle
 	if global.Footstep {
 		if _type == "grass" {
 			obj_SFXManager.landGrass = true;
 		} else {
-			obj_SFXManager.landHard = true;
+			obj_SFXManager.landHard = true; //This is a crazy variable name.
 		}
 		
-		if PlayerCollisionObjectBottom(x, y, angle, maskBig, obj_RailParent) or PlayerCollisionObjectBottom(x, y, angle, maskBig, obj_RailParentA) or PlayerCollisionObjectBottom(x, y, angle, maskBig, obj_RailParentB) {
+		if PlayerCollisionObjectBottom(x, y, angle, maskBig, obj_RailParent)
+		or PlayerCollisionObjectBottom(x, y, angle, maskBig, obj_RailParentA)
+		or PlayerCollisionObjectBottom(x, y, angle, maskBig, obj_RailParentB) {
 			obj_SFXManager.railGrindOn = true;
 		}
 	}

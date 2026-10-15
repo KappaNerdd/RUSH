@@ -9,5 +9,5 @@ jumping = false;
 visXScale = 1;
 face_Left = false;
 
-instance_change(global.PlayerSelection[global.PlayerChar][7][1], true);
-global.PlayerID = global.PlayerSelection[global.PlayerChar][7][1];
+instance_change(global.PlayerSelection[global.PlayerChar].players.speedStage.freeFall, true);
+global.PlayerID = global.PlayerSelection[global.PlayerChar].players.speedStage.freeFall;

@@ -10,8 +10,8 @@
   "name":"obj_PowerUpHUD",
   "overriddenProperties":[],
   "parent":{
-    "name":"Power-Up",
-    "path":"folders/Objects/HUD/General/Power-Up.yy",
+    "name":"Misc",
+    "path":"folders/Objects/HUD/General/Misc.yy",
   },
   "parentObjectId":null,
   "persistent":false,

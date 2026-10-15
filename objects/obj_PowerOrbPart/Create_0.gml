@@ -1,4 +1,4 @@
-image_blend = global.fullRGB;
+image_blend = scr_AltRGB("player", "alt");
 
 image_alpha = 1;
 

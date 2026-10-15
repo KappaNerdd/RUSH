@@ -1,4 +1,4 @@
-image_blend = global.fullRGB;
+image_blend = scr_AltRGB("player", "alt");
 
 if active {
 	homingAttackable = true;
@@ -10,7 +10,6 @@ if active {
 	}
 } else {
 	homingAttackable = false;
-	
 	sprite_index = spr_PowerOrbInactive;
 }
 

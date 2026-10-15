@@ -32,7 +32,7 @@ draw_text_color(_fontX + 12, yMove + 338, _nameString , c_white, c_white, c_whit
 		_extraY = 335 + yMove;
 	}
 
-	draw_sprite_ext(spr_HealthSmallInactive, healthIndex, _extraX + 67, _extraY + 3, 1, 1, 0, c_black, image_alpha);
+	draw_sprite_ext(spr_HealthInactive, healthIndex, _extraX + 67, _extraY + 3, 1, 1, 0, c_black, image_alpha);
 	draw_sprite_ext(spr_Health2ndSmallDeactive, healthIndex, _extraX + 79, _extraY + 3, 1, 1, 0, c_black, image_alpha);
 	draw_sprite_ext(spr_HealthMidInactive, healthIndex, _extraX + 89, _extraY + 3, 1, 1, 0, c_black, image_alpha);
 	draw_sprite_ext(spr_Health2ndLargeInactive, healthIndex, _extraX + 100, _extraY + 3, 1, 1, 0, c_black, image_alpha);
@@ -43,7 +43,7 @@ draw_text_color(_fontX + 12, yMove + 338, _nameString , c_white, c_white, c_whit
 	draw_sprite_ext(spr_HealthLargeInactive, healthIndex, _extraX + 155, _extraY + 3, 1, 1, 0, c_black, image_alpha);
 	draw_sprite_ext(spr_HealthLargeInactive, healthIndex, _extraX + 166, _extraY + 3, 1, 1, 0, c_black, image_alpha);
 
-	draw_sprite_ext(spr_HealthSmallInactive, healthIndex, _extraX + 70, _extraY, 1, 1, 0, c_white, image_alpha);
+	draw_sprite_ext(spr_HealthInactive, healthIndex, _extraX + 70, _extraY, 1, 1, 0, c_white, image_alpha);
 	draw_sprite_ext(spr_Health2ndSmallDeactive, healthIndex, _extraX + 81, _extraY, 1, 1, 0, c_white, image_alpha);
 	draw_sprite_ext(spr_HealthMidInactive, healthIndex, _extraX + 92, _extraY, 1, 1, 0, c_white, image_alpha);
 	draw_sprite_ext(spr_Health2ndLargeInactive, healthIndex, _extraX + 103, _extraY, 1, 1, 0, c_white, image_alpha);
@@ -58,11 +58,11 @@ draw_text_color(_fontX + 12, yMove + 338, _nameString , c_white, c_white, c_whit
 		var _scaleChange1 = 1.5;
 		
 		if global.Health >= 100000 {
-			draw_sprite_ext(spr_HealthSmallActive, healthIndex, _extraX + 70, _extraY, 1, 1, 0, global.fullRGB, image_alpha);
+			draw_sprite_ext(spr_HealthActive, healthIndex, _extraX + 70, _extraY, 1, 1, 0, global.fullRGB, image_alpha);
 		}
 		
 		if healthHurt && healthHurtTimer > 0 && global.Health < 100000 {
-			draw_sprite_ext(spr_HealthSmallDamage, healthIndex, _extraX + 70, _extraY, 1, _scaleChange1, 0, c_white, 1);
+			draw_sprite_ext(spr_HealthDamage, healthIndex, _extraX + 70, _extraY, 1, _scaleChange1, 0, c_white, 1);
 		}
 	#endregion
 	

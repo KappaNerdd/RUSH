@@ -1,63 +1,45 @@
-scr_GetCharBoostIcon();
-scr_GetCharRushBoostIcon();
+//Extra Shit
+x = -10000;
 
-textX = 680;
-textY = 90;
+//Text Shit
+textX = 700;
+textY = 100;
+extraTextY = 0;
 addedY = 0;
-
-trickChar = noone;
-
-giveScore = true;
-
-alarm_set(0, 1);
-
+textWhite = false;
+textWhiteTimer = 5;
 numberScale = 1;
 
-personalTrick = 0;
+//Checks
+trickChar = noone;
+giveScore = true;
+charTrick = 1;
 
+//Complete
 completed = false;
 completeSpinTimer = 30;
 completeTimer = 15;
 
+//Die
 died = false;
 dyingTimer = 1;
-diedTimer = 60;
-
-changeAngle = 0;
+diedTimer = 45;
 
 //Icons
-icon1Angle = 150;
-startI1X = 0;
-startI1Y = textY;
-icon1Boost = false;
+iconLimit = 6;
 
-icon2Angle = 210;
-startI2X = 0;
-startI2Y = textY;
-icon2Boost = false;
-
-icon3Angle = 270;
-startI3X = 0;
-startI3Y = textY;
-icon3Boost = false;
-
-icon4Angle = 330;
-startI4X = 0;
-startI4Y = textY;
-icon4Boost = false;
-
-icon5Angle = 390;
-startI5X = 0;
-startI5Y = textY;
-icon5Boost = false;
-
-icon6Angle = 450;
-startI6X = 0;
-startI6Y = textY;
-icon6Boost = false;
-
-iconAnim = 1 / 12;
-iconFrames = 0;
+for(var i = 0; i < iconLimit; i++) {
+	iconAngle[i] = 0;
+	startIX[i] = -100;
+	startIY[i] = textY;
+	iconBoost[i] = false;
+	iconFrames[i] = 0;
+	iconAnim[i] = (1 / 12) * random_range(0.5, 2);
+}
 
 iconWhite = false;
 iconWhiteTimer = 10;
+changeAngle = 0;
+
+iconThreshX = obj_NewTENSIONHUD.iconX;
+iconThreshY = obj_NewTENSIONHUD.iconY;

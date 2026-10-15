@@ -1,11 +1,10 @@
-scr_GetCharRushBoostIcon();
-
 visible = !global.DisableHUD;
 
-if !global.MIND && global.PlayerChar != 0 {
-	sprite_index = _charCheck3;
+if !global.MIND {
+	sprite_index = scr_GetCharTrinket();
 } else {
 	sprite_index = spr_HeadCollectable;
+	image_blend = scr_AltRGB();
 }
 
 startX = lerp(startX, 25, 0.1);

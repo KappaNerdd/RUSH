@@ -1,18 +1,7 @@
-image_speed = 0;
 depth = -10000000;
+kind = "cheer";
+sprite_index = scr_GetCharLife("cheer");
 
-instance_create_depth(x + 25, y + 25, depth, obj_CheckpointPart);
-instance_create_depth(x + 25, y + 25, depth, obj_CheckpointPart);
-instance_create_depth(x + 25, y + 25, depth, obj_CheckpointPart);
-instance_create_depth(x + 25, y + 25, depth, obj_CheckpointPart);
-instance_create_depth(x + 25, y + 25, depth, obj_CheckpointPart);
-instance_create_depth(x + 25, y + 25, depth, obj_CheckpointPart);
-instance_create_depth(x + 25, y + 25, depth, obj_CheckpointPart);
-instance_create_depth(x + 25, y + 25, depth, obj_CheckpointPart);
-instance_create_depth(x + 25, y + 25, depth, obj_CheckpointPart);
-instance_create_depth(x + 25, y + 25, depth, obj_CheckpointPart);
-instance_create_depth(x + 25, y + 25, depth, obj_CheckpointPart);
-instance_create_depth(x + 25, y + 25, depth, obj_CheckpointPart);
-instance_create_depth(x + 25, y + 25, depth, obj_CheckpointPart);
-instance_create_depth(x + 25, y + 25, depth, obj_CheckpointPart);
-instance_create_depth(x + 25, y + 25, depth, obj_CheckpointPart);
+repeat(15) {
+	instance_create_depth(x + 25, y + 25, depth, obj_CheckpointPart);
+}

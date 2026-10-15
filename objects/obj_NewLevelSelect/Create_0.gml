@@ -10,8 +10,8 @@ global.CustomMus = false
 global.CustomMusic = noone;
 
 if global.SelectedPlayer != 0 {
-	global.PlayerChar = global.SelectedPlayer;
-	global.Girly = global.PlayerSelection[global.SelectedPlayer][0][1];
+	//global.PlayerChar = global.SelectedPlayer;
+	global.Girly = scr_GetCharSel()[global.PlayerChar].check.girly;
 } else {
 	global.SelectedPlayer = global.PlayerChar;
 }
@@ -106,7 +106,7 @@ charAngle = 0;
 charNameX = 0;
 charBoxY = -300;
 
-scr_GetCharFreeplayPortLocal();
+//scr_GetCharFreeplayPortLocal();
 
 charBoxFrames = 0;
 

@@ -5,8 +5,6 @@ image_alpha = 1;
 
 instance_create_depth(x, y, depth, obj_SonicRushCharSil);
 
-scr_GetCharLevelCardPort();
-
 charScale = 6;
 charX = 250;
 

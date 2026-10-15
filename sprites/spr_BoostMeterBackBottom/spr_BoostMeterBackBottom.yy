@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"Universal",
-    "path":"folders/Sprites/HUD/Boost Meter/Universal.yy",
+    "name":"Unused",
+    "path":"folders/Sprites/HUD/Boost Meter/Unused.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

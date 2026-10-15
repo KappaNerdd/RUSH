@@ -1,7 +1,23 @@
 if !global.MIND {
-	global.r = global.PlayerSelection[global.PlayerChar][5][0];
-	global.g = global.PlayerSelection[global.PlayerChar][5][1];
-	global.b = global.PlayerSelection[global.PlayerChar][5][2];
+	if room != rm_CharSelectNew {
+		global.r = scr_GetOtherChar()[global.PlayerChar].col.main[0];
+		global.g = scr_GetOtherChar()[global.PlayerChar].col.main[1];
+		global.b = scr_GetOtherChar()[global.PlayerChar].col.main[2];
+		
+		global.r2 = scr_GetOtherChar("partner")[global.PartnerChar].col.main[0];
+		global.g2 = scr_GetOtherChar("partner")[global.PartnerChar].col.main[1];
+		global.b2 = scr_GetOtherChar("partner")[global.PartnerChar].col.main[2];
+	} else {
+		if !obj_CharSelectNew.partner {
+			global.r = scr_GetCharSel()[global.SelectedPlayer].col.main[0];
+			global.g = scr_GetCharSel()[global.SelectedPlayer].col.main[1];
+			global.b = scr_GetCharSel()[global.SelectedPlayer].col.main[2];
+		} else {
+			global.r = scr_GetCharSel()[global.SelectedPartner].col.main[0];
+			global.g = scr_GetCharSel()[global.SelectedPartner].col.main[1];
+			global.b = scr_GetCharSel()[global.SelectedPartner].col.main[2];
+		}
+	}
 }
 
 scr_ShiftRGB();

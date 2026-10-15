@@ -31,7 +31,7 @@ display_set_gui_size(768, 432);
 		}
 		
 		var _newX = -_change + (_gapX * i);
-		var _jacobAlpharad = 0.75;
+		var _jacobAlpharad = 0.75 * backTextAlpha;
 		
 		draw_text_transformed_color(_newX, _change, scr_LocalText(_text), 1, 1, 45, c_white, c_white, c_white, c_white, _jacobAlpharad);
 		
@@ -175,8 +175,8 @@ display_set_gui_size(768, 432);
 	draw_sprite_ext(spr_TextboxRushMenu, 0, menuX + 550 + (-20 * extraScale), 30, 5, 1, 0, c_white, 1);
 	draw_text_transformed_color(menuX + 566 + (-20 * extraScale), 48, scr_LocalText(_menuText), 1, 1, 0, c_white, c_white, c_white, charShit[nerd][2], 1);
 
-	draw_sprite_ext(spr_SonicRushSpikesNorm, srSpikesIndex, 820, 50, 1, 5 + extraScale / 2, -135, charShit[1 - nerd][2], 1);
-	draw_sprite_ext(spr_SonicRushSpikesNorm, srSpikesIndex, -52, 382, 1, 5 + extraScale / 2, 45, charShit[1 - nerd][2], 1);
+	draw_sprite_ext(spr_SonicRushSpikesNorm, srSpikesIndex, 820 + menuX, 50, 1, 5 + extraScale / 2, -135, charShit[1 - nerd][2], 1);
+	draw_sprite_ext(spr_SonicRushSpikesNorm, srSpikesIndex, -52 - menuX, 382, 1, 5 + extraScale / 2, 45, charShit[1 - nerd][2], 1);
 #endregion
 
 #region //New Game Warning

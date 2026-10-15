@@ -13,6 +13,7 @@ function scr_HurtPlayer(_damage, _knockback, _imageXscale, _yKnockback, _ringsFl
 		scr_StopCharShit();
 		scr_ScreenShake();
 		scr_ControllerRumble();
+		scr_BoostShake();
 		
 		if _ringsFly {
 			scr_LoseTrinkets();
@@ -57,9 +58,7 @@ function scr_HurtPlayer(_damage, _knockback, _imageXscale, _yKnockback, _ringsFl
 		event_user(0);
 		event_user(3);
 		
-		if enemyCombo > 0 {
-			enemyCombo = 0;
-		}
+		scr_EnemyKillCombo();
 		
 		if rushTrickCombo > 0 {
 			obj_SFXManager.crowdAww = true;

@@ -98,7 +98,7 @@ if !confirm {
 	
 			#region //Speed Stages
 				if speedStage {
-					var _speedArray = array_length(global.speedStageData) - 1;
+					var _speedArray = array_length(global.speedStageData[global.S_StageSelected]) - 1;
 			
 					if right_Key or left_Key {
 						if !chosen {
@@ -113,10 +113,10 @@ if !confirm {
 							if chosenSpeed < _speedArray {
 								chosenSpeed++;
 							} else {
-								chosenSpeed = 0;
+								chosenSpeed = 1;
 							}
 						} else if left_Key {
-							if chosenSpeed > 0 {
+							if chosenSpeed > 1 {
 								chosenSpeed--;
 							} else {
 								chosenSpeed = _speedArray;
@@ -153,7 +153,7 @@ if !confirm {
 							obj_SFXManager.funkinLocked = true;
 						}
 					} else if speedStage {
-						var _chooseSpeed = global.speedStageData[chosenSpeed];
+						var _chooseSpeed = global.speedStageData[global.S_StageSelected][chosenSpeed];
 				
 						if !chosen {
 							if _chooseSpeed.locked {
@@ -185,7 +185,7 @@ if !confirm {
 	
 			#region //Custom Music
 				if right_Key_Once && chosen && !jukebox {
-					var _chooseSpeed = global.speedStageData[chosenSpeed];
+					var _chooseSpeed = global.speedStageData[global.S_StageSelected][chosenSpeed];
 					
 					if _chooseSpeed.complete {
 						if jukeCheck == 0 {
@@ -226,9 +226,9 @@ if !confirm {
 						obj_SFXManager.clench = true;
 					}
 				} else if speedStage && chosen {
-					var _dir = working_directory + "/replay" + string(global.speedStageData[global.SpeedSelected].folder_Name);
+					var _dir = working_directory + "/replay" + string(global.speedStageData[global.S_StageSelected][global.SpeedSelected].folder_Name);
 			
-					if file_exists(_dir + string(global.speedStageData[global.SpeedSelected].record_File) + "Replay.sav") && file_exists(_dir + "Char" + string(global.speedStageData[global.SpeedSelected].record_File) + "Replay.sav") {
+					if file_exists(_dir + string(global.speedStageData[global.S_StageSelected][global.SpeedSelected].record_File) + "Replay.sav") && file_exists(_dir + "Char" + string(global.speedStageData[global.SpeedSelected].record_File) + "Replay.sav") {
 						if action1_Key {
 							global.Replay = true;
 							obj_SFXManager.funkinCheckpoint = true;
@@ -252,7 +252,7 @@ if !confirm {
 						changingY = -5;
 					} else {
 						if chosen {
-							var _speedShit = global.speedStageData[global.SpeedSelected];
+							var _speedShit = global.speedStageData[global.S_StageSelected][global.SpeedSelected];
 					
 							obj_SFXManager.clench = true;
 					
@@ -262,14 +262,14 @@ if !confirm {
 										set_song_ingame(_speedShit.musicTrack, 60, 60);
 										instance_create_depth(-1000000, 0, depth, obj_MusicTag);
 									} else {
-										set_song_ingame(global.PlayerSelection[global.PlayerChar][20], 60, 60);
+										set_song_ingame(scr_GetCharSel()[global.PlayerChar].music.freeplay.main, 60, 60);
 									}
 								} else {
 									if obj_MusicManager.songAsset != _speedShit.musicTrackGirly {
 										set_song_ingame(_speedShit.musicTrackGirly, 60, 60);
 										instance_create_depth(-1000000, 0, depth, obj_MusicTag);
 									} else {
-										set_song_ingame(global.PlayerSelection[global.PlayerChar][20], 60, 60);
+										set_song_ingame(scr_GetCharSel()[global.PlayerChar].music.freeplay.main, 60, 60);
 									}
 								}
 							}
@@ -351,9 +351,9 @@ if !confirm {
 				global.JukeCheck = jukeCheck;
 				
 				with(instance_create_depth(-100000, 0, depth, obj_RushTransition)) {
-					global.LevelForced = global.speedStageData[global.SpeedSelected].levelForced;
+					global.LevelForced = global.speedStageData[global.S_StageSelected][global.SpeedSelected].levelForced;
 					speedStage = true;
-					target_rm = global.speedStageData[global.SpeedSelected].stage_RM;
+					target_rm = global.speedStageData[global.S_StageSelected][global.SpeedSelected].stage_RM;
 				}
 			}
 		}
@@ -380,7 +380,7 @@ if !confirm {
 				if tutorialTimer <= 0 {
 					if !instance_exists(obj_RoomTransParent) {
 						with(instance_create_depth(-100000, 0, depth, obj_RushTransition)) {
-							target_rm = global.PlayerSelection[global.PlayerChar][7][2];
+							target_rm = scr_GetCharSel()[global.PlayerChar].rooms.tut;
 						}
 					}
 				}
@@ -391,7 +391,7 @@ if !confirm {
 
 
 #region //Extra Bullshit
-	if !global.speedStageData[global.SpeedSelected].complete && speedStage && levelChosen {
+	if !global.speedStageData[global.S_StageSelected][global.SpeedSelected].complete && speedStage && levelChosen {
 		global.Jukebox = 0;
 		jukeCheck = 0;
 	}

@@ -1,4 +1,9 @@
-scr_GetCharRushBoostIcon();
+if !global.MIND {
+	sprite_index = scr_GetCharTrinket();
+} else {
+	sprite_index = spr_HeadCollectable;
+	image_blend = scr_AltRGB();
+}
 
 altAlpha = 1;
 
@@ -15,11 +20,5 @@ createScore = 2;
 
 soundWait = 2;
 soundDone = false;
-
-if !global.MIND {
-	sprite_index = _charCheck3;
-} else {
-	sprite_index = spr_HeadCollectable;
-}
 
 image_speed = 1 / 10;

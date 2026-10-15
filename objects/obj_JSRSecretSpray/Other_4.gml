@@ -1,11 +1,9 @@
-var _plusUltra = 0;
+var _sprays = sprays[count];
 
-if global.MIND or global.PlayerChar == 0 {
-	_plusUltra = 5;
-}
+sprite_index = _sprays[global.MIND];
 
-sprite_index = sprays[count + _plusUltra];
-
-if global.Secrets[count] {
-	image_blend = c_grey;
+if scr_SLevelCheck().jsrSecrets[count] {
+	image_blend = merge_color(c_grey, _sprays[2], 0.5);
+} else {
+	image_blend = _sprays[2];
 }

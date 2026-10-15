@@ -13,23 +13,14 @@ function scr_SpriteDataSarahNormal() {
 	}
 	
 	//Particles
-	if !global.MIND && global.PlayerChar != 0 {
-		boostingSprite = spr_SarahBoost;
-		boostingSpriteSimple = spr_SarahBoostSimple;
+	boostingSprite = spr_SarahBoost;
+	boostingSpriteSimple = spr_SarahBoostSimple;
 	
-		stompingSprite = spr_SarahStompingVFX;
-		stompedSprite = spr_SarahStompedVFX;
+	stompingSprite = spr_SarahStompingVFX;
+	stompedSprite = spr_SarahStompedVFX;
 	
-		speedBreakSprite = spr_SarahSpeedBreakVFX;
-	} else {
-		boostingSprite = spr_KappaHeadBoost;
-		boostingSpriteSimple = spr_KappaHeadBoostSimple;
+	speedBreakSprite = spr_SarahSpeedBreakVFX;
 	
-		stompingSprite = spr_HeadStompingVFX;
-		stompedSprite = spr_HeadStompedVFX;
-	
-		speedBreakSprite = spr_HeadSpeedBreakVFX;
-	}
 	
 	///-----Mask Collisions-----///
 
