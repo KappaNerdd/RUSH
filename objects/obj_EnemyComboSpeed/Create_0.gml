@@ -41,3 +41,11 @@ comboNames = [
 	spr_EnemyComboFuckHead,
 	spr_EnemyCombo69Head,
 ]
+
+instance_create_depth(x, y, depth, obj_NewHealthHUD);
+
+with(instance_create_depth(-10000, 0, 0, obj_NewTENSIONHUD)) {
+	trackChar = global.PlayerID;
+}
+
+scr_FontCreate();

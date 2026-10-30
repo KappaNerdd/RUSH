@@ -220,6 +220,37 @@ function scr_BasicVariablesSpeedCreate() {
 		charG = 255;
 		charB = 255;
 	#endregion
+	
+	#region //TENSION Charging
+		canCharge = false;
+		preCharge = false;
+		preChargeTimer = 0;
+		preChargeFrames = 20;
+		charging = false;
+		chargeTimer = 0;
+		chargeFrames = 120;
+		altChargeTimer = 0;
+		altChargeFrames = 4;
+		rushChargeTimer = 0;
+		rushChargeFrames = 60;
+		boostChargeTimer = 0;
+		boostChargeFrames = 60;
+	#endregion
+	
+	#region //Swap Characters
+		canSwap = false;
+		swapping = false;
+	#endregion
+	
+	#region //Run Animation Checks
+		canIdle = false;
+		anotherRun = false;
+		charAnimSpd = 1;
+	#endregion
+	
+	#region //Other Checks
+		canAfterImage = false;
+	#endregion
 }
 
 function scr_BasicControlsSpeedStep1() {
@@ -414,7 +445,7 @@ function scr_BasicControlsSpeedStep2() {
 	#endregion
 
 	#region //Crouching
-		if down_Key && ground && !look_up && !stomping && !prepare && !railGrind && abs(vel) < acc && !sliding && !stomped {
+		if down_Key && ground && !look_up && !preCharge && !stomping && !prepare && !railGrind && abs(vel) < acc && !sliding && !stomped {
 		    if !ducking {
 				image_index = 0;
 				obj_SFXManager.block = true;
@@ -429,7 +460,7 @@ function scr_BasicControlsSpeedStep2() {
 	#endregion
 	
 	#region //Looking up
-		if ground && !prepare && !railGrind && abs(vel) < acc && !stomped && !ducking && up_Key {
+		if ground && !prepare && !railGrind && abs(vel) < acc && !stomped && !ducking && !preCharge && up_Key {
 			if !look_up {
 				image_index = 0;
 			}
@@ -460,26 +491,18 @@ function scr_BasicControlsSpeedStep3() {
 	#endregion
 		
 	#region //Special Idle
-		if ground && !pushingWall && leftEdge && rightEdge && !railGrind && abs(vel) < acc && !railGrind && !stomped && !look_up && !ducking && !prepare && can_Move && can_MoveFULL {
+		if ground && !pushingWall && !preCharge && leftEdge && rightEdge && abs(vel) < normalAcc && !railGrind && !stomped && !look_up && !ducking && !prepare && can_Move && can_MoveFULL {
 			if specialIdleTimer > 0 {
-				specialIdleTimer -= 1;
-			}
-			
-			if specialIdleTimer <= 0 {
-				specialIdleTimer = 0;
-				specialIdle = true;
+				specialIdleTimer--;
+			} else {
+				if !specialIdle {
+					specialIdle = true;
+					image_index = 0;
+				}
 			}
 		} else {
 			specialIdleTimer = specialIdleFrames;
 			specialIdle = false;
-		}
-		
-		if specialIdleTimer <= 0 {
-			specialIdle = true;
-		}
-		
-		if specialIdleTimer <= 3 && specialIdleTimer > 0 {
-			image_index = 0;
 		}
 	#endregion
 }
@@ -518,12 +541,8 @@ function scr_BasicControlsSpeedStep4() {
 		}
 	#endregion
 
-	#region //Level Tracker Alpha
-		if place_meeting(x, y, obj_LevelDoorHead) && global.Opacity < 1 {
-			global.Opacity += 0.05;
-		} else if !place_meeting(x, y, obj_LevelDoorHead) && global.Opacity > 0 {
-			global.Opacity += -0.05;
-		}
+	#region //TENSION Charge
+		scr_PlayerCharge();
 	#endregion
 }
 
@@ -1009,7 +1028,7 @@ function scr_GeneralAnimationsSpeed() {
 	#endregion
 	
 	#region //Balancing
-		if ground && vel == 0 && !look_up && !ducking && !railGrind && !stomped {
+		if ground && vel == 0 && !look_up && !ducking && !preCharge && !railGrind && !stomped {
 			if !leftEdge {
 				if !leftFacer {
 					if visXScale == 1 {
@@ -1043,7 +1062,36 @@ function scr_GeneralAnimationsSpeed() {
 			}
 			
 			image_speed = 1;
-			mask_index = idle_Mask
+			mask_index = idle_Mask;
+		}
+	#endregion
+	
+	#region //Charging
+		if preCharge {
+			if !charging {
+				if !leftFacer {
+					sprite_index = sprPreCharge;
+				} else {
+					if face_Left {
+						sprite_index = sprPreChargeLeft;
+					} else {
+						sprite_index = sprPreChargeRight;
+					}
+				}
+			} else {
+				if !leftFacer {
+					sprite_index = sprCharging;
+				} else {
+					if face_Left {
+						sprite_index = sprChargingLeft;
+					} else {
+						sprite_index = sprChargingRight;
+					}
+				}
+			}
+			
+			image_speed = 1.5;
+			mask_index = idle_Mask;
 		}
 	#endregion
 }
@@ -1052,8 +1100,8 @@ function scr_GroundAnimationSpeed() {
 	var _speed = vel;
 	
 	#region //Ground
-		if ground && !ducking && !sliding && !airDash && !stomping && !stomped && !jumping && !railGrind && !railGrindCrouch && !dJumping && !skid && !prepare {
-			if abs(_speed) < acc {
+		if ground && canIdle && !specialIdle && !preCharge && !ducking && !look_up && !sliding && !stomped && !jumping && !railGrind && !dJumping && !skid && !prepare {
+			if abs(_speed) < normalAcc {
 				if !leftFacer {
 					sprite_index = sprIdle;
 				} else {
@@ -1078,17 +1126,17 @@ function scr_GroundAnimationSpeed() {
 					}
 						
 					if abs(_speed) < max_Speed / 6 {
-						image_speed = 0.25;
+						image_speed = walkSpd1;
 					} else if abs(_speed) >= max_Speed / 6 && abs(_speed) < max_Speed / 3 {
-						image_speed = 0.5;
+						image_speed = walkSpd2;
 					} else if abs(_speed) >= max_Speed / 3 && abs(_speed) < max_Speed / 1.5 {
-						image_speed = 1;
+						image_speed = walkSpd3;
 					} else if abs(_speed) >= max_Speed / 1.5 && abs(_speed) < max_Speed / 1.3 {
-						image_speed = 1.25;
+						image_speed = walkSpd4;
 					} else if abs(_speed) >= max_Speed / 1.3 && abs(_speed) < max_Speed {
-						image_speed = 1.75;
+						image_speed = walkSpd5;
 					}
-				} else if abs(_speed) >= max_Speed && abs(groundSpeed) < full_Speed {
+				} else if abs(_speed) >= max_Speed && abs(_speed) < full_Speed {
 					if !leftFacer {
 						sprite_index = sprRun;
 					} else {
@@ -1099,10 +1147,16 @@ function scr_GroundAnimationSpeed() {
 						}
 					}
 						
-					if abs(_speed) < max_Speed * 1.5 {
-						image_speed = 2;
+					if abs(_speed) < max_Speed * 1.05 {
+						image_speed = runSpd1;
+					} else if abs(_speed) >= max_Speed * 1.05 && abs(_speed) < max_Speed * 1.1 {
+						image_speed = runSpd2;
+					} else if abs(_speed) >= max_Speed * 1.1 && abs(_speed) < max_Speed * 1.15 {
+						image_speed = runSpd3;
+					} else if abs(_speed) >= max_Speed * 1.15 && abs(_speed) < max_Speed * 1.2 {
+						image_speed = runSpd4;
 					} else {
-						image_speed = 2.25;
+						image_speed = runSpd5;
 					}
 				} else if abs(_speed) >= full_Speed {
 					if !leftFacer {
@@ -1114,8 +1168,14 @@ function scr_GroundAnimationSpeed() {
 							sprite_index = sprFullSpeedRunRight;
 						}
 					}
-						
-					image_speed = 2.5;
+					
+					if abs(_speed) < full_Speed * 1.25 {
+						image_speed = fullSpd1;
+					} else if abs(_speed) >= full_Speed * 1.25 && abs(_speed) < full_Speed * 1.5 {
+						image_speed = fullSpd2;
+					} else {
+						image_speed = fullSpd3;
+					}
 				}
 			}
 					
@@ -1606,7 +1666,11 @@ function scr_VariableJumping() {
 
 //Player Movement
 function scr_PlayerMoveLeft() {
-	if !playerHurt && !prepare && noMoveTimer == 0 {
+	if !playerHurt && !prepare && !preCharge && noMoveTimer == 0 && canMoveLeft {
+		if vel == 0 && ground && !pushingWall {
+			image_index = 0;
+		}
+		
 		if !sliding && !wallJump {
 			if leftFacer {
 				face_Left = true;
@@ -1634,7 +1698,11 @@ function scr_PlayerMoveLeft() {
 }
 
 function scr_PlayerMoveRight() {
-	if !playerHurt && !prepare && noMoveTimer == 0 {
+	if !playerHurt && !prepare && !preCharge && noMoveTimer == 0 && canMoveRight {
+		if vel == 0 && ground && !pushingWall {
+			image_index = 0;
+		}
+		
 		if !sliding && !wallJump {
 			if leftFacer {
 				face_Left = false;
@@ -1659,4 +1727,141 @@ function scr_PlayerMoveRight() {
 			}
 		}
 	}
+}
+	
+//TENSION Charging
+function scr_PlayerCharge() {
+	#region //See if you CAN Charge
+		canCharge = abs(vel) <= normalAcc && ground && !stomped && !playerHurt && !rushMode && !pushingWall;
+	#endregion
+	
+	#region //Start Charging
+		if canCharge && !preCharge && look_up && action_Key_Held {
+			image_index = 0;
+			preCharge = true;
+			look_up = false;
+			obj_SFXManager.block = true;
+		}
+		
+		if preCharge {
+			if action_Key_Held && canCharge {
+				if preChargeTimer > 0 {
+					preChargeTimer--;
+				} else {
+					if !charging {
+						instance_create_depth(-1000, -100, depth + 1, obj_ImpactFrame);
+						image_index = 0;
+						charging = true;
+						scr_StompedVFX(-5, 1);
+					
+						if sonicRush {
+							obj_SFXManager.sonicRush = true;
+						} else if blazeRush {
+							obj_SFXManager.blazeRush = true;
+						}
+					}
+				}
+			} else {
+				preCharge = false;
+			}
+		} else {
+			preChargeTimer = preChargeFrames;
+		}
+	#endregion
+	
+	#region //Keep Charging
+		if charging {
+			if boostChargeTimer > 0 {
+				boostChargeTimer--;
+			}
+			
+			if action_Key_Held && canCharge {
+				if boostEnergy < maxBoostEnergy {
+					if chargeTimer > 0 {
+						chargeTimer--;
+						
+						if altChargeTimer > 0 {
+							altChargeTimer--;
+							scr_ScreenShake(0.1);
+							scr_ControllerRumble(0.05);
+						} else {
+							altChargeTimer = altChargeFrames;
+							boostEnergy += 5;
+							obj_SFXManager.rushModeTrick = true;
+						}
+					} else {
+						if altChargeTimer > 0 {
+							altChargeTimer--;
+							scr_ScreenShake(0.25);
+							scr_ControllerRumble();
+						} else {
+							altChargeTimer = round(altChargeFrames / 2);
+							boostEnergy += 5;
+							obj_SFXManager.rushModeTrick = true;
+						}
+					}
+				} else {
+					if !rushMode {
+						if rushChargeTimer > 0 {
+							rushChargeTimer--;
+							
+							if rushChargeTimer >= rushChargeFrames - 1 {
+								if sonicRush {
+									obj_SFXManager.sonicRush = true;
+								} else if blazeRush {
+									obj_SFXManager.blazeRush = true;
+								}
+							}
+							
+							if altChargeTimer > 0 {
+								altChargeTimer--;
+								scr_ScreenShake(0.25);
+								scr_ControllerRumble(0.4);
+							} else {
+								altChargeTimer = altChargeFrames * 2;
+								scr_StompedVFX(-5);
+								obj_SFXManager.funkinFav = true;
+							}
+						} else {
+							scr_EnergyPlayer(10, self);
+							scr_StompedVFX(-5, 1.5);
+							preCharge = false;
+							charging = false;
+							
+							if sonicRush {
+								obj_SFXManager.breakSonic = true;
+							} else if blazeRush {
+								obj_SFXManager.breakBlaze = true;
+							}
+						}
+					} else {
+						scr_EnergyPlayer(10, self);
+						scr_StompedVFX(-5, 1.5);
+						preCharge = false;
+						charging = false;
+						
+						if sonicRush {
+							obj_SFXManager.breakSonic = true;
+						} else if blazeRush {
+							obj_SFXManager.breakBlaze = true;
+						}
+					}
+				}
+			} else {
+				preCharge = false;
+				charging = false;
+				
+				if sonicRush {
+					obj_SFXManager.breakSonic = true;
+				} else if blazeRush {
+					obj_SFXManager.breakBlaze = true;
+				}
+			}
+		} else {
+			chargeTimer = chargeFrames;
+			altChargeTimer = altChargeFrames;
+			rushChargeTimer = rushChargeFrames;
+			boostChargeTimer = boostChargeFrames;
+		}
+	#endregion
 }

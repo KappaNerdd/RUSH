@@ -1,8 +1,8 @@
 global.Death = false;
 global.DeathCountdown = 90;
 
-if instance_exists(obj_PowerOrb) {
-	obj_PowerOrb.active = true;
+if instance_exists(obj_PowerCapsule) {
+	obj_PowerCapsule.active = true;
 }
 
 if global.PlayerExtraLives > 0 {

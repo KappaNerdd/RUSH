@@ -31,7 +31,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_LoneFalling",
+    "path":"sprites/spr_LoneFalling/spr_LoneFalling.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }

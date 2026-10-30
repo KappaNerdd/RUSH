@@ -20,6 +20,9 @@ function scr_SpriteDataKappaNormal() {
 	boostingSprite = spr_KappaBoost;
 	boostingSpriteSimple = spr_KappaBoostSimple;
 	
+	chargingSprite = spr_KappaBoostCharge;
+	chargingSpriteSimple = spr_KappaBoostChargeSimple;
+	
 	stompingSprite = spr_KappaStompingVFX;
 	stompedSprite = spr_KappaStompedVFX;
 	
@@ -128,4 +131,8 @@ function scr_SpriteDataKappaNormal() {
 	//Free-Fall
 	sprFreeFall = spr_KappaCDTwirl;
 	sprFallDash = spr_KappaDJump;
+	
+	//Charging
+	sprPreCharge = spr_KappaPreCharge;
+	sprCharging = spr_KappaCharging;
 }

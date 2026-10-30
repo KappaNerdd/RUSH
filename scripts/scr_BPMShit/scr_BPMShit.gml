@@ -6,10 +6,14 @@ function scr_BPMCreate(_bpm = 120, _frames = 60) {
 }
 
 function scr_BPMStep() {
-	var _musOff = 0;	
-	var _currentPos = audio_sound_get_track_position(obj_MusicManager.songInstance) + _musOff;
+	if audio_is_playing(obj_MusicManager.songInstance) {
+		var _musOff = 0;	
+		var _currentPos = audio_sound_get_track_position(obj_MusicManager.songInstance) + _musOff;
 
-	global.MainBeat = _currentPos % global.Beat;
+		global.MainBeat = _currentPos % global.Beat;
+	} else {
+		global.MainBeat = 0;
+	}
 }
 
 function scr_GetMainBeat() {

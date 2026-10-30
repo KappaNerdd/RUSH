@@ -51,4 +51,21 @@ function scr_CharDataLucifer() {
 	//Stomp Recovery
 	stompedTimer = 0;
 	stompedFrames = 26;
+	
+	//Animation Speeds
+	walkSpd1 = 0.25;
+	walkSpd2 = 0.4;
+	walkSpd3 = 0.75;
+	walkSpd4 = 1;
+	walkSpd5 = 1.25;
+		
+	runSpd1 = 1.25;
+	runSpd2 = 1.5;
+	runSpd3 = 1.75;
+	runSpd4 = 2;
+	runSpd5 = 2.25;
+		
+	fullSpd1 = 2.25;
+	fullSpd2 = 2.5;
+	fullSpd3 = 2.75;
 }

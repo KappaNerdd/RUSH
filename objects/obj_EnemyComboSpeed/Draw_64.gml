@@ -40,7 +40,7 @@ if enemyCombo > 0 {
 	
 	if global.MIND {
 		_comboHits = spr_EnemyComboHITSHead;
-		_comboFont = global.EnemyComboFontHead;
+		_comboFont = scr_FontAnim();
 	}
 
 	draw_set_font(_comboFont);
@@ -56,6 +56,6 @@ if enemyCombo > 0 {
 	draw_set_font(global.font_main);
 	
 	draw_sprite_ext(sprite_index, image_index, comboX + newX3, comboY + newY3 - 30, sizeChange, sizeChange, 0, c_white, image_alpha);
-	draw_sprite_ext(_comboHits, image_index, comboX + newX + 80, comboY + newY, sizeChange, sizeChange, 0, c_white, image_alpha);
-	draw_sprite_ext(spr_Pixel, 0, comboX + newY + 10, comboY + newX + 30, 75 * (enemyComboTimer / enemyComboFrames), 1.5, 0, scr_AltRGB("p2"), image_alpha);
+	draw_sprite_ext(_comboHits, image_index, comboX + newX + 50, comboY + newY, sizeChange, sizeChange, 0, c_white, image_alpha);
+	draw_sprite_ext(spr_Pixel, 0, comboX + newY + 10, comboY + newX + 30, 50 * (enemyComboTimer / enemyComboFrames), 1.5, 0, scr_AltRGB("p2"), image_alpha);
 }

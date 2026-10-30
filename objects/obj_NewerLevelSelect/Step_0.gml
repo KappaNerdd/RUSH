@@ -1,149 +1,5 @@
 getCharacterControls();
 
-#region //Animations
-	#region //Sonic Rush Spikes
-		if !global.SimplifyVFX {
-			srSpikesFrames++;
-		}
-		
-		if srSpikesFrames >= 20 {
-			srSpikesFrames = 0;
-		}
-	#endregion
-	
-	#region //BPM Shit
-		extraScale = lerp(extraScale, 0, 0.15);
-		scr_BPMStep();
-		
-		if scr_GetMainBeat() < scr_GetBeatProg() {
-			if !global.SimplifyVFX {
-				extraScale = 1;
-			}
-		}
-	#endregion
-	
-	#region //Text Background
-		if !global.SimplifyVFX {
-			backTextX--;
-			otherBackTextX++;
-		
-			if backTextX <= -384 {
-				backTextX = baseTextX;
-				otherBackTextX = otherBaseTextX;
-			}
-		}
-	#endregion
-	
-	#region //Char Floating
-		//Player
-		char1XAlt = lengthdir_x(20, char1HAngle);
-		char1HAngle += char1HSpeed;
-		
-		char1YAlt = lengthdir_y(20, char1VAngle);
-		char1VAngle += char1VSpeed;
-	
-		char1Angle += ((char1RotSpeed) * sin(char1RotOff / 4));
-		char1RotOff += char1RotSpeed;
-		
-		//Partner
-		char2XAlt = lengthdir_x(20, char2HAngle);
-		char2HAngle += char2HSpeed;
-		
-		char2YAlt = lengthdir_y(20, char2VAngle);
-		char2VAngle += char2VSpeed;
-		
-		char2Angle += ((char2RotSpeed) * sin(char2RotOff / 4));
-		char2RotOff += char2RotSpeed;
-	#endregion
-	
-	#region //Character Movement
-		if !cancelled {
-			if !speedLevel && !actionLevel {
-				char1X = lerp(char1X, 150, 0.05);
-				char2X = lerp(char2X, 618, 0.05);
-			} else if speedLevel {
-				if !levelChoice {
-					char1X = lerp(char1X, 400, 0.05);
-					char2X = lerp(char2X, 618, 0.05);
-				} else {
-					char1X = lerp(char1X, 225, 0.05);
-					char2X = lerp(char2X, 400, 0.05);
-				}
-			}
-		}
-	#endregion
-	
-	#region //Lock
-		if lock {
-			if lockFrames < 5 {
-				if !global.SimplifyVFX {
-					lockFrames += lockAnim;
-				} else {
-					lock = false;
-					lockFrames = 0;
-				}
-			} else {
-				lock = false;
-				lockFrames = 0;
-			}
-		}
-	#endregion
-	
-	#region //MIND & Rank Animations
-		if !global.SimplifyVFX {
-			mindFrames += mindAnim;
-		}
-		
-		if mindFrames >= mindLimit {
-			mindFrames = 0;
-		}
-		
-		if !global.SimplifyVFX {
-			rankFrames += rankAnim;
-		}
-		
-		if rankFrames >= 60 {
-			rankFrames = 0;
-		}
-	#endregion
-	
-	#region //Alpha Shit
-		if speedStage or actionStage {
-			if !confirm {
-				levelAlpha = lerp(levelAlpha, 0.45, 0.1);
-			} else {
-				if confirmTimer > 45 {
-					levelAlpha = lerp(levelAlpha, 0.45, 0.1);
-				} else {
-					levelAlpha = lerp(levelAlpha, 0, 0.1);
-				}
-			}
-		} else {
-			levelAlpha = lerp(levelAlpha, 0, 0.1);
-		}
-	#endregion
-	
-	#region //Name Text
-		nameAlpha = lerp(nameAlpha, 1, 0.075);
-		
-		if !speedStage && !actionStage {
-			nameX = lerp(nameX, 384, 0.075);
-			nameY = lerp(nameY, 220, 0.075);
-		} else if speedStage {
-			if !speedLevel {
-				nameX = lerp(nameX, 384, 0.075);
-				nameY = lerp(nameY, 432 - 220, 0.075);
-			} else {
-				nameX = lerp(nameX, 235, 0.075);
-				nameY = lerp(nameY, 205, 0.075);
-				
-				otherNameX = lerp(otherNameX, 275, 0.075);
-				otherNameY = lerp(otherNameY, 380, 0.075);
-			}
-		}
-	#endregion
-#endregion
-
 #region //Extra Shits
 	var _modeLength = array_length(mode) - 1;
 	
@@ -391,20 +247,20 @@ if !confirm {
 							lock = true;
 							obj_SFXManager.funkinLocked = true;
 						}
-					} else
+					} else {
 				#endregion
-			
-				#region //Stage Choices
+				
+					//Stage Choices
 					#region //Speed
 						if speedStage {
 							if !speedLevel {
 								if !scr_SStageCheck()[0][2] {
 									speedLevel = true;
 									obj_SFXManager.menuPop = true;
-								
+							
 									mode2X = menuBallX + lengthdir_x(111 + (extraScale), menuBallAngle + ((360 / array_length(global.speedStageData)) * global.S_StageSelected) + 90);
 									mode2Y = 241 + menuBallY + lengthdir_y(350 + (extraScale), menuBallAngle + ((360 / array_length(global.speedStageData)) * global.S_StageSelected) + 90);
-									
+							
 									otherNameX = nameX;
 									otherNameY = nameY;
 									nameAlpha = 0;
@@ -434,7 +290,29 @@ if !confirm {
 					#region //Action
 						
 					#endregion
-				#endregion
+				}
+			}
+		#endregion
+		
+		#region //Boombox
+			if levelChoice {
+				if action1_Key {
+					if scr_SLevelCheck().complete {
+						obj_SFXManager.menuPop = true;
+						
+						if global.Jukebox < 2 {
+							global.Jukebox++;
+						} else {
+							global.Jukebox = 0;
+						}
+					} else {
+						obj_SFXManager.menuCancel = true;
+					}
+				}
+				
+				if !scr_SLevelCheck().complete {
+					global.Jukebox = false;
+				}
 			}
 		#endregion
 	
@@ -680,3 +558,147 @@ if !confirm {
 		}
 	#endregion
 }
+
+#region //Animations
+	#region //Sonic Rush Spikes
+		if !global.SimplifyVFX {
+			srSpikesFrames++;
+		}
+		
+		if srSpikesFrames >= 20 {
+			srSpikesFrames = 0;
+		}
+	#endregion
+	
+	#region //BPM Shit
+		extraScale = lerp(extraScale, 0, 0.15);
+		scr_BPMStep();
+		
+		if scr_GetMainBeat() < scr_GetBeatProg() {
+			if !global.SimplifyVFX {
+				extraScale = 1;
+			}
+		}
+	#endregion
+	
+	#region //Text Background
+		if !global.SimplifyVFX {
+			backTextX--;
+			otherBackTextX++;
+		
+			if backTextX <= -384 {
+				backTextX = baseTextX;
+				otherBackTextX = otherBaseTextX;
+			}
+		}
+	#endregion
+	
+	#region //Char Floating
+		//Player
+		char1XAlt = lengthdir_x(20, char1HAngle);
+		char1HAngle += char1HSpeed;
+		
+		char1YAlt = lengthdir_y(20, char1VAngle);
+		char1VAngle += char1VSpeed;
+	
+		char1Angle += ((char1RotSpeed) * sin(char1RotOff / 4));
+		char1RotOff += char1RotSpeed;
+		
+		//Partner
+		char2XAlt = lengthdir_x(20, char2HAngle);
+		char2HAngle += char2HSpeed;
+		
+		char2YAlt = lengthdir_y(20, char2VAngle);
+		char2VAngle += char2VSpeed;
+		
+		char2Angle += ((char2RotSpeed) * sin(char2RotOff / 4));
+		char2RotOff += char2RotSpeed;
+	#endregion
+	
+	#region //Character Movement
+		if !cancelled {
+			if !speedLevel && !actionLevel {
+				char1X = lerp(char1X, 150, 0.05);
+				char2X = lerp(char2X, 618, 0.05);
+			} else if speedLevel {
+				if !levelChoice {
+					char1X = lerp(char1X, 400, 0.05);
+					char2X = lerp(char2X, 618, 0.05);
+				} else {
+					char1X = lerp(char1X, 225, 0.05);
+					char2X = lerp(char2X, 400, 0.05);
+				}
+			}
+		}
+	#endregion
+	
+	#region //Lock
+		if lock {
+			if lockFrames < 5 {
+				if !global.SimplifyVFX {
+					lockFrames += lockAnim;
+				} else {
+					lock = false;
+					lockFrames = 0;
+				}
+			} else {
+				lock = false;
+				lockFrames = 0;
+			}
+		}
+	#endregion
+	
+	#region //MIND & Rank Animations
+		if !global.SimplifyVFX {
+			mindFrames += mindAnim;
+		}
+		
+		if mindFrames >= mindLimit {
+			mindFrames = 0;
+		}
+		
+		if !global.SimplifyVFX {
+			rankFrames += rankAnim;
+		}
+		
+		if rankFrames >= 60 {
+			rankFrames = 0;
+		}
+	#endregion
+	
+	#region //Alpha Shit
+		if speedStage or actionStage {
+			if !confirm {
+				levelAlpha = lerp(levelAlpha, 0.45, 0.1);
+			} else {
+				if confirmTimer > 45 {
+					levelAlpha = lerp(levelAlpha, 0.45, 0.1);
+				} else {
+					levelAlpha = lerp(levelAlpha, 0, 0.1);
+				}
+			}
+		} else {
+			levelAlpha = lerp(levelAlpha, 0, 0.1);
+		}
+	#endregion
+	
+	#region //Name Text
+		nameAlpha = lerp(nameAlpha, 1, 0.075);
+		
+		if !speedStage && !actionStage {
+			nameX = lerp(nameX, 384, 0.075);
+			nameY = lerp(nameY, 220, 0.075);
+		} else if speedStage {
+			if !speedLevel {
+				nameX = lerp(nameX, 384, 0.075);
+				nameY = lerp(nameY, 432 - 220, 0.075);
+			} else {
+				nameX = lerp(nameX, 235, 0.075);
+				nameY = lerp(nameY, 205, 0.075);
+				
+				otherNameX = lerp(otherNameX, 275, 0.075);
+				otherNameY = lerp(otherNameY, 380, 0.075);
+			}
+		}
+	#endregion
+#endregion

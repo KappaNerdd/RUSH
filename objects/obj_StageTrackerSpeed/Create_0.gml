@@ -1,13 +1,12 @@
-rankS_Time = 055;
-rankA_Time = 120;
-rankB_Time = 150;
-rankC_Time = 190;
-rankD_Time = 250;
-rankF_Time = 300;
-
-totalSeconds = 0;
-
-instance_create_depth(x, y, depth, obj_NewHealthHUD);
+ranks = [
+	[spr_RankFNew, spr_RankFHead],
+	[spr_RankDNew, spr_RankDHead],
+	[spr_RankCNew, spr_RankCHead],
+	[spr_RankBNew, spr_RankBHead],
+	[spr_RankANew, spr_RankAHead],
+	[spr_RankSNew, spr_RankSHead],
+	[spr_RankPNew, spr_RankPHead],
+]
 
 if !global.FreeFall {
 	global.PRank = true;
@@ -60,3 +59,8 @@ if !global.FreeFall {
 	instance_create_depth(x, y, depth, obj_CameraSpeed);
 	scr_SetCamFollow(global.PlayerID);
 }
+
+instance_create_depth(x, y, depth, obj_HUDNewTimer);
+instance_create_depth(x, y, depth, obj_HUDNewPoints);
+instance_create_depth(x, y, depth, obj_HUDNewTrinkets);
+instance_create_depth(x, y, depth, obj_HUDNewEnemies);

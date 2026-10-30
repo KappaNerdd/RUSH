@@ -66,7 +66,7 @@ function scr_BoostCreate() {
 	maxBoostEnergy = 300;
 	
 	boostBarTimer = 0;
-	boostBarFrames = 18;
+	boostBarFrames = 12;
 	
 	stealBoost = false;
 	boostStealer = 0;
@@ -85,15 +85,20 @@ function scr_BoostCreate() {
 function scr_BoostingStep() {
 	#region //Extras
 		//Check if you CAN boost & Direciton check
-		var _willBoost = !playerHurt && !instance_exists(obj_CutsceneParent) && can_MoveFULL && !airBoost && !global.Death && boostEnergy > 5 && !prepare;
-		var _dirCheck = right_Key - left_Key;
+		var _willBoost = !playerHurt && !instance_exists(obj_CutsceneParent) && can_MoveFULL && !airBoost && !global.Death && boostEnergy > 0 && !prepare;
+		var _boostPower = boost_Speed;
+		
+		//Power TENSION boost if certain conditions are met
+		if boostChargeTimer <= 0 or rushMode {
+			_boostPower = ceil(boost_Speed * 1.1);
+		}
 		
 		//Make sure your TENSION Meter can't go below 0
 		if boostEnergy <= 0 {
 			boostEnergy = 0;
 		}
 	
-		//Restart Air Boost when hitting the ground
+		//Restart Air-Boost when hitting the ground
 		if ground {
 			airBoost = false;
 		}
@@ -144,70 +149,70 @@ function scr_BoostingStep() {
 			if !left_Key && !right_Key {
 				if leftFacer {
 					if face_Left {
-						if vel > -boost_Speed {
-							vel = -boost_Speed;
+						if vel > -_boostPower {
+							vel = -_boostPower;
 						}
 
 						scr_RushBoostBreakVFX(-40);
 					} else {
-						if vel < boost_Speed {
-							vel = boost_Speed;
+						if vel < _boostPower {
+							vel = _boostPower;
 						}
 				
 						scr_RushBoostBreakVFX(40);
 					}
 				} else {
 					if visXScale == -1 {
-						if vel > -boost_Speed {
-							vel = -boost_Speed;
+						if vel > -_boostPower {
+							vel = -_boostPower;
 						}
 				
 						scr_RushBoostBreakVFX(-40);
 					} else {
-						if vel < boost_Speed {
-							vel = boost_Speed;
+						if vel < _boostPower {
+							vel = _boostPower;
 						}
 				
 						scr_RushBoostBreakVFX(40);
 					}
 				}
 			} else if left_Key {
-				if vel > -boost_Speed {
-					vel = -boost_Speed;
+				if vel > -_boostPower {
+					vel = -_boostPower;
 				}
 
 				scr_RushBoostBreakVFX(-40);
 			} else if right_Key {
-				if vel < boost_Speed {
-					vel = boost_Speed;
+				if vel < _boostPower {
+					vel = _boostPower;
 				}
 				
 				scr_RushBoostBreakVFX(40);
 			} else if right_Key && left_Key {
 				if leftFacer {
 					if face_Left {
-						if vel > -boost_Speed {
-							vel = -boost_Speed;
+						if vel > -_boostPower {
+							vel = -_boostPower;
 						}
 				
 						scr_RushBoostBreakVFX(-40);
 					} else {
-						if vel < boost_Speed {
-							vel = boost_Speed;
+						if vel < _boostPower {
+							vel = _boostPower;
 						}
 				
 						scr_RushBoostBreakVFX(40);
 					}
 				} else {
 					if visXScale == -1 {
-						if vel > -boost_Speed {
-							vel = -boost_Speed;
+						if vel > -_boostPower {
+							vel = -_boostPower;
 						}
 				
 						scr_RushBoostBreakVFX(-40);
 					} else {
-						if vel < boost_Speed {
-							vel = boost_Speed;
+						if vel < _boostPower {
+							vel = _boostPower;
 						}
 				
 						scr_RushBoostBreakVFX(40);
@@ -247,11 +252,11 @@ function scr_BoostingStep() {
 			boost = false;
 		
 			if vel > 0 {
-				if vel == boost_Speed {
+				if vel == _boostPower {
 					vel = full_Speed;
 				}
 			} else if vel < 0 {
-				if vel == -boost_Speed {
+				if vel == -_boostPower {
 					vel = -full_Speed;
 				}
 			}
@@ -1234,7 +1239,39 @@ function scr_RushModeColorDraw() {
 			#endregion
 		
 			if global.Particles {
-				draw_sprite_ext(_boosting, boostingFrames, x - angleSin * 16, floor(y - angleCos * 16), _boostXscale, 1, _boostAngle, c_white, 0.5);
+				draw_sprite_ext(_boosting, boostingFrames, x - angleSin * 16, floor(y - angleCos * 16), _boostXscale, 1, _boostAngle, c_white, 0.4);
+			}
+		}
+	#endregion
+	
+	#region //Charging Sprite
+		if charging {
+			#region //Boost Sprite
+				var _boosting = chargingSprite;
+		
+				if global.SimplifyVFX {
+					_boosting = chargingSpriteSimple;
+				}
+		
+				var _boostingFrames = sprite_get_number(_boosting);
+			
+				if boostingFrames < _boostingFrames {
+					boostingFrames += anims;
+				} else {
+					boostingFrames = 0;
+				}
+			#endregion
+		
+			#region //Charge Boost
+				var _boostScale = 1;
+				
+				if boostEnergy >= maxBoostEnergy {
+					_boostScale = 1.5;
+				}
+			#endregion
+		
+			if global.Particles {
+				draw_sprite_ext(_boosting, boostingFrames, x - angleSin * 16, floor(y - angleCos * 16), _boostScale, _boostScale, -90, c_white, 1);
 			}
 		}
 	#endregion

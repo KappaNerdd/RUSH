@@ -16,7 +16,7 @@ boostShakeFrames = 30;
 shaking = 3;
 
 //Actual Meter
-meterLimit = 20;
+meterLimit = 21;
 meterEnergy = 0;
 meterIndex = 0;
 meterAnim = 1 / 5;
@@ -37,5 +37,5 @@ for(var i = 0; i < 3; i++) {
 //Icon Shit
 iconFrames = 0;
 iconAnim = 1 / 12;
-iconX = meterX + (10 * meterLimit) + 20;
+iconX = meterX + (8 * meterLimit) + 20;
 iconY = meterY;

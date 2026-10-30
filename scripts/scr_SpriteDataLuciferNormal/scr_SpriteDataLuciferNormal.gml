@@ -16,6 +16,9 @@ function scr_SpriteDataLuciferNormal() {
 	boostingSprite = spr_LuciferBoost;
 	boostingSpriteSimple = spr_LuciferBoostSimple;
 	
+	chargingSprite = spr_LuciferBoostCharge;
+	chargingSpriteSimple = spr_LuciferBoostChargeSimple;
+	
 	stompingSprite = spr_LuciferStompingVFX;
 	stompedSprite = spr_LuciferStompedVFX;
 	
@@ -123,4 +126,8 @@ function scr_SpriteDataLuciferNormal() {
 	//Free-Fall
 	sprFreeFall = spr_LuciferCDTwirl;
 	sprFallDash = spr_LuciferFallDash;
+	
+	//Charging
+	sprPreCharge = spr_KappaPreCharge;
+	sprCharging = spr_KappaCharging;
 }

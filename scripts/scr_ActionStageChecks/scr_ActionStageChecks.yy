@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_ActionStageChecks",
   "parent":{
-    "name":"Level Check System",
-    "path":"folders/Scripts/Systems/Level Check System.yy",
+    "name":"Checking Systems",
+    "path":"folders/Scripts/Systems/Checking Systems.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

@@ -97,8 +97,8 @@ if !completed && !died {
 					}
 				} else {
 					if charTrick >= i + 1 {
-						startIX[i] = scr_Approach(startIX[i], iconThreshX, 10);
-						startIY[i] = scr_Approach(startIY[i], iconThreshY, 10.75);
+						startIX[i] = scr_Approach(startIX[i], iconThreshX, 11);
+						startIY[i] = scr_Approach(startIY[i], iconThreshY, 10.05);
 					}
 				
 					if startIY[i] >= iconThreshY && !iconBoost[i] {

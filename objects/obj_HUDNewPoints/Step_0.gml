@@ -1,0 +1,41 @@
+if !global.MIND {
+	if global.Girly {
+		sprite_index = spr_HUDPointsNewL;
+	} else {
+		sprite_index = spr_HUDPointsNewK;
+	}
+} else {
+	if global.Girly {
+		sprite_index = spr_HUDPointsNewHeadL
+	} else {
+		sprite_index = spr_HUDPointsNewHeadK;
+	}
+}
+
+altScore = lerp(altScore, global.GameScore, 0.2);
+
+if altScore <= 0 {
+	altScore = 0;
+}
+
+if global.GameScore <= 0 {
+	global.GameScore = 0;
+}
+
+if global.MIND {
+	rankFrames = image_index;
+} else {
+	if rankFrames < 60 {
+		rankFrames += rankAnim;
+	} else {
+		rankFrames = 0;
+	}
+}
+
+if rankCheck != global.RankScore {
+	obj_SFXManager.funkinLocked = true;
+	rankCheck = global.RankScore;
+	rankScale = 1;
+}
+
+rankScale = lerp(rankScale, 0.5, 0.1);

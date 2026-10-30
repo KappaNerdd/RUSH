@@ -1048,6 +1048,7 @@
 				naming: { //Character Names
 					full: "name_Kappa", //Full name
 					first: "name_Kap", //First name
+					charID: "kappa", //ID for shit
 				},
 				
 				check: { //Multiple Checks for the character
@@ -1174,6 +1175,7 @@
 				naming: { //Character Names
 					full: "name_Kappa", //Full name
 					first: "name_Kap", //First name
+					charID: "kappa", //ID for shit
 				},
 				
 				check: { //Multiple Checks for the character
@@ -1309,6 +1311,7 @@
 				naming: { //Character Names
 					full: "name_Lucifer", //Full name
 					first: "name_Luci", //First name
+					charID: "lucifer", //ID for shit
 				},
 				
 				check: { //Multiple Checks for the character
@@ -1437,6 +1440,7 @@
 				naming: { //Character Names
 					full: "name_Sarah", //Full name
 					first: "name_Sar", //First name
+					charID: "sarah", //ID for shit
 				},
 				
 				check: { //Multiple Checks for the character
@@ -1565,6 +1569,7 @@
 				naming: { //Character Names
 					full: "name_Alone", //Full name
 					first: "name_Lone", //First name
+					charID: "lone", //ID for shit
 				},
 				
 				check: { //Multiple Checks for the character
@@ -1692,6 +1697,7 @@
 				naming: { //Character Names
 					full: "name_Brock", //Full name
 					first: "name_Bro", //First name
+					charID: "brock", //ID for shit
 				},
 				
 				check: { //Multiple Checks for the character
@@ -1819,6 +1825,7 @@
 				naming: { //Character Names
 					full: "name_Neegi", //Full name
 					first: "name_Nee", //First name
+					charID: "neegi", //ID for shit
 				},
 				
 				check: { //Multiple Checks for the character
@@ -1946,6 +1953,7 @@
 				naming: { //Character Names
 					full: "name_Cloee", //Full name
 					first: "name_Clo", //First name
+					charID: "cloee", //ID for shit
 				},
 				
 				check: { //Multiple Checks for the character
@@ -2073,6 +2081,7 @@
 				naming: { //Character Names
 					full: "name_Akira", //Full name
 					first: "name_AK", //First name
+					charID: "akira", //ID for shit
 				},
 				
 				check: { //Multiple Checks for the character
@@ -2202,6 +2211,7 @@
 				naming: { //Character Names
 					full: "name_Ivy", //Full name
 					first: "name_Ivy", //First name
+					charID: "ivy", //ID for shit
 				},
 				
 				check: { //Multiple Checks for the character
@@ -2328,6 +2338,7 @@
 				naming: { //Character Names
 					full: "name_Ivy", //Full name
 					first: "name_Ivy", //First name
+					charID: "ivy", //ID for shit
 				},
 				
 				check: { //Multiple Checks for the character
@@ -2851,6 +2862,8 @@
 	global.countUp = false;
 	global.seconds = 0;
 	global.minutes = 0;
+	
+	global.GameTime = 0;
 	global.GameScore = 0;
 	global.ScoreMult = 1;
 	global.Rings = 0;
@@ -2887,11 +2900,11 @@
 				stage_RM: rm_HeadSpeed1,
 				levelForced: false,
 				locked: false,
-				complete: false,
+				complete: true,
 				mind: true,
 				
 				//Rank Requirements
-				rankS_Time: 140,
+				rankS_Time: 100,
 				rankS_Score: 125000,
 				rankS_Ring: 260,
 				rankS_Enemy: 28,
@@ -2943,6 +2956,7 @@
 				totalTime: 99999,
 				minutes: 10,
 				seconds: 00.00,
+				gameTime: 600,
 				gameScore: 0000000,
 				rings: 0,
 				enemies: 0,
@@ -3027,6 +3041,7 @@
 				totalTime: 99999,
 				minutes: 10,
 				seconds: 00.00,
+				gameTime: 600,
 				gameScore: 0000000,
 				rings: 0,
 				enemies: 0,
@@ -3111,6 +3126,7 @@
 				totalTime: 99999,
 				minutes: 10,
 				seconds: 00.00,
+				gameTime: 600,
 				gameScore: 0000000,
 				rings: 0,
 				enemies: 0,
@@ -3195,6 +3211,7 @@
 				totalTime: 99999,
 				minutes: 10,
 				seconds: 00.00,
+				gameTime: 348,
 				gameScore: 0000000,
 				rings: 0,
 				enemies: 0,
@@ -3209,7 +3226,7 @@
 		],
 		
 		[ //Mind Levels (I keep switchin' between "Mind" and "Head." I don't know why.)
-			[spr_LevelIconOTD, spr_LevelOthertownDay, true],
+			[spr_LevelIconOTD, spr_LevelOthertownDay, false],
 			
 			{ //MIND Level 1
 				//Level Name & Number
@@ -3319,7 +3336,7 @@
 				mind: false,
 				
 				//Rank Requirements
-				rankS_Time: 140,
+				rankS_Time: 100,
 				rankS_Score: 125000,
 				rankS_Ring: 260,
 				rankS_Enemy: 28,
@@ -3371,6 +3388,7 @@
 				totalTime: 99999,
 				minutes: 99,
 				seconds: 59.99,
+				gameTime: 600,
 				gameScore: 0000000,
 				rings: 0,
 				enemies: 0,

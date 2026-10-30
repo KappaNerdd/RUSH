@@ -1,5 +1,5 @@
 //Extras
-meterEnergy = scr_Approach(meterEnergy, trackChar.boostEnergy, 1);
+meterEnergy = scr_Approach(meterEnergy, trackChar.boostEnergy, 2);
 sprite_index = scr_GetCharMeter();
 
 #region //Shaking
@@ -23,7 +23,7 @@ sprite_index = scr_GetCharMeter();
 #region //Actual Meter
 	for(var i = 0; i < 3; i++) {
 		for(var m = 0; m < meterLimit; m++) {
-			var _thresh = 5 * (m + 1) + (100 * i);
+			var _thresh = 5 * (m) + (100 * i);
 			
 			if meterEnergy >= _thresh {
 				meterScale[m][i] = scr_Approach(meterScale[m][i], 1, 0.2); 

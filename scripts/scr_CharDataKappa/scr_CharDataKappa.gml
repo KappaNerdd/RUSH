@@ -50,5 +50,21 @@ function scr_CharDataKappa() {
 	//Stomp Recovery
 	stompedTimer = 0;
 	stompedFrames = 26;
-
+	
+	//Animation Speeds
+	walkSpd1 = 0.25;
+	walkSpd2 = 0.5;
+	walkSpd3 = 1;
+	walkSpd4 = 1.25;
+	walkSpd5 = 1.5;
+		
+	runSpd1 = 1.5;
+	runSpd2 = 1.75;
+	runSpd3 = 2;
+	runSpd4 = 2.25;
+	runSpd5 = 2.5;
+		
+	fullSpd1 = 3;
+	fullSpd2 = 3.5;
+	fullSpd3 = 4;
 }

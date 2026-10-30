@@ -7,7 +7,7 @@ var _iconSprite = scr_GetCharEmblem();
 var _thresh = 425;
 
 if !global.MIND {
-	_trickFont = global.EnemyComboFont;
+	_trickFont = global.CounterFont;
 }
 
 if _trickNum >= iconLimit {
@@ -37,6 +37,12 @@ draw_set_valign(fa_middle);
 		gpu_set_fog(true, c_white, 0, 1);
 			draw_text_transformed_color(textX, extraTextY + textY, string(_trickNum), numberScale, numberScale, 0, c_white, c_white, scr_AltRGB(), scr_AltRGB(), image_alpha);
 		gpu_set_fog(false, c_black, 0, 1);
+	}
+	
+	if !global.MIND {
+		draw_set_font(global.CounterWhiteFont);
+			draw_text_transformed_color(textX, extraTextY + textY, string(_trickNum), numberScale, numberScale, 0, c_white, c_white, c_white, c_white, image_alpha);
+		draw_set_font(_trickFont);
 	}
 draw_set_halign(fa_left);
 draw_set_valign(fa_top);

@@ -73,7 +73,7 @@ function scr_EnemyStep() {
 				
 				scr_GivePoints(100 * scr_GetEnemyCombo());
 				
-				if instance_exists(obj_Timer) {
+				if instance_exists(obj_StageTrackerSpeed) {
 					global.EnemyCount++;
 				}
 				

@@ -1,13 +1,8 @@
 function scr_EnergyPlayer(_amount = 10, _person = global.PlayerID) {
 	if _person != "both" {
 		if !_person.rushMode {
-			if _person.boostEnergy < _person.maxBoostEnergy {
+			if _person.boostEnergy + _amount < _person.maxBoostEnergy {
 				_person.boostEnergy += _amount;
-				
-				if _person.boostEnergy + _amount >= _person.maxBoostEnergy {
-					_person.rushMode = true;
-					obj_SFXManager.rushModeGain = true;
-				}
 			} else {
 				if _amount > 0 {
 					_person.rushMode = true;
@@ -27,13 +22,8 @@ function scr_EnergyPlayer(_amount = 10, _person = global.PlayerID) {
 		}
 	} else {
 		if !global.PlayerID.rushMode {
-			if global.PlayerID.boostEnergy < global.PlayerID.maxBoostEnergy {
+			if global.PlayerID.boostEnergy + _amount < global.PlayerID.maxBoostEnergy {
 				global.PlayerID.boostEnergy += _amount;
-				
-				if global.PlayerID.boostEnergy + _amount >= global.PlayerID.maxBoostEnergy {
-					global.PlayerID.rushMode = true;
-					obj_SFXManager.rushModeGain = true;
-				}
 			} else {
 				if _amount > 0 {
 					global.PlayerID.rushMode = true;
@@ -54,13 +44,8 @@ function scr_EnergyPlayer(_amount = 10, _person = global.PlayerID) {
 		
 		if global.PartnerID != noone {
 			if !global.PartnerID.rushMode {
-				if global.PartnerID.boostEnergy < global.PartnerID.maxBoostEnergy {
+				if global.PartnerID.boostEnergy + _amount < global.PartnerID.maxBoostEnergy {
 					global.PartnerID.boostEnergy += _amount;
-					
-					if global.PartnerID.boostEnergy + _amount >= global.PartnerID.maxBoostEnergy {
-						global.PartnerID.rushMode = true;
-						obj_SFXManager.rushModeGain = true;
-					}
 				} else {
 					if _amount > 0 {
 						global.PartnerID.rushMode = true;

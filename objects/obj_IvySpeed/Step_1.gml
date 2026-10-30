@@ -839,7 +839,7 @@ if can_MoveFULL {
 		if _normalBull != noone {
 			with(_normalBull) {			
 				var _toji2 = instance_place(x, y, obj_EnemyParent);
-				var _monitor = instance_place(x, y, obj_PowerOrb);
+				var _monitor = instance_place(x, y, obj_PowerCapsule);
 		
 				if _toji2 {
 					_toji2.charKiller = other.id;
@@ -867,7 +867,7 @@ if can_MoveFULL {
 		if _bigBull != noone {
 			with(_bigBull) {			
 				var _toji2 = instance_place(x, y, obj_EnemyParent);
-				var _monitor = instance_place(x, y, obj_PowerOrb);
+				var _monitor = instance_place(x, y, obj_PowerCapsule);
 		
 				if _toji2 {
 					_toji2.charKiller = other.id;

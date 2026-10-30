@@ -587,7 +587,7 @@ function scr_YCollision() { //Didn't feel like renaming this shit
 			#endregion
 			
 			#region //Power-Ups
-				var _power = instance_place(x, y, obj_PowerOrb);
+				var _power = instance_place(x, y, obj_PowerCapsule);
 				var _stomped = instance_find(obj_StompVFX, 0);
 				var _id = id;
 				
@@ -606,7 +606,7 @@ function scr_YCollision() { //Didn't feel like renaming this shit
 				
 				if _stomped != noone {
 					with(_stomped) {
-						var _otherPower = instance_place(x, y, obj_PowerOrb);
+						var _otherPower = instance_place(x, y, obj_PowerCapsule);
 						
 						if _otherPower && image_index >= 2 {
 							if _otherPower.active {

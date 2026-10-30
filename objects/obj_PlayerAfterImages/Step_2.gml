@@ -1,12 +1,14 @@
 if instance_exists(copyPlayer) {
 	if copyPlayer != noone {
-		if copyPlayer.speedBreak or copyPlayer.stomping or copyPlayer.fallVel or copyPlayer.showAfterImage {
+		if copyPlayer.canAfterImage {
 			if !global.SimplifyVFX {
 				visible = !visible;
 			} else {
 				visible = true;
 			}
-		
+			
+			altAlpha = 1;
+			
 			x = copyPlayer.posX[copyRecord];
 			y = copyPlayer.posY[copyRecord];
 		
@@ -16,7 +18,7 @@ if instance_exists(copyPlayer) {
 			image_yscale = copyPlayer.toRecordYScale[copyRecord];
 			image_angle = copyPlayer.toRecordAngle[copyRecord];
 		} else {
-			visible = false;
+			altAlpha = 0;
 		}
 	}
 } else {

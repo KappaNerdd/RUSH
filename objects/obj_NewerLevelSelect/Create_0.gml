@@ -47,6 +47,14 @@ mode = [
 		icon: spr_ActionStageIcon,
 		nameIcon: spr_ActionNorm,
 	},
+		
+	{ //Special Stage
+		name: "freeplay_Special",
+		desc: "freeplay_SpecialDesc",
+		locked: true,
+		icon: spr_ActionStageIcon,
+		nameIcon: spr_ActionNorm,
+	},
 	
 	{ //Change Characters
 		name: "freeplay_ChooseChar2",

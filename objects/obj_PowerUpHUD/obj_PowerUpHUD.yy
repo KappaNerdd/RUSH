@@ -31,7 +31,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_PowerUps",
+    "path":"sprites/spr_PowerUps/spr_PowerUps.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }

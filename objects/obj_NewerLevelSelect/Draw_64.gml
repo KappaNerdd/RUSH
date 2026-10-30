@@ -178,15 +178,15 @@ display_set_gui_size(768, 432);
 			#region //Stages
 				if !speedLevel {
 					for(var i = 0; i < array_length(global.speedStageData); i++) {
-						var _check = global.speedStageData[i][0];
+						var _checkAlt = global.speedStageData[i][0];
 						var _rotX = lengthdir_x(111 + (extraScale / 0.1), menuBallAngle + ((360 / array_length(global.speedStageData)) * i) + 90);
 						var _rotY = lengthdir_y(350 + (extraScale / 0.1), menuBallAngle + ((360 / array_length(global.speedStageData)) * i) + 90);
 						var _modeCol = c_grey;
 						var _lockFrames = 0;
 			
-						if i == global.S_StageSelected && !_check[2] {
+						if i == global.S_StageSelected && !_checkAlt[2] {
 							_modeCol = c_white;
-						} else if _check[2] {
+						} else if _checkAlt[2] {
 							_modeCol = c_dkgrey;
 				
 							if lock && global.S_StageSelected == i {
@@ -194,9 +194,9 @@ display_set_gui_size(768, 432);
 							}
 						}
 						
-						draw_sprite_ext(_check[0], 0, menuBallX + _rotX, 241 + menuBallY + _rotY, 1, 1, 0, _modeCol, 1);
+						draw_sprite_ext(_checkAlt[0], 0, menuBallX + _rotX, 241 + menuBallY + _rotY, 1, 1, 0, _modeCol, 1);
 			
-						if _check[2] {
+						if _checkAlt[2] {
 							draw_sprite_ext(spr_FreeplayLock, _lockFrames, menuBallX + _rotX, 241 + menuBallY + _rotY, 1, 1, 0, c_white, 1);
 						}
 					}
@@ -206,15 +206,15 @@ display_set_gui_size(768, 432);
 			#region //Levels
 				{
 					for(var i = 1; i < array_length(global.speedStageData[global.S_StageSelected]); i++) {
-						var _check = global.speedStageData[global.S_StageSelected][i];
+						var _checkAlt = global.speedStageData[global.S_StageSelected][i];
 						var _rotX = lengthdir_x(111 + (extraScale / 0.1), menuBallAngle + ((360 / (array_length(global.speedStageData[global.S_StageSelected]) - 1)) * (i)));
 						var _rotY = lengthdir_y(111 + (extraScale / 0.1), menuBallAngle + ((360 / (array_length(global.speedStageData[global.S_StageSelected]) - 1)) * (i)));
 						var _modeCol = c_grey;
 						var _lockFrames = 0;
 			
-						if i == global.SpeedSelected && !_check.locked {
+						if i == global.SpeedSelected && !_checkAlt.locked {
 							_modeCol = c_white;
-						} else if _check.locked {
+						} else if _checkAlt.locked {
 							_modeCol = c_dkgrey;
 				
 							if lock && global.SpeedSelected == i {
@@ -222,9 +222,9 @@ display_set_gui_size(768, 432);
 							}
 						}
 						
-						draw_sprite_ext(_check.level_Icon, 0, menuBallX + _rotX, menuBallY + _rotY, 1, 1, 0, _modeCol, 1);
+						draw_sprite_ext(_checkAlt.level_Icon, 0, menuBallX + _rotX, menuBallY + _rotY, 1, 1, 0, _modeCol, 1);
 			
-						if _check.locked {
+						if _checkAlt.locked {
 							draw_sprite_ext(spr_FreeplayLock, _lockFrames, menuBallX + _rotX, menuBallY + _rotY, 1, 1, 0, c_white, 1);
 						}
 					}
@@ -261,41 +261,62 @@ display_set_gui_size(768, 432);
 				
 			if descScaleX <= -0.35 {
 				draw_sprite_ext(spr_TextboxRushMenu, image_index, _levelX - 30, _levelY - 200, descScaleX, 1, 0, _boxCol, 1);
-					
+				draw_sprite_ext(spr_TextboxRushMenu, image_index, _levelX - 30, _levelY - 130, -3 * (abs(descScaleX) / 7), 1, 0, _boxCol, 1);
+				
 				if descScaleX <= -6.95 {
-					var _musicSpray = spr_CassetteC90;
-					var _musicCol = c_white;
+					#region //J.S.R. Sprays & C90 Cassette
+						var _musicSpray = spr_CassetteC90;
+						var _musicCol = c_white;
 				
-					if global.MIND {
-						_musicSpray = spr_CassetteC90Collected;
-					}
-					
-					if _checkSpeed.musicSecret {
 						if global.MIND {
-							_musicCol = srSpikesCol;
+							_musicSpray = spr_CassetteC90Collected;
 						}
-					} else {
-						_musicSpray = spr_CassetteC90Collected;
-					}
-				
-					draw_sprite_ext(_musicSpray, rankFrames * (16 / 15), _levelX - 425, _levelY - 169, 1, 1, 0, _musicCol, 1);
-				
-					for(var sp = 0; sp < array_length(scr_SLevelCheck().jsrSecrets); sp++) {
-						var _sprayCheck = scr_SLevelCheck().jsrSecrets;
-						var _sprayGap = 40;
-						var _spraySpr = sprays[sp][global.MIND];
-						var _sprayCol = c_white;
-						
-						if _sprayCheck[sp] {
+					
+						if _checkSpeed.musicSecret {
 							if global.MIND {
-								_sprayCol = sprays[sp][2];
+								_musicCol = srSpikesCol;
 							}
 						} else {
-							_spraySpr = sprays[sp][1];
+							_musicSpray = spr_CassetteC90Collected;
 						}
+				
+						draw_sprite_ext(_musicSpray, rankFrames * (16 / 15), _levelX - 425, _levelY - 169, 1, 1, 0, _musicCol, 1);
+				
+						for(var sp = 0; sp < array_length(scr_SLevelCheck().jsrSecrets); sp++) {
+							var _sprayCheck = scr_SLevelCheck().jsrSecrets;
+							var _sprayGap = 40;
+							var _spraySpr = sprays[sp][global.MIND];
+							var _sprayCol = c_white;
 						
-						draw_sprite_ext(_spraySpr, 0, _levelX - 360 + (_sprayGap * sp), _levelY - 169, 1, 1, 0, _sprayCol, 1);
-					}
+							if _sprayCheck[sp] {
+								if global.MIND {
+									_sprayCol = sprays[sp][2];
+								}
+							} else {
+								_spraySpr = sprays[sp][1];
+							}
+						
+							draw_sprite_ext(_spraySpr, 0, _levelX - 360 + (_sprayGap * sp), _levelY - 169, 1, 1, 0, _sprayCol, 1);
+						}
+					#endregion
+					
+					#region //Boombox
+						var _jukeCol = c_black;
+						var _jukeBox = 0;
+						
+						if scr_SLevelCheck().complete {
+							if global.Jukebox == 0 {
+								_jukeCol = c_grey;
+							} else {
+								_jukeCol = c_white;
+								_jukeBox = global.Jukebox - 1;
+							}
+						}
+					
+						draw_sprite_ext(spr_FreeplayBoombox, _jukeBox, _levelX - 178, _levelY - 94, 1, 1, 0, _jukeCol, 1);
+						draw_sprite_ext(spr_FreeplayBoombox, 2, _levelX - 178, _levelY - 94, 1, 1, 0, c_white, 1);
+						draw_sprite_ext(global.ConSpr, global.ConS_B, _levelX - 300, _levelY - 98, 1, 1, 0, c_white, 1);
+					#endregion
 				}
 			}
 		#endregion
@@ -306,24 +327,25 @@ display_set_gui_size(768, 432);
 			
 		if levelScaleX > 8.9 {
 			#region //Speed
-				draw_sprite_ext(ranks[_checkSpeed.rank][_checkSpeed.mind], _frameShit, _levelX - 85, _levelY - 160, 1.25, 1.25, 0, c_white, 1);
-				draw_sprite_ext(_checkSpeed.partner_Sprite, _checkSpeed.partner_Costume, _levelX + 85, _levelY - 160, 1.25, 1.25, 0, c_white, 1);
-				draw_sprite_ext(_checkSpeed.player_Sprite, _checkSpeed.player_Costume, _levelX, _levelY - 160, 1.25, 1.25, 0, c_white, 1);
+				draw_sprite_ext(ranks[_checkSpeed.rank][_checkSpeed.mind], _frameShit, _levelX - 85, _levelY - 165, 1.25, 1.25, 0, c_white, 1);
+				draw_sprite_ext(_checkSpeed.partner_Sprite, _checkSpeed.partner_Costume, _levelX + 85, _levelY - 165, 1.25, 1.25, 0, c_white, 1);
+				draw_sprite_ext(_checkSpeed.player_Sprite, _checkSpeed.player_Costume, _levelX, _levelY - 165, 1.25, 1.25, 0, c_white, 1);
 				
 				draw_set_halign(fa_middle);
-				draw_set_font(global.EnemyComboFont);
+				draw_set_font(global.Freeplay);
 					for(var l = 0; l < 4; l++) {
 						var _levelCheck = scr_SLevelCheck();
 						var _gapY = 80;
 						var _newY = -120 + _levelY + (_gapY * l);
 						var _scaleShit = 1;
 						var _textWidth = 0;
-						var _reqSpr = spr_HUDClock;
-						var _reqSpr2 = spr_HUDClock;
+						var _reqSpr = spr_HUDClockNew;
+						var _reqSpr2 = spr_HUDClockNew;
 						var _reqCol = global.fullRGB;
 						var _reqCol2 = global.fullRGB2;
-						var _reqScale = 0.5;
+						var _reqScale = 1;
 						var _reqExtraX = 0;
+						var _fullText = " ";
 						
 						//Checkin'
 						var _rankCheck = _levelCheck.rankTime;
@@ -334,154 +356,142 @@ display_set_gui_size(768, 432);
 						
 						//Time
 						if l == 0 {
-							var _min = _levelCheck.minutes;
-							var _min0s = "0";
-							var _sec = _levelCheck.seconds;
-							var _sec0s = ":0";
-							var _deci = "";
+							var _min = scr_ConvertMinutes(_levelCheck.gameTime);
+							var _sec = scr_ConvertSeconds(_levelCheck.gameTime);
+							var _milliSec = scr_ConvertMilliseconds(_levelCheck.gameTime);
 							
-							if _min >= 10 {
-								_min0s = "";
-							}
-							
-							if _sec >= 10 {
-								_sec0s = ":";
-							}
-							
-							if frac(_sec) == 0 {
-								_deci = ".00";
-							}
-							
-							var _fullText = _min0s + string(_min) + _sec0s + string(_sec) + _deci;
+							_fullText = scr_ConvertTime(_min, _sec, _milliSec);
 							_textWidth = string_width(_fullText);
+							_reqExtraX = 0;
+							_reqExtraX = 75;
 							
 							if global.MIND {
-								_reqSpr = spr_HUDClockHead;
-								_reqSpr2 = spr_HUDClockHead;
+								_reqSpr = spr_HUDClockNewHead;
+								_reqSpr2 = spr_HUDClockNewHead;
 							}
-							
-							_reqExtraX = -20;
-							
-							draw_text_transformed(_levelX, _newY, string(_fullText), 1, 1, 0);
 						}
 						
 						//Score
 						if l == 1 {
+							var _gScore = _levelCheck.gameScore;
+							
 							_rankCheck = _levelCheck.rankScore;
 							_charCheck = _levelCheck.player_SpriteScore;
 							_costCheck = _levelCheck.player_CostumeScore;
 							_partCheck = _levelCheck.partner_SpriteScore;
 							_pCostCheck = _levelCheck.partner_CostumeScore;
-							
-							var _gScore = _levelCheck.gameScore;
-							var _score0s = "000000";
-							
-							if _gScore < 100 && _gScore >= 10 {
-								_score0s = "00000";
-							} else if _gScore < 1000 && _gScore >= 100 {
-								_score0s = "0000";
-							} else if _gScore < 10000 && _gScore >= 1000 {
-								_score0s = "000";
-							} else if _gScore < 100000 && _gScore >= 10000 {
-								_score0s = "00";
-							} else if _gScore < 1000000 && _gScore >= 100000 {
-								_score0s = "0";
-							} else if _gScore >= 1000000 {
-								_score0s = "";
-							}
-							
-							var _fullText = _score0s + string(_gScore);
+							_fullText = scr_ConvertVars(_gScore)
 							_textWidth = string_width(_fullText);
+							_reqScale = 1;
+							_reqExtraX = -65;
 							
 							if global.MIND {
-								_reqSpr = spr_HUDScoreSpikeHead;
-								_reqSpr2 = spr_HUDScoreSpikeHead;
+								_reqSpr = spr_HUDPointsNewHeadK;
 							} else {
-								_reqSpr = spr_HUDScoreSpike;
-								_reqSpr2 = spr_HUDScoreSpike;
+								if _checkSpeed.player_Char == -1 {
+									_reqSpr = spr_HUDPointsNewK;
+								} else {
+									if global.PlayerSelection[_checkSpeed.player_Char].check.girly {
+										_reqSpr = spr_HUDPointsNewL;
+									} else {
+										_reqSpr = spr_HUDPointsNewK;
+									}
+								}
 							}
 							
-							_reqScale = 1;
-							_reqExtraX = -20;
-							
-							draw_text_transformed(_levelX, _newY, string(_fullText), 1, 1, 0);
+							if global.MIND {
+								_reqSpr2 = spr_HUDPointsNewHeadL;
+							} else {
+								if _checkSpeed.partner_Char == -1 {
+									if _checkSpeed.player_Char == -1 {
+										_reqSpr2 = spr_HUDPointsNewL;
+									} else {
+										if global.PlayerSelection[_checkSpeed.player_Char].check.girly {
+											_reqSpr2 = spr_HUDPointsNewL;
+										} else {
+											_reqSpr2 = spr_HUDPointsNewK;
+										}
+									}
+								} else {
+									if global.PlayerSelection[_checkSpeed.partner_Char].check.girly {
+										_reqSpr2 = spr_HUDPointsNewL;
+									} else {
+										_reqSpr2 = spr_HUDPointsNewK;
+									}
+								}
+							}
 						}
 						
 						//Trinkets
 						if l == 2 {
+							var _tRings = _levelCheck.rings;
+							
 							_rankCheck = _levelCheck.rings_Rank;
 							_charCheck = _levelCheck.player_SpriteRings;
 							_costCheck = _levelCheck.player_CostumeRings;
 							_partCheck = _levelCheck.partner_SpriteRings;
 							_pCostCheck = _levelCheck.partner_CostumeRings;
-							
-							var _tRings = _levelCheck.rings;
-							var _ring0s = "000";
-							
-							if _tRings < 1000 && _tRings >= 100 {
-								_ring0s = "0";
-							} else if _tRings < 100 && _tRings >= 10 {
-								_ring0s = "00";
-							}
-							
-							var _fullText = _ring0s + string(_tRings);
+							_fullText = string(scr_ConvertVars(_tRings, 4));
 							_textWidth = string_width(_fullText);
+							_reqScale = 1;
+							_reqExtraX = -18;
 							
-							_reqCol = c_white;
-							_reqCol2 = c_white;
-							
-							if global.MIND or _checkSpeed.player_Char == -1 {
+							if global.MIND {
 								_reqSpr = spr_HeadCollectable;
 							} else {
-								_reqSpr = global.PlayerSelection[_checkSpeed.player_Char].hud.boost.rushEmblem;
+								if _checkSpeed.player_Char == -1 {
+									_reqSpr = spr_BoostEmblemKappaRush;
+								} else {
+									_reqSpr = global.PlayerSelection[_checkSpeed.player_Char].hud.boost.rushEmblem;
+								}
 							}
 							
-							if global.MIND or _checkSpeed.partner_Char == -1 {
+							if global.MIND {
 								_reqSpr2 = spr_HeadCollectable;
 							} else {
-								_reqSpr2 = global.PlayerSelection[_checkSpeed.partner_Char].hud.boost.rushEmblem;
+								if _checkSpeed.partner_Char == -1 {
+									if _checkSpeed.player_Char == -1 {
+										_reqSpr2 = spr_BoostEmblemLuciferRush;
+									} else {
+										_reqSpr2 = global.PlayerSelection[_checkSpeed.player_Char].hud.boost.rushEmblem;
+									}
+								} else {
+									_reqSpr2 = global.PlayerSelection[_checkSpeed.partner_Char].hud.boost.rushEmblem;
+								}
 							}
-							
-							_reqScale = 1;
-							
-							draw_text_transformed(_levelX, _newY, string(_fullText), 1, 1, 0);
 						}
 						
 						//Enemies
 						if l == 3 {
+							var _eggman = _levelCheck.enemies;
+							
 							_rankCheck = _levelCheck.enemy_Rank;
 							_charCheck = _levelCheck.player_SpriteEnemy;
 							_costCheck = _levelCheck.player_CostumeEnemy;
 							_partCheck = _levelCheck.partner_SpriteEnemy;
 							_pCostCheck = _levelCheck.partner_CostumeEnemy;
-							
-							var _eggman = _levelCheck.enemies;
-							var _enemy0s = "00";
-							
-							if _eggman >= 10 && _eggman < 100 {
-								_enemy0s = "0";
-							} else if _eggman >= 100 {
-								_enemy0s = "";
-							}
-							
-							var _fullText = _enemy0s + string(_eggman);
+							_fullText = scr_ConvertVars(_eggman, 3);
 							_textWidth = string_width(_fullText);
+							_reqExtraX = 0;
+							_reqScale = 1;
 							
 							if global.MIND {
-								_reqSpr = spr_EnemyIconHUDHead;
-								_reqSpr2 = spr_EnemyIconHUDHead;
+								_reqSpr = spr_HUDEnemyNewHead;
+								_reqSpr2 = spr_HUDEnemyNewHead;
 							} else {
-								_reqSpr = spr_EnemyIconHUD;
-								_reqSpr2 = spr_EnemyIconHUD;
+								_reqSpr = spr_HUDEnemyNew;
+								_reqSpr2 = spr_HUDEnemyNew;
 							}
-							
-							_reqExtraX = 10;
-							
-							draw_text_transformed(_levelX, _newY, string(_fullText), 1, 1, 0);
 						}
 						
-						draw_sprite_ext(_reqSpr, _frameShit, _levelX + _textWidth - 20 + _reqExtraX, _newY + 10, _reqScale, _reqScale, 0, _reqCol, 1);
-						draw_sprite_ext(_reqSpr2, _frameShit, _levelX - _textWidth + 20 - _reqExtraX, _newY + 10, _reqScale, _reqScale, 0, _reqCol2, 1);
+						draw_set_font(global.FreeplayDimFont);
+							draw_text_transformed_color(_levelX, _newY - 5, string(_fullText), 1, 1, 0, _reqCol2, _reqCol2, _reqCol2, _reqCol2, 1);
+						draw_set_font(global.FreeplayFont);
+						
+						draw_text_transformed_color(_levelX, _newY - 5, string(_fullText), 1, 1, 0, c_white, c_white, _reqCol, _reqCol, 1);
+						
+						draw_sprite_ext(_reqSpr, _frameShit, _levelX + _textWidth - 20 + _reqExtraX, _newY + 10, _reqScale, _reqScale, 0, c_white, 1);
+						draw_sprite_ext(_reqSpr2, _frameShit, _levelX - _textWidth + 20 - _reqExtraX, _newY + 10, _reqScale, _reqScale, 0, c_white, 1);
 						
 						draw_sprite_ext(ranks[_rankCheck][_levelCheck.mind], _frameShit, _levelX - 60, _newY + 50, _scaleShit, _scaleShit, 0, c_white, 1);
 						draw_sprite_ext(_partCheck, _pCostCheck, _levelX + 70, _newY + 50, _scaleShit, _scaleShit, 0, c_white, 1);

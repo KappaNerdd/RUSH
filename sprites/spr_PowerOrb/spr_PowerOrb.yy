@@ -31,8 +31,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Power-Ups",
-    "path":"folders/Sprites/Collectables/Power-Ups.yy",
+    "name":"Old",
+    "path":"folders/Sprites/Collectables/Power-Ups/Old.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

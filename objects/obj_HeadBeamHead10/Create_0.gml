@@ -19,6 +19,6 @@ set_song_ingame(mus_LostReason, 0, 0);
 global.RespawnX = obj_Player.x;
 global.RespawnY = obj_Player.y;
 
-if instance_exists(obj_PowerOrb) {
-	obj_PowerOrb.active = true;
+if instance_exists(obj_PowerCapsule) {
+	obj_PowerCapsule.active = true;
 }

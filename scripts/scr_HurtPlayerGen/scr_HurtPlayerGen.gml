@@ -80,7 +80,7 @@ function scr_LoseTrinkets(_loseRings = 50) {
 		var _ringStartAngle = 101.25;
 		var _ringAngle = _ringStartAngle;
 		var _ringFlip = false;
-		var _ringSpeed = 6;
+		var _ringSpeed = 5;
 		var _ringCheck = _loseRings;
 	
 		if global.Rings < _loseRings {
@@ -90,7 +90,7 @@ function scr_LoseTrinkets(_loseRings = 50) {
 		//Perform loop while the ring counter is less than number of lost rings
 		while _rings < _ringCheck {
 		    //Create the ring
-			var _ringID = instance_create_depth(global.PlayerID.x - 10, global.PlayerID.y - 26, global.PlayerID.depth - 1, obj_LostTrinkets);
+			var _ringID = instance_create_depth(global.PlayerID.x, global.PlayerID.y - 26, global.PlayerID.depth - 1, obj_LostTrinkets);
 		
 		    _ringID.ringXSpeed = cos(_ringAngle) * _ringSpeed;
 		    _ringID.ringYSpeed = -sin(_ringAngle) * _ringSpeed;

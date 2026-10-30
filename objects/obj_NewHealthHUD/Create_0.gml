@@ -3,10 +3,6 @@ x = -10000;
 depth = -5;
 shaking = 5;
 
-with(instance_create_depth(-10000, 0, 0, obj_NewTENSIONHUD)) {
-	trackChar = global.PlayerID;
-}
-
 //Positions
 lifeX = 60;
 lifeY = 432 - 60;

@@ -47,3 +47,7 @@
 #region //Extra Special Idle
 	specialAngle = 0;
 #endregion
+
+#region //Other
+	spindash = false;
+#endregion

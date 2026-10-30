@@ -3,7 +3,7 @@ x = -10000;
 
 //Text Shit
 textX = 700;
-textY = 100;
+textY = 110;
 extraTextY = 0;
 addedY = 0;
 textWhite = false;

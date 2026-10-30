@@ -1,6 +1,6 @@
 hudTimer = 150;
 visible = true;
-visibleTimer = 1;
-powerUp = 0;
 
-ringPower = false;
+powerX = 768 - 25;
+powerY = 432 - 25;
+powerText = "";
