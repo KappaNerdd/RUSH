@@ -3,13 +3,11 @@ x = -100000;
 if file_exists("ARLANGCHECK.sav") {
 	var _dir = working_directory + "/saves/" + string(global.PastMindDataFile) + ".sav";
 
-	/*if !file_exists(_dir) {
+	if !file_exists(_dir) {
 		room_goto(rm_Splash1);
 	} else {
 		room_goto(rm_Splash1Normal);
-	}*/
-	
-	room_goto(rm_Splash1Normal);
+	}
 }
 
 langArray = [

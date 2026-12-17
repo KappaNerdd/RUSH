@@ -3,7 +3,7 @@ var _angle = image_angle;
 var _x = x;
 var _y = y;
 
-if charID != noone {
+if charID != noone && instance_exists(charID) {
 	if follow {
 		_x = charID.x;
 		_y = charID.y + 5;

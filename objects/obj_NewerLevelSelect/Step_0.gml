@@ -6,6 +6,14 @@ getCharacterControls();
 	var _speedStageLength = array_length(global.speedStageData) - 1;
 	var _speedLevelLength = array_length(scr_SStageCheck()) - 1;
 	
+	var _mindCheck = scr_SLevelCheck().mind;
+
+	if speedStaging {
+		global.MIND = _mindCheck;
+	} else {
+		global.MIND = false;
+	}
+	
 	if global.S_StageSelected > _speedStageLength {
 		global.S_StageSelected = _speedStageLength;
 	}
@@ -31,11 +39,11 @@ if !confirm {
 		backTextAlpha = lerp(backTextAlpha, 1, 0.1);
 		
 		//Sonic Rush Boss Ball Thing
-		if !speedStage && !actionStage {
+		if !speedStaging && !actionStage {
 			menuBallX = lerp(menuBallX, 384, 0.1);
 			menuBallY = lerp(menuBallY, 75, 0.1);
 			menuBallAngle = lerp(menuBallAngle, modeChoice * -(360 / (_modeLength + 1)), 0.1);
-		} else if speedStage {
+		} else if speedStaging {
 			if !speedLevel {
 				menuBallX = lerp(menuBallX, 384, 0.1);
 				menuBallY = lerp(menuBallY, 432 - 75, 0.1);
@@ -87,7 +95,7 @@ if !confirm {
 				moveTimer = moveFrames;
 			
 				#region //Pre-Stages
-					if !speedStage && !actionStage {
+					if !speedStaging && !actionStage {
 						if right_Key {
 							obj_SFXManager.homingLockOn = true;
 							nameAlpha = 0;
@@ -115,7 +123,7 @@ if !confirm {
 				#endregion
 			
 				#region //Speed Stages
-					if speedStage {
+					if speedStaging {
 						if !speedLevel {
 							if right_Key {
 								obj_SFXManager.homingLockOn = true;
@@ -197,12 +205,12 @@ if !confirm {
 		#region //Confirm
 			if jump_Key or pause_Key {
 				#region //Pre-Stages
-					if !speedStage && !actionStage {
+					if !speedStaging && !actionStage {
 						if !mode[modeChoice].locked {
 							switch(mode[modeChoice].name) {
 								case "freeplay_Speed":
 									nameAlpha = 0;
-									speedStage = true;
+									speedStaging = true;
 									modeX = menuBallX + lengthdir_x(111 + (extraScale / 0.1), menuBallAngle + ((360 / array_length(mode)) * modeChoice) - 90);
 									modeY = menuBallY + lengthdir_y(111 + (extraScale / 0.1), menuBallAngle + ((360 / array_length(mode)) * modeChoice) - 90);
 									obj_SFXManager.menuPop = true;
@@ -252,9 +260,9 @@ if !confirm {
 				
 					//Stage Choices
 					#region //Speed
-						if speedStage {
+						if speedStaging {
 							if !speedLevel {
-								if !scr_SStageCheck()[0][2] {
+								if !scr_SStageCheck()[0].locked {
 									speedLevel = true;
 									obj_SFXManager.menuPop = true;
 							
@@ -320,12 +328,12 @@ if !confirm {
 			if action_Key {
 				obj_SFXManager.UNDERTALEBombFly = true;
 			
-				if !speedStage && !actionStage {
+				if !speedStaging && !actionStage {
 					confirm = true;
 					cancelled = true;
 					set_song_ingame(noone, 60);
 				} else {
-					if speedStage {
+					if speedStaging {
 						if speedLevel {
 							if levelChoice {
 								levelChoice = false;
@@ -334,7 +342,7 @@ if !confirm {
 								nameAlpha = 0;
 							}
 						} else {
-							speedStage = false;
+							speedStaging = false;
 							nameAlpha = 0;
 						}
 					} else if actionStage {
@@ -437,7 +445,7 @@ if !confirm {
 					
 					srSpikesX = lerp(srSpikesX, -200, 0.15);
 					backTextAlpha = lerp(backTextAlpha, 0, 0.1);
-					changeCharAlpha = lerp(changeCharAlpha, 0.35, 0.1);
+					changeCharAlpha = lerp(changeCharAlpha, 1, 0.1);
 				}
 			} else {
 				global.BaseX = backTextX;
@@ -456,7 +464,7 @@ if !confirm {
 				srSpikesX = lerp(srSpikesX, -200, 0.15);
 				backTextAlpha = lerp(backTextAlpha, 0, 0.1);
 				changeCharAlpha = lerp(changeCharAlpha, 0.35, 0.15);
-				room_goto(rm_CharSelectNew);
+				room_goto(rm_CharSelectNewer);
 			}
 		}
 	#endregion
@@ -489,10 +497,10 @@ if !confirm {
 					mode2Y = lerp(mode2Y, menuBallY, 0.1);
 					
 					nameX = lerp(nameX, -300, 0.1);
-					nameY = lerp(nameY, -300, 0.1);
+					nameY = lerp(nameY, -350, 0.1);
 					
 					otherNameX = lerp(otherNameX, -300, 0.1);
-					otherNameY = lerp(otherNameY, -300, 0.1);
+					otherNameY = lerp(otherNameY, -350, 0.1);
 					
 					srSpikesX = lerp(srSpikesX, -200, 0.15);
 					backTextAlpha = lerp(backTextAlpha, 0, 0.1);
@@ -550,7 +558,8 @@ if !confirm {
 				
 				levelWhiteAlpha = 1;
 				
-				if speedStage {
+				if speedStaging {
+					scr_SetPlayerIDs("s", "main");
 					room_goto(scr_SLevelCheck().stage_RM);
 					global.LevelForced = scr_SLevelCheck().levelForced;
 				}
@@ -667,7 +676,7 @@ if !confirm {
 	#endregion
 	
 	#region //Alpha Shit
-		if speedStage or actionStage {
+		if speedStaging or actionStage {
 			if !confirm {
 				levelAlpha = lerp(levelAlpha, 0.45, 0.1);
 			} else {
@@ -685,10 +694,10 @@ if !confirm {
 	#region //Name Text
 		nameAlpha = lerp(nameAlpha, 1, 0.075);
 		
-		if !speedStage && !actionStage {
+		if !speedStaging && !actionStage {
 			nameX = lerp(nameX, 384, 0.075);
 			nameY = lerp(nameY, 220, 0.075);
-		} else if speedStage {
+		} else if speedStaging {
 			if !speedLevel {
 				nameX = lerp(nameX, 384, 0.075);
 				nameY = lerp(nameY, 432 - 220, 0.075);
@@ -701,4 +710,12 @@ if !confirm {
 			}
 		}
 	#endregion
+#endregion
+
+#region //Debug Shit
+	if jump_Key or pause_Key {
+		if !speedLevel && speedStaging {
+			
+		}
+	}
 #endregion

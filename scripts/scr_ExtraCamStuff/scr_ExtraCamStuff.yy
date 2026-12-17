@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_ExtraCamStuff",
   "parent":{
-    "name":"Extra Camera Stuff",
-    "path":"folders/Scripts/Systems/Extra Camera Stuff.yy",
+    "name":"Camera Stuff",
+    "path":"folders/Scripts/Systems/Camera Stuff.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

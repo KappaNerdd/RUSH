@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"mus_ResultsIGood",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":1,
+  "compression":3,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":64.0,
+  "exportDir":"",
+  "name":"mus_ResultsIGood",
+  "parent":{
+    "name":"Ivy",
+    "path":"folders/Sounds/Music/Results/Ivy.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"mus_ResultsIGood.ogg",
+  "volume":1.0,
+}

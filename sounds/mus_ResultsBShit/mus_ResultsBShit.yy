@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"mus_ResultsBShit",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":1,
+  "compression":3,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":43.243244,
+  "exportDir":"",
+  "name":"mus_ResultsBShit",
+  "parent":{
+    "name":"Brock",
+    "path":"folders/Sounds/Music/Results/Brock.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"mus_ResultsBShit.ogg",
+  "volume":1.0,
+}

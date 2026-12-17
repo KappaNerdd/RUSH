@@ -140,8 +140,8 @@ if !menuDone {
 	menuY = lerp(menuY, 400, 0.2);
 	charX = lerp(charX, 0, 0.15);
 	
-	tarSOULX = scr_GetCharCamX();
-	tarSOULY = scr_GetCharCamY();
+	tarSOULX = scr_GetCamObjPosX();
+	tarSOULY = scr_GetCamObjPosY();
 	
 	if menuY > 299.5 {
 		scr_DRSOULVFX(global.DRPlayerID, global.DRPlayerID.soulSpr[SOUL.SIL]);

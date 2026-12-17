@@ -6,11 +6,11 @@
     "path":"audiogroups/audiogroup_default",
   },
   "bitDepth":1,
-  "channelFormat":0,
+  "channelFormat":1,
   "compression":3,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":238.34483,
+  "duration":90.0,
   "exportDir":"",
   "name":"mus_Eggman",
   "parent":{

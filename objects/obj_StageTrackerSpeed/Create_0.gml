@@ -50,7 +50,7 @@ if !global.FreeFall {
 	
 		set_song_ingame(playTrack);
 	} else if global.Jukebox == 1 {
-		set_song_ingame(global.JukeboxPlaylist[global.JukeBoxChoice][0]);
+		set_song_ingame(global.JukeboxPlaylist[global.JukeBoxChoice].mus);
 	} else {	
 		set_song_ingame(global.CustTrack);
 	}
@@ -60,7 +60,9 @@ if !global.FreeFall {
 	scr_SetCamFollow(global.PlayerID);
 }
 
-instance_create_depth(x, y, depth, obj_HUDNewTimer);
-instance_create_depth(x, y, depth, obj_HUDNewPoints);
-instance_create_depth(x, y, depth, obj_HUDNewTrinkets);
-instance_create_depth(x, y, depth, obj_HUDNewEnemies);
+scr_HUDBase();
+scr_HUDTime();
+scr_HUDScore();
+scr_HUDRings();
+scr_HUDEggman();
+scr_HUDEnemyCombo();

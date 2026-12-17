@@ -1,7 +1,14 @@
 #region //Set Variables Based on Shit
-	attacking = (realJumping or stomping or backTrick or rightTrick or leftTrick or homing_Active) && !airDash;
-	megaAttacking = boost or sliding;
+	attacking = (realJumping or stomping or backTrick or rightTrick or leftTrick or sliding or homing_Active) && !airDash && !playerHurt;
+	megaAttacking = (boost) && !playerHurt;
+	
 	canAfterImage = speedBreak or stomping or homing_Active;
+	canIdle = !airDash && !spindash;
+	
+	canMoveLeft = !stomping && !playerHurt && !railGrind && !stomped && !ducking && !prepare && !slow_Down && !sliding;
+	canMoveRight = !stomping && !playerHurt && !railGrind && !stomped && !ducking && !prepare && !slow_Down && !sliding;
+	
+	canSwap = !stomping && !playerHurt && !homing_Active && !spindash;
 #endregion
 	
 #region //Basic Speed 1	
@@ -10,9 +17,6 @@
 
 if can_MoveFULL {
 	#region //Movement
-		canMoveLeft = !stomping && !playerHurt && !railGrind && !stomped && !ducking && !prepare && !slow_Down && !sliding;
-		canMoveRight = !stomping && !playerHurt && !railGrind && !stomped && !ducking && !prepare && !slow_Down && !sliding;
-		
 		//Left Movement
 		if left_Key {
 			scr_PlayerMoveLeft();				
@@ -31,7 +35,6 @@ if can_MoveFULL {
 	#region //Sprite & Animation Handler
 		if !instance_exists(obj_CutsceneParent) {
 			#region //Ground
-				canIdle = !airDash && !spindash;
 				scr_GroundAnimationSpeed();
 			#endregion
 			

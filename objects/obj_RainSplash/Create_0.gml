@@ -1,7 +1,6 @@
 grav = 0.25;
-image_alpha = 1;
-vspeed = -2;
 
 randomize();
 
-hspeed = random_range(-2, 2);
+vspeed = random_range(-1, -3);
+hspeed = random_range(-3, 3);

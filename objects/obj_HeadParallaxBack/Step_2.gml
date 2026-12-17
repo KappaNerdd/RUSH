@@ -32,6 +32,7 @@ if room == rm_HeadSpeedBoss or room == rm_HeadSpeedBossP2 {
 	}
 } else {
 	var _char = scr_GetOtherChar()[global.PlayerChar].col.main;
+	
 	_approach = 1;
 	
 	if !global.SimplifyVFX {

@@ -32,8 +32,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_KappaCDTwirlHead",
-    "path":"sprites/spr_KappaCDTwirlHead/spr_KappaCDTwirlHead.yy",
+    "name":"spr_KappaCDTwirlIntro",
+    "path":"sprites/spr_KappaCDTwirlIntro/spr_KappaCDTwirlIntro.yy",
   },
   "spriteMaskId":null,
   "visible":true,

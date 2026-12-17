@@ -1,9 +1,9 @@
 display_set_gui_size(768, 432);
 
-var _trickFont = global.EnemyComboFontHead;
+var _trickFont = scr_FontAnim();
 var _trickNum = charTrick;
+var _iconSprite = scr_GetCharEmblem("player", global.PlayerChar, 3);
 var _iconFrames = 0;
-var _iconSprite = scr_GetCharEmblem();
 var _thresh = 425;
 
 if !global.MIND {
@@ -15,8 +15,12 @@ if _trickNum >= iconLimit {
 } else {
 	if _trickNum < iconLimit / 1.5 && _trickNum >= iconLimit / 3 {
 		_iconFrames = 1;
+		iconSpr = 2;
 	} else if _trickNum >= iconLimit / 1.5 {
 		_iconFrames = 2;
+		iconSpr = 3;
+	} else {
+		iconSpr = 1;
 	}
 }
 
@@ -49,17 +53,26 @@ draw_set_valign(fa_top);
 draw_set_font(global.font_main);
 
 for(var i = 0; i < iconLimit; i++) {
+	var _altFrames = image_index;
+	
 	if _trickNum >= iconLimit {
 		_iconFrames = iconFrames[i];
+		_altFrames = iconFrames[i];
+	} else {
+		if !global.MIND {
+			_altFrames = iconSpr - 1;
+		}
+		
+		_iconSprite = scr_GetCharEmblem("player", global.PlayerChar, iconSpr);
 	}
 	
 	if startIY[i] < iconThreshY {
-		draw_sprite_ext(_iconSprite, _iconFrames, startIX[i] + 3, startIY[i] - 3, 1, 1, 0, c_black, image_alpha);
-		draw_sprite_ext(_iconSprite, _iconFrames, startIX[i], startIY[i], 1, 1, 0, c_white, image_alpha);
+		draw_sprite_ext(_iconSprite, _altFrames, startIX[i] + 3, startIY[i] - 3, 1, 1, 0, c_black, image_alpha);
+		draw_sprite_ext(_iconSprite, _altFrames, startIX[i], startIY[i], 1, 1, 0, c_white, image_alpha);
 	
 		if iconWhite && !completed && !died {
 			gpu_set_fog(true, c_white, 0, 1);
-				draw_sprite_ext(_iconSprite, _iconFrames, startIX[i], startIY[i], 1, 1, 0, c_white, image_alpha);
+				draw_sprite_ext(_iconSprite, _altFrames, startIX[i], startIY[i], 1, 1, 0, c_white, image_alpha);
 			gpu_set_fog(false, c_black, 0, 1);
 		}
 	}

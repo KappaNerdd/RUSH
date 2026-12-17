@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"snd_Thud",
   "parent":{
-    "name":"Environment",
-    "path":"folders/Sounds/Sound Effects/Environment.yy",
+    "name":"General",
+    "path":"folders/Sounds/Sound Effects/Environment/General.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

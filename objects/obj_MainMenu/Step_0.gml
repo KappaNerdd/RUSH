@@ -232,9 +232,11 @@ if !confirm {
 							obj_SFXManager.menuPop = true;
 						break;
 				
-						case "title_Boombox":
-							obj_SFXManager.menuPop = true;
-							instance_create_depth(-1000, 0, depth - 3, obj_Boombox);
+						case "title_Radio":
+							obj_SFXManager.funkinCheckpoint = true;
+							set_song_ingame(noone, 60);
+							goRadio = true;
+							menuChosen = true;
 						break;
 						
 						case "title_Gallery":
@@ -364,6 +366,10 @@ if !confirm {
 				
 				if goGallery {
 					scr_RoomTrans(obj_RoomTransitionSEGAMenu, rm_Gallery);
+				}
+				
+				if goRadio {
+					scr_RoomTrans(obj_RoomTransitionSEGAMenu, rm_RadioKappa);
 				}
 			}
 		} else if cancelMenu {

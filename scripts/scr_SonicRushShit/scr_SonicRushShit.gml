@@ -66,7 +66,7 @@ function scr_BoostCreate() {
 	maxBoostEnergy = 300;
 	
 	boostBarTimer = 0;
-	boostBarFrames = 12;
+	boostBarFrames = 10;
 	
 	stealBoost = false;
 	boostStealer = 0;
@@ -75,11 +75,6 @@ function scr_BoostCreate() {
 	
 	camShakeTimer = 0;
 	camShakeFrames = 45;
-	
-	if !instance_exists(obj_BoostMeter) {
-		//instance_create_depth(0, -100000000, depth, obj_BoostMeter);
-		instance_create_depth(0, -100000000, depth, obj_EnemyComboSpeed);
-	}
 }
 
 function scr_BoostingStep() {
@@ -329,6 +324,9 @@ function scr_AirTricksCreate() {
 	altFinish = false;
 	
 	rushTrickCombo = 0;
+	
+	trickSparkleTimer = 0;
+	trickSparkleFrames = 4;
 }
 
 function scr_AirTricksStep() {
@@ -349,6 +347,22 @@ function scr_AirTricksStep() {
 	
 		if rushTrickTimer > 0 {
 			rushTrickTimer--;
+		}
+		
+		if rampRing {
+			if trickSparkleTimer > 0 {
+				trickSparkleTimer--;
+			} else {
+				trickSparkleTimer = irandom(trickSparkleFrames);
+				
+				if global.Particles {
+					with(instance_create_depth(x + random_range(-15, 15), y - 16 + random_range(-20, 20), depth - 2, obj_RushSparkles)) {
+						image_blend = make_color_rgb(other.charR, other.charG, other.charB);
+					}
+				}
+			}
+		} else {
+			trickSparkleTimer = trickSparkleFrames;
 		}
 	#endregion
 	
@@ -454,9 +468,18 @@ function scr_AirTricksStep() {
 			
 				if getScore {
 					obj_SFXManager.crowd = true;
-					scr_EnergyPlayer(10, self);
+					
+					if instance_exists(obj_StageTrackerSpeed) {
+						scr_EnergyPlayer(10, self);
+					} else {
+						scr_EnergyPlayer(25, self);
+					}
 				} else {
-					scr_EnergyPlayer(5, self);
+					if instance_exists(obj_StageTrackerSpeed) {
+						scr_EnergyPlayer(5, self);
+					} else {
+						scr_EnergyPlayer(10, self);
+					}
 				}
 			
 				if altFinish {
@@ -465,21 +488,29 @@ function scr_AirTricksStep() {
 				}
 			
 				if rushTrickCombo < 1 {
-					if getScore {
+					if getScore && instance_exists(obj_StageTrackerSpeed) {
 						var _depth = 0;
 					
 						if instance_exists(obj_TrickCombo) {
-							_depth = -instance_number(obj_TrickCombo);
+							_depth = instance_number(obj_TrickCombo);
 						}
 						
-						with(instance_create_depth(-1000000, 0, _depth, obj_TrickCombo)) {
+						with(instance_create_depth(-1000000, 0, -_depth, obj_TrickCombo)) {
 							trickChar = other.id;
 						}
+						
+						scr_PlaySound(snd_StarComboTrick);
 					}
 				
 					rushTrickCombo = 1;
 				} else {
 					rushTrickCombo++;
+					
+					if getScore {
+						if instance_exists(obj_TrickCombo) {
+							scr_PlaySound(snd_StarComboTrick);
+						}
+					}
 				}
 			
 				if global.Particles {
@@ -527,10 +558,20 @@ function scr_AirTricksStep() {
 					if getScore {
 						obj_SFXManager.crowdComplete = true;
 						scr_RushCatType();
-						scr_EnergyPlayer(20, self);
+						
+						if instance_exists(obj_StageTrackerSpeed) {
+							scr_EnergyPlayer(20, self);
+						} else {
+							scr_EnergyPlayer(40, self);
+						}
+						
 						scr_GivePoints(500 * rushTrickCombo);
 					} else {
-						scr_EnergyPlayer(10, self);
+						if instance_exists(obj_StageTrackerSpeed) {
+							scr_EnergyPlayer(10, self);
+						} else {
+							scr_EnergyPlayer(20, self);
+						}
 					}
 				
 					if global.Particles {
@@ -538,9 +579,10 @@ function scr_AirTricksStep() {
 						
 						if !getScore {
 							_particles = 0;
+						} else {
+							scr_RushTrickFinaleVFX();
 						}
 					
-						scr_RushTrickFinaleVFX();
 						scr_RushTrickVFX(7 + _particles);
 						scr_RushTrickConfetti(15 + _particles);
 					}
@@ -930,11 +972,6 @@ function scr_RailTricksStep() {
 				image_index = 0;
 				scr_ControllerRumble();
 			
-				if rushMode {
-					rushModeTimer = rushModeFrames;
-					obj_SFXManager.rushModeTrick = true;
-				}
-			
 				if global.Particles {
 					var _particles = ceil(random(2));
 				
@@ -946,8 +983,13 @@ function scr_RailTricksStep() {
 					vel += 0.5 * sign(vel);
 					railTrickUno = true;
 					obj_SFXManager.crowd = true;
-				
-					scr_EnergyPlayer(5, self);
+					
+					if instance_exists(obj_StageTrackerSpeed) {
+						scr_EnergyPlayer(5, self);
+					} else {
+						scr_EnergyPlayer(10, self);
+					}
+					
 					scr_GivePoints(100);
 				
 					if sonicRush {
@@ -961,7 +1003,12 @@ function scr_RailTricksStep() {
 					railTrickDos = true;
 					obj_SFXManager.crowd = true;
 				
-					scr_EnergyPlayer(10, self);
+					if instance_exists(obj_StageTrackerSpeed) {
+						scr_EnergyPlayer(10, self);
+					} else {
+						scr_EnergyPlayer(20, self);
+					}
+					
 					scr_GivePoints(200);
 				
 					if sonicRush {
@@ -975,7 +1022,12 @@ function scr_RailTricksStep() {
 					railTrickTres = true;
 					obj_SFXManager.crowdComplete = true;
 				
-					scr_EnergyPlayer(20, self);
+					if instance_exists(obj_StageTrackerSpeed) {
+						scr_EnergyPlayer(20, self);
+					} else {
+						scr_EnergyPlayer(30, self);
+					}
+					
 					scr_GivePoints(800);
 				
 					if sonicRush {
@@ -994,7 +1046,7 @@ function scr_RailTricksStep() {
 		railTrickBuffered = false;
 		railTrickBufferTimer = 0;
 		
-		railtrickTimer = 0;
+		railTrickTimer = 0;
 	}
 }
 
@@ -1052,7 +1104,12 @@ function scr_RushModeColorCreate() {
 		extraAlpha = 1;
 		rushModeColor = false;
 		rushModeAlpha = 0;
-		rushColor = make_colour_rgb(charR, charG, charB);
+		
+		if !global.MIND {
+			rushColor = make_colour_rgb(charR, charG, charB);
+		} else {
+			rushColor = c_white;
+		}
 	#endregion
 	
 	#region //Animation Shit
@@ -1160,6 +1217,38 @@ function scr_RushModeColorDraw() {
 		toRecordXScale[0] = visXScale;
 		toRecordYScale[0] = image_yscale;
 		toRecordAngle[0] = drawAngle;
+	#endregion
+	
+	#region //Attacking Stars
+		if attacking {
+			if attackStarAngle < 360 {
+				attackStarAngle += 1;
+			} else {
+				attackStarAngle = 0;
+			}
+			
+			if attackStarScaled {
+				if attackStarScale > 0 {
+					attackStarScale -= 0.01;
+				} else {
+					attackStarScaled = false;
+				}
+			} else {
+				if attackStarScale < 2 {
+					attackStarScale += 0.01;
+				} else {
+					attackStarScaled = true;
+				}
+			}
+			
+			if global.Particles {
+				draw_sprite_ext(spr_AttackStar, 0, x - angleSin * 16, floor(y - angleCos * 16), 1 - attackStarScale, 1 - attackStarScale, -attackStarAngle, rushColor, 0.5);
+				draw_sprite_ext(spr_AttackStar, 0, x - angleSin * 16, floor(y - angleCos * 16), attackStarScale, attackStarScale, attackStarAngle, rushColor, 0.5);
+			}
+		} else {
+			attackStarScaled = false;
+			attackStarScale = 0;
+		}
 	#endregion
 	
 	#region //Actually Draw Character

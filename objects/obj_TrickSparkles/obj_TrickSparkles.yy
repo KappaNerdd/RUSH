@@ -10,8 +10,8 @@
   "name":"obj_TrickSparkles",
   "overriddenProperties":[],
   "parent":{
-    "name":"Trick UI",
-    "path":"folders/Objects/HUD/General/Trick UI.yy",
+    "name":"Tricking",
+    "path":"folders/Objects/HUD/Stages/Tricking.yy",
   },
   "parentObjectId":null,
   "persistent":false,

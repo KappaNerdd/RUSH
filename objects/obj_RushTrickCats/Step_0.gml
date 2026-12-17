@@ -1,4 +1,3 @@
-sprite_index = cats[catSpr];
 
 if waitTimer > 0 {
 	waitTimer--;

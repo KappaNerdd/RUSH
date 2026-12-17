@@ -26,18 +26,22 @@ function scr_FontCreate(_animSpeed = 1 / 12, _frameLimit = 2) {
 	fontLimit = _frameLimit;
 }
 
-function scr_FontAnim(_fonts = [global.EnemyComboFontHead, global.EnemyComboFontHead2, global.EnemyComboFontHead3]) {
-	if fontFrames < 1 {
-		fontFrames += fontAnim;
-	} else {
-		fontFrames = 0;
-		
-		if fontChoice < fontLimit {
-			fontChoice++;
+function scr_FontAnim(_otherVar = noone, _fonts = [global.EnemyComboFontHead, global.EnemyComboFontHead2, global.EnemyComboFontHead3]) {
+	if _otherVar == noone {
+		if fontFrames < 1 {
+			fontFrames += fontAnim;
 		} else {
-			fontChoice = 0;
+			fontFrames = 0;
+		
+			if fontChoice < fontLimit {
+				fontChoice++;
+			} else {
+				fontChoice = 0;
+			}
 		}
-	}
 	
-	return _fonts[fontChoice];
+		return _fonts[fontChoice];
+	} else {
+		return _fonts[_otherVar];
+	}
 }

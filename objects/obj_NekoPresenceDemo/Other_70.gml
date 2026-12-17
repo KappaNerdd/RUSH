@@ -62,7 +62,7 @@ if ev_type == "DiscordReady" {
 				if instance_exists(obj_Boombox) {
 					_altShit = global.JukeboxPlaylist[global.JukeBoxChoice][1];
 				}
-			} else if room == rm_FreeplayNew {
+			} else if room == rm_FreeplayNewer {
 				_roomName = "title_Freeplay";
 			
 				if instance_exists(obj_Boombox) {

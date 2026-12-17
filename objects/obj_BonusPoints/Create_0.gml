@@ -1,14 +1,7 @@
-if !global.MIND {
-	sprite_index = scr_GetCharTrinket();
-} else {
-	sprite_index = spr_HeadCollectable;
-	image_blend = scr_AltRGB();
-}
-
 altAlpha = 1;
 
 sprX = 384;
-sprY = 392;
+sprY = 20;
 
 sprYScale = 0;
 
@@ -22,3 +15,5 @@ soundWait = 2;
 soundDone = false;
 
 image_speed = 1 / 10;
+
+scr_FontCreate();

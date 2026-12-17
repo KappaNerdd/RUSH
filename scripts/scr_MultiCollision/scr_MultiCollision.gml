@@ -518,7 +518,7 @@ function scr_YCollision() { //Didn't feel like renaming this shit
 						scr_RingsPlayer();
 						instance_create_depth(_twinkList[| i].x + 10, _twinkList[| i].y + 8, depth, obj_GOALRingSparkles);
 					
-						with(instance_create_depth(-100000, y, -8, obj_TrinketUI)) {
+						/*with(instance_create_depth(-100000, y, -8, obj_TrinketUI)) {
 							var _camX = camera_get_view_x(view_camera[0]);
 							var _camY = camera_get_view_y(view_camera[0]);
 						
@@ -527,7 +527,7 @@ function scr_YCollision() { //Didn't feel like renaming this shit
 
 							startX = _relX;
 							startY = _relY;
-						}
+						}*/
 					
 						instance_destroy(_twinkList[| i]);
 					}
@@ -541,7 +541,7 @@ function scr_YCollision() { //Didn't feel like renaming this shit
 						scr_RingsPlayer(1, false);
 						instance_create_depth(_twink2List[| i].x + 10, _twink2List[| i].y + 8, depth, obj_GOALRingSparkles);
 						
-						with(instance_create_depth(-100000, y, -8, obj_TrinketUI)) {
+						/*with(instance_create_depth(-100000, y, -8, obj_TrinketUI)) {
 							var _camX = camera_get_view_x(view_camera[0]);
 							var _camY = camera_get_view_y(view_camera[0]);
 						
@@ -550,7 +550,7 @@ function scr_YCollision() { //Didn't feel like renaming this shit
 
 							startX = _relX;
 							startY = _relY;
-						}
+						}*/
 					
 						instance_destroy(_twink2List[| i]);
 					}
@@ -674,6 +674,7 @@ function scr_YCollision() { //Didn't feel like renaming this shit
 							
 								obj_SFXManager.jumpDash = true;
 								_ramp.launchConfirmed = true;
+								scr_PlaySound(snd_Sparkle);
 	
 								scr_StopPlayerHurt();
 		
@@ -794,6 +795,12 @@ function scr_YCollision() { //Didn't feel like renaming this shit
 						checkSpringB = noone;
 					}
 				}
+				
+				if (place_meeting(x, y + 5, obj_Solid) or 
+				place_meeting(x, y + 5, obj_SolidA) or
+				place_meeting(x, y + 5, obj_SolidB)) && !place_meeting(x, y + 5, obj_Ramp) {
+					checkSpringB = noone;
+				}
 			#endregion
 			
 			#region //Launcher Ring
@@ -824,17 +831,21 @@ function scr_YCollision() { //Didn't feel like renaming this shit
 						if !_launchRing.rainbow {
 							obj_SFXManager.dashPanel = true;
 							
-							if _launchRing.launchYspd == 0 {
+							if _launchRing.launchVel != 0 && _launchRing.launchYspd != 0 {
+								sideLaunch = true;
+								upLaunch = true;
+							} else if _launchRing.launchVel == 0 {
+								sideLaunch = false;
+								upLaunch = true;
+							} else if _launchRing.launchYspd == 0 {
 								sideLaunch = true;
 								upLaunch = false;
-							} else {
-								upLaunch = true;
-								sideLaunch = false;
 							}
 							
 							rainbowLaunch = false;
 						} else {
 							obj_SFXManager.trickPanel = true;
+							scr_PlaySound(snd_Sparkle);
 							
 							if _launchRing.giveScore {
 								scr_BonusPoints(2000);
@@ -961,7 +972,7 @@ function scr_YCollision() { //Didn't feel like renaming this shit
 		
 					if _boost.omega {
 						if !_boost.soundHit {
-							obj_SFXManager.boostPad = true;
+							scr_PlaySound(snd_DashPanel);
 							_boost.soundHit = true;
 						}
 				
@@ -978,7 +989,7 @@ function scr_YCollision() { //Didn't feel like renaming this shit
 						}
 					} else {
 						if !_boost.soundHit {
-							obj_SFXManager.airDashSound = true;
+							scr_PlaySound(snd_JumpDash);
 							_boost.soundHit = true;
 						}
 					
@@ -1030,14 +1041,17 @@ function scr_YCollision() { //Didn't feel like renaming this shit
 							getScore = false;
 						}
 						
-						if _spring.launchYspd == 0 {
+						if _spring.launchVel != 0 && _spring.launchYspd != 0 {
+							sideLaunch = true;
+							upLaunch = true;
+						} else if _spring.launchVel == 0 {
+							sideLaunch = false;
+							upLaunch = true;
+						} else if _spring.launchYspd == 0 {
 							sideLaunch = true;
 							upLaunch = false;
-						} else {
-							upLaunch = true;
-							sideLaunch = false;
 						}
-						
+
 						rainbowLaunch = false;
 						
 						event_user(0);
@@ -1103,109 +1117,59 @@ function scr_YCollision() { //Didn't feel like renaming this shit
 				var _tramp = instance_place(x, y, obj_Trampoline);
 				
 				if _tramp {
-					if yspd >= -2 {
-						obj_SFXManager.rushSpring = true;
-						_tramp.active = true;
-						_tramp.image_speed = 1;
-						_tramp.image_index = 0;
-						angle = 0;
-						slowSkid = false;
+					obj_SFXManager.rushSpring = true;
+					_tramp.active = true;
+					_tramp.image_speed = 1;
+					_tramp.image_index = 0;
+					angle = 0;
+					slowSkid = false;
 						
-						if rushTrickFinish {
-							rushTrickFinish = false;
-							rushTrickCombo = 0;
-						}
+					if rushTrickFinish {
+						rushTrickFinish = false;
+						rushTrickCombo = 0;
+					}
 									
-						if trick or altTrick {
-							rushTrickCombo = 0;
-							trick = false;
-							altTrick = false;
-						}
+					if trick or altTrick {
+						rushTrickCombo = 0;
+						trick = false;
+						altTrick = false;
+					}
 						
-						if _tramp.giveScore {
-							getScore = true;
-							_tramp.giveScore = false;
-						} else {
-							getScore = false;
-						}
+					if _tramp.giveScore {
+						getScore = true;
+						_tramp.giveScore = false;
+					} else {
+						getScore = false;
+					}
 						
-						upLaunch = true;
-						sideLaunch = false;
-						rainbowLaunch = false;
-						realJumping = false;
+					upLaunch = true;
+					sideLaunch = false;
+					rainbowLaunch = false;
+					realJumping = false;
 						
-						event_user(0);
-						event_user(1);
-						event_user(2);
+					event_user(0);
+					event_user(1);
+					event_user(2);
 						
-						rampRing = true;
+					rampRing = true;
 		
-						rushTrickTimer = 0;
+					rushTrickTimer = 0;
 					
-						can_MoveFULL = true;
-						preTrickTimer = preTrickFrames;
+					can_MoveFULL = true;
+					preTrickTimer = preTrickFrames;
 						
-						jumping = true;
+					jumping = true;
 						
-						if ground {
-							yspd = -normalJspd;
-							PlayerSetGround(false);
-						} else {
-							PlayerSetGround(false);
+					PlayerSetGround(false);
 							
-							if yspd < 25 {
-								yspd = -yspd;
-							} else {
-								yspd = -25;
-							}
+					if yspd < 25 {
+						if yspd < 8 {
+							yspd = -8;
+						} else {
+							yspd = -yspd - 0.25;
 						}
 					} else {
-						obj_SFXManager.rushSpring = true;
-						_tramp.active = true;
-						_tramp.image_speed = 1;
-						_tramp.image_index = 0;
-						angle = 0;
-						slowSkid = false;
-						
-						if rushTrickFinish {
-							rushTrickFinish = false;
-							rushTrickCombo = 0;
-						}
-									
-						if trick or altTrick {
-							rushTrickCombo = 0;
-							trick = false;
-							altTrick = false;
-						}
-						
-						if _tramp.giveScore {
-							getScore = true;
-							_tramp.giveScore = false;
-						} else {
-							getScore = false;
-						}
-						
-						upLaunch = true;
-						sideLaunch = false;
-						rainbowLaunch = false;
-						realJumping = false;
-						
-						event_user(0);
-						event_user(1);
-						event_user(2);
-						
-						rampRing = true;
-		
-						rushTrickTimer = 0;
-					
-						can_MoveFULL = true;
-						preTrickTimer = preTrickFrames;
-						
-						jumping = true;
-			
-						PlayerSetGround(false);
-							
-						yspd = -3;
+						yspd = -25;
 					}
 				}
 			#endregion
@@ -1474,23 +1438,30 @@ function scr_YCollision() { //Didn't feel like renaming this shit
 			
 			#region //Checkpoint
 				var _checkpoint = instance_nearest(x, y, obj_Checkpoint);
+				var _player = "player";
+				
+				if localPlayerID == 1 {
+					_player = "p2";
+				}
 				
 				if distance_to_object(_checkpoint) <= 50 && !_checkpoint.active {
 					global.RespawnX = _checkpoint.x;
 					global.RespawnY = _checkpoint.y;
 					
-					if room == rm_HeadSpeedBoss {
+					if instance_exists(obj_HeadBeam) {
 						obj_HeadBeam.savedX = obj_HeadBeam.x;
 						obj_HeadBeam.savedY = obj_HeadBeam.y;
 					}
 	
 					scr_BonusPoints(2500);
 					scr_HealthPlayer(100000);
-					scr_HealingEffect(self);
+					scr_HealthPlayer(100000, "p2");
+					scr_HealingEffect(global.PlayerID, true, c_lime);
+					scr_HealingEffect(global.PartnerID, true, c_lime);
 					scr_DRDamageNumbers(100000, x, y, 120, c_lime);
 	
 					if instance_exists(obj_Timer) {
-						with (instance_create_depth(-100000000, y, depth, obj_CheckpointTimer)) {
+						with(instance_create_depth(-100000000, y, depth, obj_CheckpointTimer)) {
 							selfMinutes = global.minutes;
 							selfSeconds = global.seconds;
 						}
@@ -1500,7 +1471,7 @@ function scr_YCollision() { //Didn't feel like renaming this shit
 					_checkpoint.active = true;
 					
 					scr_EnergyPlayer(50, "both");
-					obj_SFXManager.rushCheckpoint = true;
+					scr_PlaySound(snd_OmegaConfirm);
 	
 					if global.Particles {
 						repeat(20) {
@@ -1524,51 +1495,49 @@ function scr_YCollision() { //Didn't feel like renaming this shit
 			
 			#region //Bottomless Pits
 				var _death = instance_place(x, y, obj_KillColl);
+				var _player = "player";
+				
+				if localPlayerID == 1 {
+					_player = "p2";
+				}
 
 				if _death && !global.Death && !instance_exists(obj_RoomTransParent) {
-					if global.Health > 100000 {
-						if object_index == global.PlayerID {
+					if object_index == global.PlayerID {
+						if localPlayerID == 0 {
 							if global.Health > 500000 {
 								global.Health -= 500000;
 							} else {
 								global.Health = 100000;
 							}
-							
-							obj_SFXManager.deltaFall = true;
-							playerHurt = true;
-							can_Move = false;
-							rushModeTimer = 0;
-							
-							instance_create_depth(x, y, depth, obj_RoomTransitionSEGACheckpoint);
-							scr_SetCamFollow(noone);
 						} else {
-							x = global.PlayerID.x;
-							y = global.PlayerID.y;
+							if global.PHealth > 500000 {
+								global.PHealth -= 500000;
+							} else {
+								global.PHealth = 100000;
+							}
 						}
-					} else {
-						global.Death = true;
-						global.Health = 0;
-						railGrind = false;
-						railTrickUno = false;
-						railTrickDos = false;
-						railTrickTres = false;
-						
-						scr_ScreenShake();
-						scr_ControllerRumble();
-						scr_LoseTrinkets(100);
-						scr_SetCamFollow(noone);
+							
+						obj_SFXManager.deltaFall = true;
 						playerHurt = true;
 						can_Move = false;
-	
-						if instance_exists(obj_StageTrackerSpeed) {
-							global.PRank = false;
+						rushModeTimer = 0;
+							
+						instance_create_depth(x, y, depth, obj_RoomTransitionSEGACheckpoint);
+						scr_SetCamFollow(noone);
+					} else {
+						x = global.PlayerID.x;
+						y = global.PlayerID.y;
+							
+						if global.PHealth > 500000 {
+							global.PHealth -= 500000;
+						} else {
+							global.PHealth = 100000;
 						}
-	
-						if rushMode {
-							rushMode = false;
-							scr_SetEnergyPlayer(100, "both");
-							obj_SFXManager.rushModeLose = true;
-						}
+							
+						obj_SFXManager.deltaFall = true;
+						playerHurt = true;
+						can_Move = false;
+						rushModeTimer = 0;
 					}
 					
 					event_user(0);
@@ -1796,7 +1765,7 @@ function scr_YCollision() { //Didn't feel like renaming this shit
 						}*/
 
 						//Fall if there is not enough speed.
-						if angle >= 45 && angle <= 315 && abs(vel) < xMinSpeedToFall {
+						if angle >= 60 && angle <= 300 && abs(vel) < xMinSpeedToFall {
 							PlayerFlight();
 							noMoveTimer = 30;
 						}
@@ -2025,6 +1994,8 @@ function scr_Landing(_type = "hard") { //Oh, I'm hard. -Dino (Dean-o), Rhymestyl
 		}
 	}
 	
+	scr_ResetAirTricks();
+	
 	drawAngle = angle;
 	
 	if playerHurt {
@@ -2038,6 +2009,55 @@ function scr_Landing(_type = "hard") { //Oh, I'm hard. -Dino (Dean-o), Rhymestyl
 		
 		instance_create_depth(x - scr_CharSensX(4, 10), y + scr_CharSensY(4, 10), depth, obj_SlideDustVFX);
 		instance_create_depth(x + scr_CharSensX(4, 10), y + scr_CharSensY(4, 10), depth, obj_SlideDustVFX);
+	}
+}
+
+function scr_CeilingDetect() {
+	var _ceilingDetect = collision_point(x, y - 25, obj_Solid, true, true);
+	var _ceilingDetect2 = collision_point(x, y - 25, obj_Solid, true, true);
+	
+	if terrainLayer == 1 {
+		_ceilingDetect = collision_point(x, y - 25, obj_SolidB, true, true);
+	} else if terrainLayer == 0 {
+		_ceilingDetect = collision_point(x, y - 25, obj_SolidA, true, true);
+	}
+	
+	if (_ceilingDetect or _ceilingDetect2) && ground && !smallChar && !jumping && angle == 0 {
+		collide = true;
+	} else {
+		collide = false;
+	}
+	
+	if collide {
+		collideTimer = collideFrames;
+	}
+	
+	if ground && collideTimer > 0 && !railGrind {
+		if vel != 0 {
+			sliding = true;
+		} else {
+			ducking = true;
+		}
+	}
+	
+	if collideTimer > 0 && !collide && railGrind {
+		collideTimer--;
+	}
+	
+	if action2_Key && !collide && collideTimer > 0 && !railGrind {
+		collideTimer = 0;
+	}
+	
+	if !railGrind && !collide {
+		collideTimer = 0;
+	}
+	
+	
+	//Fail-Safe if ceiling collides with idle mask while sliding
+	if collide && sliding && vel > 0 {
+		vel += dcc / 4;
+	} else if collide && sliding && vel < 0 {
+		vel -= dcc / 4;
 	}
 }
 
@@ -2264,56 +2284,6 @@ function scr_WallClingStep() {
 	} else {
 		wallJump = false;
 	}*/
-}
-
-
-function scr_CeilingDetect() {
-	var _ceilingDetect = collision_point(x, y - 25, obj_Solid, true, true);
-	var _ceilingDetect2 = collision_point(x, y - 25, obj_Solid, true, true);
-	
-	if terrainLayer == 1 {
-		_ceilingDetect = collision_point(x, y - 25, obj_SolidB, true, true);
-	} else if terrainLayer == 0 {
-		_ceilingDetect = collision_point(x, y - 25, obj_SolidA, true, true);
-	}
-	
-	if (_ceilingDetect or _ceilingDetect2) && ground && !smallChar && !jumping && angle == 0 {
-		collide = true;
-	} else {
-		collide = false;
-	}
-	
-	if collide {
-		collideTimer = collideFrames;
-	}
-	
-	if ground && collideTimer > 0 && !railGrind {
-		if vel != 0 {
-			sliding = true;
-		} else {
-			ducking = true;
-		}
-	}
-	
-	if collideTimer > 0 && !collide && railGrind {
-		collideTimer -= 1;
-	}
-	
-	if action2_Key && !collide && collideTimer > 0 && !railGrind {
-		collideTimer = 0;
-	}
-	
-	if !railGrind && !collide {
-		collideTimer = 0;
-	}
-	
-	
-	//Fail-Safe if ceiling collides with idle mask while sliding
-	if collide && sliding && vel > 0 {
-		vel += dcc / 4;
-	} else if collide && sliding && vel < 0 {
-		vel -= dcc / 4;
-	}
 }
 
 

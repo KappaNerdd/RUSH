@@ -23,7 +23,9 @@ switch(count) {
 	
 	case 2:
 		scr_HealthPlayer(500000);
+		scr_HealthPlayer(500000, "p2");
 		scr_HealingEffect(global.PlayerID, true, c_lime);
+		scr_HealingEffect(global.PartnerID, true, c_lime);
 	break;
 	
 	case 3:
@@ -39,7 +41,9 @@ switch(count) {
 		scr_EnergyPlayer(75);
 		
 		scr_HealthPlayer(250000);
+		scr_HealthPlayer(250000, "p2");
 		scr_HealingEffect(global.PlayerID, true, c_lime);
+		scr_HealingEffect(global.PartnerID, true, c_lime);
 		
 		scr_BonusPoints(12500);
 	break;

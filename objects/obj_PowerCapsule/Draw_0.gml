@@ -15,5 +15,9 @@ if distance_to_point(_camX, _camY) < global.CamSafeArea {
 
 	if active {
 		draw_sprite_ext(powers[powerUp][global.MIND + 1], powerFrames, x, y, 1, 1, 0, c_white, 1);
+		
+		if global.MIND {
+			draw_sprite_ext(spr_PowerOutlineHead, powerFrames, x, y, 1, 1, 0, c_white, 1);
+		}
 	}
 }

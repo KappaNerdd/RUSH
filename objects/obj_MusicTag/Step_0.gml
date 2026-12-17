@@ -285,21 +285,21 @@ if waitTimer > 0 {
 #region /////--------Results Themes--------/////
 	#region ///-----Kappa-----///
 		//Shit
-		if audio_is_playing(mus_NextTime) {
+		if audio_is_playing(mus_ResultsKShit) {
 			songName = scr_LocalText("mus_NextTime");
 			songCredits = "Kappa Nerd";
 			songLength = "1:04";
 		}
 
 		//Good
-		if audio_is_playing(mus_StandProud) {
+		if audio_is_playing(mus_ResultsKGood) {
 			songName = scr_LocalText("mus_Stand");
 			songCredits = "Kappa Nerd";
 			songLength = "0:48";
 		}
 
 		//Sick
-		if audio_is_playing(mus_HonorarySonic) {
+		if audio_is_playing(mus_ResultsKSick) {
 			songName = scr_LocalText("mus_Sonic");
 			songCredits = "Kappa Nerd";
 			songLength = "0:47";
@@ -309,21 +309,21 @@ if waitTimer > 0 {
 
 	#region ///-----Sarah-----///
 		//Shit
-		if audio_is_playing(mus_DidYourBest) {
+		if audio_is_playing(mus_ResultsSShit) {
 			songName = scr_LocalText("mus_YourBest");
 			songCredits = "Kappa Nerd";
 			songLength = "1:04";
 		}
 
 		//Good
-		if audio_is_playing(mus_KnewYouHadIt) {
+		if audio_is_playing(mus_ResultsSGood) {
 			songName = scr_LocalText("mus_InYou");
 			songCredits = "Kappa Nerd";
 			songLength = "1:04";
 		}
 
 		//Sick
-		if audio_is_playing(mus_HeartsAround) {
+		if audio_is_playing(mus_ResultsSSick) {
 			songName = scr_LocalText("mus_Hearts");
 			songCredits = "Kappa Nerd";
 			songLength = "1:12";
@@ -333,21 +333,21 @@ if waitTimer > 0 {
 
 	#region ///-----Lone-----///
 		//Shit
-		if audio_is_playing(mus_Diminuendo) {
+		if audio_is_playing(mus_ResultsLShit) {
 			songName = "Diminuendo";
 			songCredits = "Kappa Nerd";
 			songLength = "0:43";
 		}
 		
 		//Good
-		if audio_is_playing(mus_Allegro) {
+		if audio_is_playing(mus_ResultsLGood) {
 			songName = "Allegro";
 			songCredits = "Kappa Nerd";
 			songLength = "0:43";
 		}
 		
 		//Sick
-		if audio_is_playing(mus_Crescendo) {
+		if audio_is_playing(mus_ResultsLSick) {
 			songName = "Crescendo";
 			songCredits = "Kappa Nerd";
 			songLength = "0:48";
@@ -358,7 +358,7 @@ if waitTimer > 0 {
 	#region ///-----Neegi-----///
 
 		//Sick
-		if audio_is_playing(mus_HonorWithin) {
+		if audio_is_playing(mus_ResultsNSick) {
 			songName = "Honor Within";
 			songCredits = "Kappa Nerd";
 			songLength = "0:24";
@@ -369,7 +369,7 @@ if waitTimer > 0 {
 	#region ///-----Cloee-----///
 
 		//Shit
-		if audio_is_playing(mus_NotAllBad) {
+		if audio_is_playing(mus_ResultsCShit) {
 			songName = "It's Not All Bad";
 			songCredits = "Kappa Nerd";
 			songLength = "0:55";
@@ -380,21 +380,21 @@ if waitTimer > 0 {
 	#region ///-----Akira-----///
 
 		//Shit
-		if audio_is_playing(mus_Diminished) {
+		if audio_is_playing(mus_ResultsAShit) {
 			songName = "Diminished";
 			songCredits = "Kappa Nerd";
 			songLength = "0:51";
 		}
 		
 		//Good
-		if audio_is_playing(mus_Lighter) {
+		if audio_is_playing(mus_ResultsAGood) {
 			songName = "Lighter";
 			songCredits = "Kappa Nerd";
 			songLength = "0:47";
 		}
 		
 		//Sick
-		if audio_is_playing(mus_LitUp2HOT) {
+		if audio_is_playing(mus_ResultsASick) {
 			songName = "Feelin' Nice";
 			songCredits = "Kappa Nerd";
 			songLength = "1:06";
@@ -405,7 +405,7 @@ if waitTimer > 0 {
 	#region ///-----Taylor-----///
 
 		//Sick
-		if audio_is_playing(mus_FeelDaWind) {
+		if audio_is_playing(mus_ResultsTSick) {
 			songName = "Feel Da Wind";
 			songCredits = "Kappa Nerd";
 			songLength = "0:50";
@@ -416,7 +416,7 @@ if waitTimer > 0 {
 	#region ///-----Ayana-----///
 
 		//Sick
-		if audio_is_playing(mus_D4NG3R) {
+		if audio_is_playing(mus_ResultsAYSick) {
 			songName = "D-4-N-G-3-R";
 			songCredits = "Kappa Nerd";
 			songLength = "0:47";
@@ -426,21 +426,21 @@ if waitTimer > 0 {
 
 	#region ///-----Rush-----///
 		//Shit
-		if audio_is_playing(mus_KiddinMe) {
+		if audio_is_playing(mus_ResultsRShit) {
 			songName = scr_LocalText("mus_Kiddin");
 			songCredits = "Kappa Nerd";
 			songLength = "0:48";
 		}
 
 		//Good
-		if audio_is_playing(mus_NotBad) {
+		if audio_is_playing(mus_ResultsRGood) {
 			songName = scr_LocalText("mus_NotBad");
 			songCredits = "Kappa Nerd";
 			songLength = "0:41";
 		}
 
 		//Sick
-		if audio_is_playing(mus_TalkinAbout) {
+		if audio_is_playing(mus_ResultsRSick) {
 			songName = scr_LocalText("mus_Talkin");
 			songCredits = "Kappa Nerd";
 			songLength = "1:08";
@@ -451,7 +451,7 @@ if waitTimer > 0 {
 	#region ///-----Edge-----///
 
 		//Shit
-		if audio_is_playing(mus_BrokenChaos) {
+		if audio_is_playing(mus_ResultsEShit) {
 			songName = "Broken Chaos";
 			songCredits = "Kappa Nerd";
 			songLength = "1:04";
@@ -462,14 +462,14 @@ if waitTimer > 0 {
 	#region ///-----Roxxane-----///
 		
 		//Shit
-		if audio_is_playing(mus_HijoDePuta) {
+		if audio_is_playing(mus_ResultsRXShit) {
 			songName = "¡HIJO DE PUTA!";
 			songCredits = "Kappa Nerd";
 			songLength = "1:04";
 		}
 		
 		//Shit
-		if audio_is_playing(mus_JoderSi) {
+		if audio_is_playing(mus_ResultsRXSick) {
 			songName = "¡JODER SÍ!";
 			songCredits = "Kappa Nerd";
 			songLength = "0:41";
@@ -480,21 +480,21 @@ if waitTimer > 0 {
 	
 	#region ///-----Lucifer-----///
 		//Shit
-		if audio_is_playing(mus_BeenBetter) {
+		if audio_is_playing(mus_ResultsLUShit) {
 			songName = scr_LocalText("mus_BeenBetter");
 			songCredits = "Kappa Nerd";
 			songLength = "1:04";
 		}
 
 		//Good
-		if audio_is_playing(mus_YouStrong) {
+		if audio_is_playing(mus_ResultsLUGood) {
 			songName = scr_LocalText("mus_YouStrong");
 			songCredits = "Kappa Nerd";
 			songLength = "1:36";
 		}
 
 		//Sick
-		if audio_is_playing(mus_HonoraryBlaze) {
+		if audio_is_playing(mus_ResultsLUSick) {
 			songName = scr_LocalText("mus_Blaze");
 			songCredits = "Kappa Nerd";
 			songLength = "0:55";
@@ -504,21 +504,21 @@ if waitTimer > 0 {
 
 	#region ///-----Ivy-----///
 		//Shit
-		if audio_is_playing(mus_ShotDown) {
+		if audio_is_playing(mus_ResultsIShit) {
 			songName = scr_LocalText("mus_Shot");
 			songCredits = "Kappa Nerd";
 			songLength = "0:32";
 		}
 
 		//Good
-		if audio_is_playing(mus_ArrightPardner) {
+		if audio_is_playing(mus_ResultsIGood) {
 			songName = scr_LocalText("mus_Pardner");
 			songCredits = "Kappa Nerd";
 			songLength = "1:04";
 		}
 
 		//Sick
-		if audio_is_playing(mus_JUSTICE) {
+		if audio_is_playing(mus_ResultsISick) {
 			songName = scr_LocalText("mus_JUSTICE");
 			songCredits = "Kappa Nerd";
 			songLength = "1:04";

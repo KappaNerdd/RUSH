@@ -1,3 +1,4 @@
+//Some old bullshit written 2 years ago, good lord (as of me writin' this in 2026)
 ///Overall Saving
 function save_game(_fileNum = 0) {
 	save_Speed_Stage(_fileNum);
@@ -53,11 +54,11 @@ function load_game(_fileNum = 0) {
 	//Unstringify and get the data array
 	var _loadArray = json_parse(_json);
 	
-	for (var i = 0; i < array_length(_loadArray); i++) {
-	    if (i < array_length(global.statData)) {
-	        var _saved = _loadArray[i];
-	        var _current = global.statData[i];
-	        var _keys = variable_struct_get_names(_saved);
+	for(var i = 0; i < array_length(_loadArray); i++) {
+		if (i < array_length(global.statData)) {
+			var _saved = _loadArray[i];
+			var _current = global.statData[i];
+			var _keys = variable_struct_get_names(_saved);
 			
 			for (var k = 0; k < array_length(_keys); k++) {
 				var _key = _keys[k];
@@ -87,103 +88,7 @@ function load_game(_fileNum = 0) {
 		
 	global.PlayerChar = global.statData[0].player_Char;
 	global.PlayerCostume = global.statData[0].player_Costume;
-		
-	global.PlayerName = global.statData[0].player_Name;
-	global.PlayerTimeSeconds = global.statData[0].player_TimeSeconds;
-	global.PlayerTimeMinutes = global.statData[0].player_TimeMinutes;
-	global.PlayerTimeHours = global.statData[0].player_TimeHours;
-	global.PlayerExtraLives = global.statData[0].player_ExtraLives;
 }
-
-function scr_GameReset() {
-	//Resets Other Shit
-	global.PlayerName = "";
-	
-	global.PlayerChar = 0;
-	global.PlayerCostume = 0;
-	
-	global.PartnerChar = -1;
-	global.PartnerCostume = 0;
-	
-	global.PlayerExtraLives = 2;
-	global.CollectedLives = 0;
-	
-	global.PlayerTimeSeconds = 0;
-	global.PlayerTimeMinutes = 0;
-	global.PlayerTimeHours = 0;
-	
-	global.Health = global.MaxHealth;
-	
-	global.Death = false;
-	global.RespawnX = 0;
-	global.RespawnY = 0;
-	
-	global.SpeedSelected = 0;
-	global.SelectedPlayer = 0;
-	global.SelectedCostume = 0;
-	global.Girly = false;
-	global.MIND = false;
-	
-	//Reset Player Position & Room
-	global.statData[0].save_x = 0;
-	global.statData[0].save_y = 0;
-	global.statData[0].save_rm = "fs_Empty";
-	
-	//Reset Player Stats & Time
-	global.statData[0].player_Char = 0;
-	global.statData[0].player_Costume = 0;
-	global.statData[0].player_Sprite = spr_StageCharNone;
-	
-	global.statData[0].partner_Char = -1;
-	global.statData[0].partner_Costume = 0;
-	
-	global.statData[0].player_Name = "fs_Empty";
-	global.statData[0].player_TimeSeconds = 0;
-	global.statData[0].player_TimeMinutes = 0;
-	global.statData[0].player_TimeHours = 0;
-	global.statData[0].player_ExtraLives = 2;
-	global.statData[0].player_Health = 0;
-	
-	//Reset SPEED Stage Stats
-	for(var i = 0; i < array_length(global.speedStageData); i++) {
-		global.speedStageData[i].rank = 0;
-		global.speedStageData[i].rankTime = 0;
-		global.speedStageData[i].totalTime = 0;
-		global.speedStageData[i].seconds = 0;
-		global.speedStageData[i].minutes = 0;
-		global.speedStageData[i].gameScore = 0;
-		global.speedStageData[i].rankScore = 0;
-		global.speedStageData[i].rings = 0;
-		global.speedStageData[i].rings_Rank = 0;
-		global.speedStageData[i].enemies = 0;
-		global.speedStageData[i].enemy_Rank = 0;
-			
-		global.speedStageData[i].player_Char = 0;
-		global.speedStageData[i].player_Sprite = spr_StageCharNone;
-		global.speedStageData[i].player_Costume = 0;
-		global.speedStageData[i].player_CharTime = 0;
-		global.speedStageData[i].player_SpriteTime = spr_StageCharNone;
-		global.speedStageData[i].player_CostumeTime = 0;
-		global.speedStageData[i].player_CharScore = 0;
-		global.speedStageData[i].player_SpriteScore = spr_StageCharNone;
-		global.speedStageData[i].player_CostumeScore = 0;
-		global.speedStageData[i].player_CharRings = 0;
-		global.speedStageData[i].player_SpriteRings = spr_StageCharNone;
-		global.speedStageData[i].player_CostumeRings = 0;
-		global.speedStageData[i].player_CharEnemy = 0;
-		global.speedStageData[i].player_SpriteEnemy = spr_StageCharNone;
-		global.speedStageData[i].player_CostumeEnemy = 0;
-		
-		global.speedStageData[i].complete = false;
-		global.speedStageData[i].musicSecret = false;
-		
-		for(var j = 0; j < array_length(global.speedStageData[i].jsrSecrets); j++) {
-			global.speedStageData[i].jsrSecrets[j] = false;
-		}
-	}
-}
-
-
 
 //Saving Files (TRASH)
 function scr_SaveFiles() {
@@ -408,4 +313,13 @@ function scr_LoadFiles() {
 	global.file5 = array_get(_loadArray, 4);
 	global.file6 = array_get(_loadArray, 5);
 	global.file7 = array_get(_loadArray, 6);
+}
+	
+
+//Find Main File
+function scr_FindSaveFiles(_fileNum = 0) {
+	var _dir = working_directory + "/saves/" + string(global.PlayerName) + "/";
+	var _filename = _dir + string(global.MainDataFile) + ".sav";
+	
+	return _filename;
 }

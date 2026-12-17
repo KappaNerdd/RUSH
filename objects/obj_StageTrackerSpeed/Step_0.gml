@@ -54,7 +54,7 @@ var _level = scr_SLevelCheck();
 	}
 #endregion
 
-#region
+#region //Eggmans
 	var _eggman = _level.rankS_Enemy;
 	
 	if global.EnemyCount >= _eggman { //S-Rank
@@ -71,3 +71,5 @@ var _level = scr_SLevelCheck();
 		global.RankEnemies = 0;
 	}
 #endregion
+
+global.Rank = ceil(((global.RankTime + global.RankScore + global.RankRings + global.RankEnemies) / 4) + global.PRank);

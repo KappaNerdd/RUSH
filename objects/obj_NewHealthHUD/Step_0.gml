@@ -2,76 +2,97 @@
 	getCharacterControls();
 	
 	if action_Key {
-		hurt = true;
-		hurtHealthTimer = hurtHealthFrames;
-		hurtHealthCheck = true;
-	}
-	
-	if action3_Key {
-		if !iconSwap {
-			global.PlayerChar = global.SelectedPartner;
-			global.PartnerChar = global.SelectedPlayer;
-			iconBallAngle = 720;
-		} else {
-			global.PlayerChar = global.SelectedPlayer;
-			global.PartnerChar = global.SelectedPartner;
-		}
 		
-		iconSwap = !iconSwap;
-		iconAngle = 360;
-		obj_SFXManager.airDashSound = true;
 	}
 #endregion
 
 #region //Actual Health
-	var _hpPer = global.MaxHealth / healthLimit;
-	fullHealth = lerp(fullHealth, global.Health, 0.1);
-	
-	if fullHealth > global.MaxHealth {
-		fullHealth = global.MaxHealth;
-	}
-
-	for(var h = 0; h < healthLimit; h++) {
-		var _hpBar = clamp(fullHealth - (h * _hpPer), 0, _hpPer);
-		var _hpScale = _hpBar / _hpPer;
+	for(var l = 0; l < 2; l++) {
+		var _hpCheck = global.Health;
+		var _hpMaxCheck = global.MaxHealth;
 		
-		otherScale[h] = lerp(otherScale[h], _hpScale, 0.15);
-	}
-#endregion
-
-#region //Low Health
-	if fullHealth <= global.MaxHealth / 2.25 {
-		lowHealthGod = true;
-		
-		if !hurt {
-			iconType = "low";
-			iconAnim = 1 / 30;
-		}
-		
-		if lowHealth {
-			if lowHealthThing > 0 {
-				lowHealthThing = scr_Approach(lowHealthThing, 0, 0.025);
-			} else {
-				lowHealth = false;
+		if iconSwap {
+			if l == 0 {
+				_hpCheck = global.PHealth;
+				_hpMaxCheck = global.PMaxHealth;
+			} else if l == 1 {
+				_hpCheck = global.Health;
+				_hpMaxCheck = global.MaxHealth;
 			}
 		} else {
-			if lowHealthThing < 1 {
-				lowHealthThing = scr_Approach(lowHealthThing, 1, 0.025);
-			} else {
-				lowHealth = true;
+			if l == 1 {
+				_hpCheck = global.PHealth;
+				_hpMaxCheck = global.PMaxHealth;
 			}
 		}
-	} else {
-		lowHealth = false;
-		lowHealthThing = scr_Approach(lowHealthThing, 0, 0.1);
 		
-		if lowHealthGod {
-			lowHealthGod = false;
-			iconType = "normal";
-			iconAnim = 1 / 6;
+		var _hpPer = _hpMaxCheck / healthLimit[l];
+		
+		fullHealth[l] = lerp(fullHealth[l], _hpCheck, 0.1);
+	
+		if fullHealth[l] > _hpMaxCheck {
+			fullHealth[l] = _hpMaxCheck;
 		}
+
+		for(var h = 0; h < healthLimit[l]; h++) {
+			var _hpBar = clamp(fullHealth[l] - (h * _hpPer), 0, _hpPer);
+			var _hpScale = _hpBar / _hpPer;
+		
+			otherScale[h][l] = lerp(otherScale[h][l], _hpScale, 0.15);
+			
+			if hiding[h][l] != global.DisableHUD {
+				hideTimer[h][l] = 5 * h;
+				hiding[h][l] = global.DisableHUD;
+			}
+
+			if hideTimer[h][l] > 0 {
+				hideTimer[h][l]--;
+			} else {
+				if hiding[h][l] {
+					hideScale[h][l] = ease(hideScale[h][l], 0, 0.3, Easings.CUBE_IO);
+				} else {
+					hideScale[h][l] = ease(hideScale[h][l], 1, 0.3, Easings.CUBE_IO);
+				}
+			}
+		}
+		
+		#region //Low Health
+			if _hpCheck <= _hpMaxCheck / 2.5 {
+				lowHealthGod[l] = true;
+		
+				if !hurt[l] {
+					iconType[l] = "low";
+					iconAnim[l] = 1 / 30;
+				}
+		
+				if lowHealth[l] {
+					if lowHealthThing[l] > 0 {
+						lowHealthThing[l] = scr_Approach(lowHealthThing[l], 0, 0.025);
+					} else {
+						lowHealth[l] = false;
+					}
+				} else {
+					if lowHealthThing[l] < 1 {
+						lowHealthThing[l] = scr_Approach(lowHealthThing[l], 1, 0.025);
+					} else {
+						lowHealth[l] = true;
+					}
+				}
+			} else {
+				lowHealth[l] = false;
+				lowHealthThing[l] = scr_Approach(lowHealthThing[l], 0, 0.1);
+		
+				if lowHealthGod[l] {
+					lowHealthGod[l] = false;
+					iconType[l] = "normal";
+					iconAnim[l] = 1 / 6;
+				}
+			}
+		#endregion
 	}
 #endregion
+
+
 
 #region //Life Icon
 	iconAngle = scr_Approach(iconAngle, 180, 8);
@@ -84,28 +105,31 @@
 #endregion
 
 #region //Check if hurt
-	if hurt {
-		iconX = random_range(-shaking, shaking);
-		iconY = random_range(-shaking, shaking);
+	for(var l = 0; l < 2; l++) {
+		if hurt[l] {
+			iconX[l] = random_range(-shaking, shaking);
+			iconY[l] = random_range(-shaking, shaking);
 	
-		if hurtTimer > 0 {
-			hurtTimer--;
+			if hurtTimer[l] > 0 {
+				hurtTimer[l]--;
+			} else {
+				hurt[l] = false;
+			}
 		} else {
-			hurt = false;
+			iconX[l] = 0;
+			iconY[l] = 0;
+			hurtTimer[l] = hurtFrames[l];
 		}
-	} else {
-		iconX = 0;
-		iconY = 0;
-		hurtTimer = hurtFrames;
-	}
 	
-	if hurtHealthTimer > 0 {
-		hurtHealthTimer--;
-		iconType = "hurt";
-	} else {
-		if hurtHealthCheck {
-			hurtHealthCheck = false;
-			iconType = "normal";
+	
+		if hurtHealthTimer[l] > 0 {
+			hurtHealthTimer[l]--;
+			iconType[l] = "hurt";
+		} else {
+			if hurtHealthCheck[l] {
+				hurtHealthCheck[l] = false;
+				iconType[l] = "normal";
+			}
 		}
 	}
 #endregion

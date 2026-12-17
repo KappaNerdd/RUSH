@@ -43,12 +43,32 @@ function scr_PauseMusic(_pause) {
 	}
 }
 
+function scr_GetMusic() {
+	for(var i = 0; i < array_length(global.JukeboxPlaylist); i++) {
+		if audio_is_playing(global.JukeboxPlaylist[i].mus) {
+			return global.JukeboxPlaylist[i];
+		}
+	}
+	
+	return global.JukeboxPlaylist[0];
+}
+
+function scr_GetMusicPlaying() {
+	if obj_MusicManager.songInstance != noone {
+		return true;
+	} else {
+		return false;
+	}
+}
+
 function scr_MusicTag() {
 	if !instance_exists(obj_MusicTagNew) {
 		instance_create_depth(x, y, depth, obj_MusicTagNew);
 	} else {
 		obj_MusicTagNew.moved = false;
 		obj_MusicTagNew.movedTimer = 240;
+		obj_MusicTagNew.songName = scr_GetMusic().name;
+		obj_MusicTagNew.songCredits = scr_GetMusic().cred;
 	}
 }
 

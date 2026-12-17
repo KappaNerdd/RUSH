@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"mus_ResultsNSick",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":1,
+  "compression":3,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":24.0,
+  "exportDir":"",
+  "name":"mus_ResultsNSick",
+  "parent":{
+    "name":"Neegi",
+    "path":"folders/Sounds/Music/Results/Neegi.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"mus_ResultsNSick.ogg",
+  "volume":1.0,
+}

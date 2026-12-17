@@ -4,3 +4,4 @@ image_speed = 0;
 image_index = 0;
 
 alarm_set(0, 120);
+target_rm = rm_FileSelectNew;

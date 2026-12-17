@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"snd_GroundBreak",
   "parent":{
-    "name":"Environment",
-    "path":"folders/Sounds/Sound Effects/Environment.yy",
+    "name":"General",
+    "path":"folders/Sounds/Sound Effects/Environment/General.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

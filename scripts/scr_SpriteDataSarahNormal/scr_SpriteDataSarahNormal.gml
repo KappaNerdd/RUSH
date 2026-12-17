@@ -1,6 +1,6 @@
 function scr_SpriteDataSarahNormal() {
 	//Particles & VFX
-	trinkPart = spr_BoostEmblemSarah;
+	trinkPart = spr_EmblemSarah1st;
 	trickFinalePart = spr_SarahTrickFinalVFX;
 	
 	//Palettes
@@ -127,6 +127,8 @@ function scr_SpriteDataSarahNormal() {
 	
 	sprUpLaunchLeft = spr_SarahLauncherUpLeft;
 	sprSideLaunchLeft = spr_SarahLauncherLeft;
+	
+	sprCDTwirl = spr_SarahCDTwirl;
 	
 	
 	sprRailJumpRight = spr_SarahDJumpRight;

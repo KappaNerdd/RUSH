@@ -28,7 +28,7 @@
   "origin":0,
   "parent":{
     "name":"Head",
-    "path":"folders/Sprites/Pause Menu/Head.yy",
+    "path":"folders/Sprites/Menus/Pause/Old/Head.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

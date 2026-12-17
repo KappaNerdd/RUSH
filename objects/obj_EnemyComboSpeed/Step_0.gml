@@ -1,3 +1,7 @@
+//Change Sprite
+sprite_index = comboNames[enemyIndex][global.MIND];
+
+
 //Visibility
 if global.DisableHUD {
 	visible = false;
@@ -6,15 +10,9 @@ if global.DisableHUD {
 		createBonus = false;
 		
 		if !global.SimplifyVFX {
-			if enemyComboTimer < 100 {
-				if visibleTimer > 0 {
-					visibleTimer--;
-				} else {
-					visibleTimer = 2;
-					visible = !visible;
-				}
+			if enemyComboTimer < 60 {
+				visible = !visible;
 			} else {
-				visibleTimer = 2;
 				visible = true;
 			}
 		} else {
@@ -22,6 +20,7 @@ if global.DisableHUD {
 		}
 	}
 }
+
 
 //Combo Check
 if enemyCombo <= 0 && enemyCombo < 5 {
@@ -47,11 +46,6 @@ if enemyCombo <= 0 && enemyCombo < 5 {
 	mult = 2.5;
 }
 
-if !global.MIND {
-	image_index = enemyIndex;
-} else {
-	sprite_index = comboNames[enemyIndex];
-}
 
 //Enemy Combo Timer
 if enemyComboTimer > 0 {
@@ -61,5 +55,36 @@ if enemyComboTimer > 0 {
 		createBonus = true;
 		scr_BonusPoints((500 * enemyCombo) * mult);
 		enemyCombo = 0;
+	}
+}
+
+
+//Angle
+if angleCheck != enemyIndex {
+	angleCheck = enemyIndex;
+	sprAngle = 360;
+}
+
+sprAngle = scr_Approach(sprAngle, 0, 50);
+
+
+//Sprite Size Change
+if sizeChange > 1 {
+	sizeChange -= 0.01;
+	
+	if !global.SimplifyVFX {
+		var _shake = power(4, 2) * 0.1 * (enemyCombo / 5);
+		
+		for(var i = 0; i < 3; i++) {
+			//newX[i] = random_range(-_shake, _shake);
+			newY[i] = random_range(-_shake, _shake);
+		}
+	}
+} else {
+	sizeChange = 1;
+	
+	for(var i = 0; i < 3; i++) {
+		newX[i] = 0;
+		newY[i] = 0;
 	}
 }

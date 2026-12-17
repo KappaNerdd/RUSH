@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":9,
   "parent":{
-    "name":"New",
-    "path":"folders/Sprites/Collectables/Power-Ups/New.yy",
+    "name":"Normal",
+    "path":"folders/Sprites/Collectables/Power-Ups/New/Normal.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

@@ -97,14 +97,24 @@ function scr_MoveCam(_type = "", _num = 1) {
 	}
 }
 	
-function scr_GetCamObjPosX(_xPos) {
+function scr_GetCamPosX(_cam = 0) {
+	return camera_get_view_x(view_camera[_cam]);
+}
+
+function scr_GetCamPosY(_cam = 0) {
+	return camera_get_view_y(view_camera[_cam]);
+}
+
+function scr_GetCamObjPosX(_obj = global.DRPlayerID.x) {
 	var _camX = camera_get_view_x(view_camera[0]);
-
-	return _xPos - _camX;
+	
+	return _obj - _camX;
 }
 
-function scr_GetCamObjPosY(_yPos) {
+function scr_GetCamObjPosY(_obj = global.DRPlayerID.y) {
 	var _camY = camera_get_view_y(view_camera[0]);
-
-	return _yPos - _camY;
+	
+	return _obj - _camY;
 }
+
+	

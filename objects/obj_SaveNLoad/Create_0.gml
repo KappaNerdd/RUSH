@@ -67,7 +67,6 @@
 #endregion
 
 #region ///-----Speed & Menu Controls-----///
-
 	//Controls Keyboard
 	global.LeftKeySpeed = vk_left;
 	global.RightKeySpeed = vk_right;
@@ -81,7 +80,6 @@
 	global.Action4KeySpeed = vk_lshift;
 	global.PauseKeySpeed = vk_enter;
 	global.SelectKeySpeed = vk_lcontrol;
-
 
 	//Controls Controller
 	global.LeftPadSpeed = gp_padl;
@@ -99,7 +97,6 @@
 #endregion
 
 #region ///-----Action Controls-----///
-
 	//Controls Keyboard
 	global.LeftKeyAction = vk_left;
 	global.RightKeyAction = vk_right;
@@ -113,7 +110,6 @@
 	global.SuperDashKeyAction = vk_lshift;
 	global.ParryKeyAction = "G";
 	global.ChargeKeyAction = "B";
-
 
 	//Controls Controller
 	global.LeftPadAction = gp_padl;
@@ -161,7 +157,7 @@
 		directory_create("custom_boombox");
 	}
 	
-	var _work = working_directory + "custom_boombox/"
+	var _work = working_directory + "custom_boombox/";
 				
 	var _file = file_text_open_write(_work + "PUT FOLDERS HERE.txt");
 	file_text_close(_file);
@@ -181,6 +177,10 @@
 	
 	if !directory_exists("crash_logs") {
 		directory_create("crash_logs");
+	}
+	
+	if !directory_exists("custom_radios") {
+		directory_create("custom_radios");
 	}
 
 	global.Replay = false;
@@ -205,9 +205,7 @@
 	global.PlayerName = "";
 
 	//Player Time
-	global.PlayerTimeSeconds = 0;
-	global.PlayerTimeMinutes = 0;
-	global.PlayerTimeHours = 0;
+	global.PlayerTime = 0;
 #endregion
 
 #region ///-----Player Char BS-----///
@@ -220,12 +218,21 @@
 
 	global.Partner2Char = -1;
 	global.Partner2Costume = 0;
-
+	
+	global.PlayerDead = false;
+	global.PartnerDead = false;
+	
 	global.Girly = false;
 	global.MIND = false;
 	
 	global.PlayerID = noone;
 	global.PartnerID = noone;
+	
+	global.SetPlayerID = noone;
+	global.SetPartnerID = noone;
+	
+	global.Money = 0;
+	global.Difficulty = 2;
 #endregion
 
 #region ///-----Title BS-----///
@@ -1044,133 +1051,6 @@
 	
 	#region //New (Fuckin' goated)
 		global.PlayerSelection = [
-			{ //Kappa (Head) (For the sake of some random bullshit I programmed a year ago)
-				naming: { //Character Names
-					full: "name_Kappa", //Full name
-					first: "name_Kap", //First name
-					charID: "kappa", //ID for shit
-				},
-				
-				check: { //Multiple Checks for the character
-					playable: false, //Check if character is playable
-					locked: true, //Check if character is locked
-					girly: false, //Check if character is a girl (for GIRLY mixes)
-					askGirly: false, //Check if the character can be asked to have GIRLY mixes or not (overides the "girly" tag)
-				},
-				
-				rooms: { //Character-specific rooms
-					tut: rm_CharTutKappa, //Tutorial Room
-				},
-				
-				col: { //RGB color values
-					main: [255, 255, 255], //Main RGB colors
-					alt: [255, 255, 255], //Alt RGB colors
-				},
-				
-				players: { //Player Objects
-					speedStage: { //SPEED STAGE Objects
-						main: obj_KappaHeadSpeed, //Main SPEED STAGE object
-						freeFall: obj_KappaFreeFall, //Free-Fall SPEED STAGE object
-					},
-					
-					actionStage: { //ACTION STAGE Objects
-						main: obj_ActionPlayer, //Main ACTION STAGE object
-					},
-				},
-				
-				costume: [ //Player Costumes
-					{ //Rush-Style (Default)
-						locked: false,
-						idleSpr: spr_KappaIdleHead,
-						name: "cost_Kap1",
-						discordIcon: "kappahead_icon",
-					},
-				],
-				
-				level: { //Stuff used for levels
-					checkpoint: spr_CheckpointHead, //Checkpoints
-					goalRingIcon: spr_RingHeadIcon, //GOAL Ring icon
-					goalRingHand: spr_RingKappaHandHead, //GOAL Ring Hands
-				},
-				
-				hud: { //General HUD Shit (Usually for STAGES)
-					life: { //Extra Life Icon
-						normal: spr_LifeKappaSet, //Base
-						cheer: spr_LifeKappaSet, //Cheering
-						hurt: spr_LifeKappaSet, //Taking damage
-						low: spr_LifeKappaSet, //Low health (usually less than 3 bars of health)
-						
-						rush: { //While in RUSH Mode
-							start: spr_LifeKappaSet, //Starting animation
-							loop: spr_LifeKappaSet, //Looping animation
-							ending: spr_LifeKappaSet, //Ending animation
-						},
-					},
-					
-					boost: { //TENSION Gauge sprites
-						meter: spr_BoostMeterKappa, //Actual gauge
-						emblem: spr_BoostEmblemKappa, //Gauge emblem
-						rushEmblem: spr_BoostEmblemKappaRush, //RUSH version of emblem (also used as Trinkets)
-					},
-				},
-				
-				ui: { //General UI shit (Usually outside of STAGES)
-					box: spr_KappaTextbox, //Char textbox
-					cursor: spr_MCursorKappa, //Char hand cursor
-					charLogo: spr_CharNameKappa, //Char name logo
-					charSelectLogo: spr_CharSelectKappaIcon, //Char select silhouette
-					charQuote: spr_IntroQuoteKappa, //STAGE Quote
-				},
-				
-				renders: { //Hand-Drawn renders
-					charSelect: { //Character select
-						list: { //In the actual running
-							idle: spr_LevelCardKappaSet, //Idle
-							cheer: spr_LevelCardKappaSet, //Cheer when chosen
-						},
-						
-						chosen: { //Extra renders when characters are chosen
-							base: spr_FreeplayKappaSet, //Base (no special interaction with other chars)
-						},
-					},
-					
-					freeplay: { //Freeplay
-						idle: spr_FreeplayKappaSet, //Idle
-						cheer: spr_FreeplayKappaSet, //Cheer when level is chosen
-					},
-					
-					introCard: { //STAGE intro card
-						speedStage: spr_LevelCardKappaSet, //SPEED STAGE
-						actionStage: spr_LevelCardKappaSet, //ACTION STAGE
-					},
-					
-					resultsScreen: {
-						pre: spr_LevelCardKappaSet, //Waiting for rank
-						shit: spr_LevelCardKappaSet, //Shit (F, D-Rank)
-						good: spr_LevelCardKappaSet, //Good (C, B, A-Rank)
-						sick: spr_LevelCardKappaSet, //Sick (S-Rank)
-						perfect: spr_LevelCardKappaSet, //Perfect (P-Rank)
-					},
-				},
-				
-				music: { //Unique music
-					freeplay: { //Freeplay
-						main: mus_FreeplayKMvt, //Main
-						pause: mus_Waitin, //Alt/Pause ver.
-					},
-					
-					results: { //Results Screen
-						pre: mus_ImDoneHere, //Before ranks
-						shit: mus_NextTime, //Shit (F, D-Rank)
-						good: mus_StandProud, //Good (C, B, A-Rank)
-						sick: mus_HonorarySonic, //Sick (S-Rank)
-						perfect: mus_HonorarySonic, //Perfect (P-Rank)
-					},
-					
-					invincibility: mus_InvincK, //Invincibility
-				},
-			},
-		
 			{ //Kappa
 				naming: { //Character Names
 					full: "name_Kappa", //Full name
@@ -1183,6 +1063,7 @@
 					locked: false, //Check if character is locked
 					girly: false, //Check if character is a girl (for GIRLY mixes)
 					askGirly: false, //Check if the character can be asked to have GIRLY mixes or not (overides the "girly" tag)
+					leftFace: false, //Check if the character uses separate sprites for looking left (this is specifically for character-swapping, since left-facers and non-left-facers use different systems)
 				},
 				
 				rooms: { //Character-specific rooms
@@ -1242,9 +1123,15 @@
 					},
 					
 					boost: { //TENSION Gauge sprites
-						meter: spr_BoostMeterKappa, //Actual gauge
-						emblem: spr_BoostEmblemKappa, //Gauge emblem
-						rushEmblem: spr_BoostEmblemKappaRush, //RUSH version of emblem (also used as Trinkets)
+						meter1: [spr_MeterKappaEmpty, spr_MeterKappaEmptyHead], //Actual gauge 1
+						meter2: [spr_MeterKappa1st, spr_MeterKappa1stHead], //Actual gauge 2
+						meter3: [spr_MeterKappa2nd, spr_MeterKappa2ndHead], //Actual gauge 3
+						meter4: [spr_MeterKappa3rd, spr_MeterKappa3rdHead], //Actual gauge 4
+						meter5: [spr_MeterKappaGold, spr_MeterKappaGoldHead], //Actual gauge 5
+						emblem1: [spr_EmblemKappa1st, spr_EmblemKappa1stHead], //Gauge emblem 1
+						emblem2: [spr_EmblemKappa2nd, spr_EmblemKappa2ndHead], //Gauge emblem 2
+						emblem3: [spr_EmblemKappa3rd, spr_EmblemKappa3rdHead], //Gauge emblem 3
+						rushEmblem: [spr_EmblemKappaRush, spr_EmblemKappaRushHead], //RUSH version of emblem (also used as Trinkets)
 					},
 				},
 				
@@ -1265,6 +1152,18 @@
 						
 						chosen: { //Extra renders when characters are chosen
 							base: spr_FreeplayKappaSet, //Base (no special interaction with other chars)
+							
+							pairs: { //This is gon' be some Max & Ruby-type-shit, also Sonic Advance 3
+								"kappa_lucifer": { //Kappa & Lucifer
+									piece: spr_FreeplayKappaSet, //Render
+									duo: "duo_KL", //Duo Name
+								},
+								
+								"lucifer_kappa": { //Lucifer & Kappa
+									piece: spr_FreeplayKappaHead, //Render
+									duo: "duo_LK", //Duo Name
+								},
+							},
 						},
 					},
 					
@@ -1296,11 +1195,167 @@
 					},
 					
 					results: { //Results Screen
-						pre: mus_ImDoneHere, //Before ranks
-						shit: mus_NextTime, //Shit (F, D-Rank)
-						good: mus_StandProud, //Good (C, B, A-Rank)
-						sick: mus_HonorarySonic, //Sick (S-Rank)
-						perfect: mus_HonorarySonic, //Perfect (P-Rank)
+						pre: mus_ResultsK, //Before ranks
+						shit: mus_ResultsKShit, //Shit (F, D-Rank)
+						good: mus_ResultsKGood, //Good (C, B, A-Rank)
+						sick: mus_ResultsKSick, //Sick (S-Rank)
+						perfect: mus_ResultsKSick, //Perfect (P-Rank)
+					},
+					
+					invincibility: mus_InvincK, //Invincibility
+				},
+			},
+		
+			{ //Kappa
+				naming: { //Character Names
+					full: "name_Kappa", //Full name
+					first: "name_Kap", //First name
+					charID: "kappa", //ID for shit
+				},
+				
+				check: { //Multiple Checks for the character
+					playable: true, //Check if character is playable
+					locked: false, //Check if character is locked
+					girly: false, //Check if character is a girl (for GIRLY mixes)
+					askGirly: false, //Check if the character can be asked to have GIRLY mixes or not (overides the "girly" tag)
+					leftFace: false, //Check if the character uses separate sprites for looking left (this is specifically for character-swapping, since left-facers and non-left-facers use different systems)
+				},
+				
+				rooms: { //Character-specific rooms
+					tut: rm_CharTutKappa, //Tutorial Room
+				},
+				
+				col: { //RGB color values
+					main: [010, 036, 203], //Main RGB colors
+					alt: [010, 036, 203], //Alt RGB colors
+				},
+				
+				players: { //Player Objects
+					speedStage: { //SPEED STAGE Objects
+						main: obj_KappaSpeed, //Main SPEED STAGE object
+						freeFall: obj_KappaFreeFall, //Free-Fall SPEED STAGE object
+					},
+					
+					actionStage: { //ACTION STAGE Objects
+						main: obj_ActionPlayer, //Main ACTION STAGE object
+					},
+				},
+				
+				costume: [ //Player Costumes
+					{ //Rush-Style (Default)
+						locked: false,
+						idleSpr: spr_KappaIdle,
+						name: "cost_Kap1",
+						discordIcon: "kappa_icon",
+					},
+					
+					{ //Hideki
+						locked: false,
+						idleSpr: spr_KappaIdleHideki,
+						name: "cost_Kap2",
+						discordIcon: "kappahideki_icon",
+					},
+				],
+				
+				level: { //Stuff used for levels
+					checkpoint: spr_CheckpointKappa, //Checkpoints
+					goalRingIcon: spr_RingKappaIcon, //GOAL Ring icon
+					goalRingHand: spr_RingKappaHand, //GOAL Ring Hands
+				},
+				
+				hud: { //General HUD Shit (Usually for STAGES)
+					life: { //Extra Life Icon
+						normal: spr_LifeKappaSet, //Base
+						cheer: spr_LifeKappaSet, //Cheering
+						hurt: spr_LifeKappaSet, //Taking damage
+						low: spr_LifeKappaSet, //Low health (usually less than 3 bars of health)
+						
+						rush: { //While in RUSH Mode
+							start: spr_LifeKappaSet, //Starting animation
+							loop: spr_LifeKappaSet, //Looping animation
+							ending: spr_LifeKappaSet, //Ending animation
+						},
+					},
+					
+					boost: { //TENSION Gauge sprites
+						meter1: [spr_MeterKappaEmpty, spr_MeterKappaEmptyHead], //Actual gauge 1
+						meter2: [spr_MeterKappa1st, spr_MeterKappa1stHead], //Actual gauge 2
+						meter3: [spr_MeterKappa2nd, spr_MeterKappa2ndHead], //Actual gauge 3
+						meter4: [spr_MeterKappa3rd, spr_MeterKappa3rdHead], //Actual gauge 4
+						meter5: [spr_MeterKappaGold, spr_MeterKappaGoldHead], //Actual gauge 5
+						emblem1: [spr_EmblemKappa1st, spr_EmblemKappa1stHead], //Gauge emblem 1
+						emblem2: [spr_EmblemKappa2nd, spr_EmblemKappa2ndHead], //Gauge emblem 2
+						emblem3: [spr_EmblemKappa3rd, spr_EmblemKappa3rdHead], //Gauge emblem 3
+						emblem4: [spr_EmblemKappa4th, spr_EmblemKappa4thHead], //Gauge emblem 4
+						rushEmblem: [spr_EmblemKappaRush, spr_EmblemKappaRushHead], //RUSH version of emblem (also used as Trinkets)
+					},
+				},
+				
+				ui: { //General UI shit (Usually outside of STAGES)
+					box: spr_KappaTextbox, //Char textbox
+					cursor: spr_MCursorKappa, //Char hand cursor
+					charLogo: spr_CharNameKappa, //Char name logo
+					charSelectLogo: spr_CharSelectKappaIcon, //Char select silhouette
+					charQuote: spr_IntroQuoteKappa, //STAGE Quote
+				},
+				
+				renders: { //Hand-Drawn renders
+					charSelect: { //Character select
+						list: { //In the actual running
+							idle: spr_LevelCardKappaSet, //Idle
+							cheer: spr_LevelCardKappaSet, //Cheer when chosen
+						},
+						
+						chosen: { //Extra renders when characters are chosen
+							base: spr_FreeplayKappaSet, //Base (no special interaction with other chars)
+							
+							pairs: { //This is gon' be some Max & Ruby-type-shit, also Sonic Advance 3
+								"kappa_lucifer": { //Kappa & Lucifer
+									piece: spr_FreeplayKappaSet, //Render
+									duo: "duo_KL", //Duo Name
+								},
+								
+								"lucifer_kappa": { //Lucifer & Kappa
+									piece: spr_FreeplayKappaHead, //Render
+									duo: "duo_LK", //Duo Name
+								},
+							},
+						},
+					},
+					
+					freeplay: { //Freeplay
+						idle: spr_FreeplayKappaSet, //Idle
+						cheer: spr_FreeplayKappaSet, //Cheer when level is chosen
+						mind: spr_FreeplayKappaHead, //MIND Version
+					},
+					
+					introCard: { //STAGE intro card
+						speedStage: spr_LevelCardKappaSet, //SPEED STAGE
+						actionStage: spr_LevelCardKappaSet, //ACTION STAGE
+						mind: spr_LevelCardKappaHead, //MIND
+					},
+					
+					resultsScreen: {
+						pre: spr_LevelCardKappaSet, //Waiting for rank
+						shit: spr_LevelCardKappaSet, //Shit (F, D-Rank)
+						good: spr_LevelCardKappaSet, //Good (C, B, A-Rank)
+						sick: spr_LevelCardKappaSet, //Sick (S-Rank)
+						perfect: spr_LevelCardKappaSet, //Perfect (P-Rank)
+					},
+				},
+				
+				music: { //Unique music
+					freeplay: { //Freeplay
+						main: mus_FreeplayKMvt, //Main
+						pause: mus_Waitin, //Alt/Pause ver.
+					},
+					
+					results: { //Results Screen
+						pre: mus_ResultsK, //Before ranks
+						shit: mus_ResultsKShit, //Shit (F, D-Rank)
+						good: mus_ResultsKGood, //Good (C, B, A-Rank)
+						sick: mus_ResultsKSick, //Sick (S-Rank)
+						perfect: mus_ResultsKSick, //Perfect (P-Rank)
 					},
 					
 					invincibility: mus_InvincK, //Invincibility
@@ -1319,6 +1374,7 @@
 					locked: false, //Check if character is locked
 					girly: true, //Check if character is a girl (for GIRLY mixes)
 					askGirly: false, //Check if the character can be asked to have GIRLY mixes or not (overides the "girly" tag)
+					leftFace: false, //Check if the character uses separate sprites for looking left (this is specifically for character-swapping, since left-facers and non-left-facers use different systems)
 				},
 				
 				rooms: { //Character-specific rooms
@@ -1371,9 +1427,16 @@
 					},
 					
 					boost: { //TENSION Gauge sprites
-						meter: spr_BoostMeterLucifer, //Actual gauge
-						emblem: spr_BoostEmblemLucifer, //Gauge emblem
-						rushEmblem: spr_BoostEmblemLuciferRush, //RUSH version of emblem (also used as Trinkets)
+						meter1: [spr_MeterLuciferEmpty, spr_MeterLuciferEmptyHead], //Actual gauge 1
+						meter2: [spr_MeterLucifer1st, spr_MeterLucifer1stHead], //Actual gauge 2
+						meter3: [spr_MeterLucifer2nd, spr_MeterLucifer2ndHead], //Actual gauge 3
+						meter4: [spr_MeterLucifer3rd, spr_MeterLucifer3rdHead], //Actual gauge 4
+						meter5: [spr_MeterLuciferGold, spr_MeterLuciferGoldHead], //Actual gauge 5
+						emblem1: [spr_EmblemLucifer1st, spr_EmblemLucifer1stHead], //Gauge emblem 1
+						emblem2: [spr_EmblemLucifer2nd, spr_EmblemLucifer2ndHead], //Gauge emblem 2
+						emblem3: [spr_EmblemLucifer3rd, spr_EmblemLucifer3rdHead], //Gauge emblem 3
+						emblem4: [spr_EmblemLucifer4th, spr_EmblemLucifer4thHead], //Gauge emblem 3
+						rushEmblem: [spr_EmblemLuciferRush, spr_EmblemLuciferRushHead], //RUSH version of emblem (also used as Trinkets)
 					},
 				},
 				
@@ -1394,6 +1457,18 @@
 						
 						chosen: { //Extra renders when characters are chosen
 							base: spr_FreeplayLuciferSet, //Base (no special interaction with other chars)
+							
+							pairs: { //This is gon' be some Max & Ruby-type-shit, also Sonic Advance 3
+								"lucifer_kappa": { //Lucifer & Kappa
+									piece: spr_FreeplayLuciferHead, //Render
+									duo: "duo_LK", //Duo Name
+								},
+								
+								"kappa_lucifer": { //Kappa & Lucifer
+									piece: spr_FreeplayLuciferSet, //Render
+									duo: "duo_KL", //Duo Name
+								},
+							},
 						},
 					},
 					
@@ -1425,11 +1500,11 @@
 					},
 					
 					results: { //Results Screen
-						pre: mus_ItsDone, //Before ranks
-						shit: mus_BeenBetter, //Shit (F, D-Rank)
-						good: mus_YouStrong, //Good (C, B, A-Rank)
-						sick: mus_HonoraryBlaze, //Sick (S-Rank)
-						perfect: mus_HonoraryBlaze, //Perfect (P-Rank)
+						pre: mus_ResultsLU, //Before ranks
+						shit: mus_ResultsLUShit, //Shit (F, D-Rank)
+						good: mus_ResultsLUGood, //Good (C, B, A-Rank)
+						sick: mus_ResultsLUSick, //Sick (S-Rank)
+						perfect: mus_ResultsLUSick, //Perfect (P-Rank)
 					},
 					
 					invincibility: mus_InvincLU, //Invincibility
@@ -1448,6 +1523,7 @@
 					locked: false, //Check if character is locked
 					girly: true, //Check if character is a girl (for GIRLY mixes)
 					askGirly: false, //Check if the character can be asked to have GIRLY mixes or not (overides the "girly" tag)
+					leftFace: true, //Check if the character uses separate sprites for looking left (this is specifically for character-swapping, since left-facers and non-left-facers use different systems)
 				},
 				
 				rooms: { //Character-specific rooms
@@ -1500,9 +1576,16 @@
 					},
 					
 					boost: { //TENSION Gauge sprites
-						meter: spr_BoostMeterSarah, //Actual gauge
-						emblem: spr_BoostEmblemSarah, //Gauge emblem
-						rushEmblem: spr_BoostEmblemSarahRush, //RUSH version of emblem (also used as Trinkets)
+						meter1: [spr_MeterSarahEmpty, spr_MeterSarahEmptyHead], //Actual gauge 1
+						meter2: [spr_MeterSarah1st, spr_MeterSarah1stHead], //Actual gauge 2
+						meter3: [spr_MeterSarah2nd, spr_MeterSarah2ndHead], //Actual gauge 3
+						meter4: [spr_MeterSarah3rd, spr_MeterSarah3rdHead], //Actual gauge 4
+						meter5: [spr_MeterSarahGold, spr_MeterSarahGoldHead], //Actual gauge 5
+						emblem1: [spr_EmblemSarah1st, spr_EmblemSarah1stHead], //Gauge emblem 1
+						emblem2: [spr_EmblemSarah2nd, spr_EmblemSarah2ndHead], //Gauge emblem 2
+						emblem3: [spr_EmblemSarah3rd, spr_EmblemSarah3rdHead], //Gauge emblem 3
+						emblem4: [spr_EmblemSarah4th, spr_EmblemSarah4thHead], //Gauge emblem 3
+						rushEmblem: [spr_EmblemSarahRush, spr_EmblemSarahRushHead], //RUSH version of emblem (also used as Trinkets)
 					},
 				},
 				
@@ -1554,11 +1637,11 @@
 					},
 					
 					results: { //Results Screen
-						pre: mus_YouDidIt, //Before ranks
-						shit: mus_DidYourBest, //Shit (F, D-Rank)
-						good: mus_KnewYouHadIt, //Good (C, B, A-Rank)
-						sick: mus_HeartsAround, //Sick (S-Rank)
-						perfect: mus_HeartsAround, //Perfect (P-Rank)
+						pre: mus_ResultsS, //Before ranks
+						shit: mus_ResultsSShit, //Shit (F, D-Rank)
+						good: mus_ResultsSGood, //Good (C, B, A-Rank)
+						sick: mus_ResultsSSick, //Sick (S-Rank)
+						perfect: mus_ResultsSSick, //Perfect (P-Rank)
 					},
 					
 					invincibility: mus_InvincS, //Invincibility
@@ -1577,6 +1660,7 @@
 					locked: true, //Check if character is locked
 					girly: true, //Check if character is a girl (for GIRLY mixes)
 					askGirly: false, //Check if the character can be asked to have GIRLY mixes or not (overides the "girly" tag)
+					leftFace: false, //Check if the character uses separate sprites for looking left (this is specifically for character-swapping, since left-facers and non-left-facers use different systems)
 				},
 				
 				rooms: { //Character-specific rooms
@@ -1628,9 +1712,16 @@
 					},
 					
 					boost: { //TENSION Gauge sprites
-						meter: spr_BoostMeterLone, //Actual gauge
-						emblem: spr_BoostEmblemLone, //Gauge emblem
-						rushEmblem: spr_BoostEmblemLoneRush, //RUSH version of emblem (also used as Trinkets)
+						meter1: [spr_MeterLoneEmpty, spr_MeterLoneEmptyHead], //Actual gauge 1
+						meter2: [spr_MeterLone1st, spr_MeterLone1stHead], //Actual gauge 2
+						meter3: [spr_MeterLone2nd, spr_MeterLone2ndHead], //Actual gauge 3
+						meter4: [spr_MeterLone3rd, spr_MeterLone3rdHead], //Actual gauge 4
+						meter5: [spr_MeterLoneGold, spr_MeterLoneGoldHead], //Actual gauge 5
+						emblem1: [spr_EmblemLone1st, spr_EmblemLone1stHead], //Gauge emblem 1
+						emblem2: [spr_EmblemLone2nd, spr_EmblemLone2ndHead], //Gauge emblem 2
+						emblem3: [spr_EmblemLone3rd, spr_EmblemLone3rdHead], //Gauge emblem 3
+						emblem4: [spr_EmblemLone4th, spr_EmblemLone4thHead], //Gauge emblem 3
+						rushEmblem: [spr_EmblemLoneRush, spr_EmblemLoneRushHead], //RUSH version of emblem (also used as Trinkets)
 					},
 				},
 				
@@ -1682,11 +1773,11 @@
 					},
 					
 					results: { //Results Screen
-						pre: mus_AlFine, //Before ranks
-						shit: mus_Diminuendo, //Shit (F, D-Rank)
-						good: mus_Allegro, //Good (C, B, A-Rank)
-						sick: mus_Crescendo, //Sick (S-Rank)
-						perfect: mus_Crescendo, //Perfect (P-Rank)
+						pre: mus_ResultsL, //Before ranks
+						shit: mus_ResultsLShit, //Shit (F, D-Rank)
+						good: mus_ResultsLGood, //Good (C, B, A-Rank)
+						sick: mus_ResultsLSick, //Sick (S-Rank)
+						perfect: mus_ResultsLSick, //Perfect (P-Rank)
 					},
 					
 					invincibility: mus_InvincL, //Invincibility
@@ -1705,6 +1796,7 @@
 					locked: true, //Check if character is locked
 					girly: false, //Check if character is a girl (for GIRLY mixes)
 					askGirly: false, //Check if the character can be asked to have GIRLY mixes or not (overides the "girly" tag)
+					leftFace: false, //Check if the character uses separate sprites for looking left (this is specifically for character-swapping, since left-facers and non-left-facers use different systems)
 				},
 				
 				rooms: { //Character-specific rooms
@@ -1756,9 +1848,9 @@
 					},
 					
 					boost: { //TENSION Gauge sprites
-						meter: spr_BoostMeterLone, //Actual gauge
-						emblem: spr_BoostEmblemLone, //Gauge emblem
-						rushEmblem: spr_BoostEmblemLoneRush, //RUSH version of emblem (also used as Trinkets)
+						meter: spr_MeterLone1st, //Actual gauge
+						emblem: spr_EmblemLone1st, //Gauge emblem
+						rushEmblem: spr_EmblemLoneRush, //RUSH version of emblem (also used as Trinkets)
 					},
 				},
 				
@@ -1810,11 +1902,11 @@
 					},
 					
 					results: { //Results Screen
-						pre: mus_AlFine, //Before ranks
-						shit: mus_Knuckles, //Shit (F, D-Rank)
-						good: mus_Allegro, //Good (C, B, A-Rank)
-						sick: mus_Fisticuffs, //Sick (S-Rank)
-						perfect: mus_Fisticuffs, //Perfect (P-Rank)
+						pre: mus_ResultsL, //Before ranks
+						shit: mus_ResultsBShit, //Shit (F, D-Rank)
+						good: mus_ResultsLGood, //Good (C, B, A-Rank)
+						sick: mus_ResultsBSick, //Sick (S-Rank)
+						perfect: mus_ResultsBSick, //Perfect (P-Rank)
 					},
 					
 					invincibility: mus_InvincB, //Invincibility
@@ -1833,6 +1925,7 @@
 					locked: true, //Check if character is locked
 					girly: true, //Check if character is a girl (for GIRLY mixes)
 					askGirly: false, //Check if the character can be asked to have GIRLY mixes or not (overides the "girly" tag)
+					leftFace: false, //Check if the character uses separate sprites for looking left (this is specifically for character-swapping, since left-facers and non-left-facers use different systems)
 				},
 				
 				rooms: { //Character-specific rooms
@@ -1884,9 +1977,9 @@
 					},
 					
 					boost: { //TENSION Gauge sprites
-						meter: spr_BoostMeterLone, //Actual gauge
-						emblem: spr_BoostEmblemLone, //Gauge emblem
-						rushEmblem: spr_BoostEmblemLoneRush, //RUSH version of emblem (also used as Trinkets)
+						meter: spr_MeterLone1st, //Actual gauge
+						emblem: spr_EmblemLone1st, //Gauge emblem
+						rushEmblem: spr_EmblemLoneRush, //RUSH version of emblem (also used as Trinkets)
 					},
 				},
 				
@@ -1938,11 +2031,11 @@
 					},
 					
 					results: { //Results Screen
-						pre: mus_AlFine, //Before ranks
-						shit: mus_Knuckles, //Shit (F, D-Rank)
-						good: mus_Allegro, //Good (C, B, A-Rank)
-						sick: mus_HonorWithin, //Sick (S-Rank)
-						perfect: mus_HonorWithin, //Perfect (P-Rank)
+						pre: mus_ResultsL, //Before ranks
+						shit: mus_ResultsBShit, //Shit (F, D-Rank)
+						good: mus_ResultsLGood, //Good (C, B, A-Rank)
+						sick: mus_ResultsNSick, //Sick (S-Rank)
+						perfect: mus_ResultsNSick, //Perfect (P-Rank)
 					},
 					
 					invincibility: mus_InvincN, //Invincibility
@@ -1961,6 +2054,7 @@
 					locked: true, //Check if character is locked
 					girly: true, //Check if character is a girl (for GIRLY mixes)
 					askGirly: false, //Check if the character can be asked to have GIRLY mixes or not (overides the "girly" tag)
+					leftFace: false, //Check if the character uses separate sprites for looking left (this is specifically for character-swapping, since left-facers and non-left-facers use different systems)
 				},
 				
 				rooms: { //Character-specific rooms
@@ -2012,9 +2106,16 @@
 					},
 					
 					boost: { //TENSION Gauge sprites
-						meter: spr_BoostMeterCloee, //Actual gauge
-						emblem: spr_BoostEmblemCloee, //Gauge emblem
-						rushEmblem: spr_BoostEmblemCloeeRush, //RUSH version of emblem (also used as Trinkets)
+						meter1: [spr_MeterCloeeEmpty, spr_MeterCloeeEmptyHead], //Actual gauge 1
+						meter2: [spr_MeterCloee1st, spr_MeterCloee1stHead], //Actual gauge 2
+						meter3: [spr_MeterCloee2nd, spr_MeterCloee2ndHead], //Actual gauge 3
+						meter4: [spr_MeterCloee3rd, spr_MeterCloee3rdHead], //Actual gauge 4
+						meter5: [spr_MeterCloeeGold, spr_MeterCloeeGoldHead], //Actual gauge 5
+						emblem1: [spr_EmblemCloee1st, spr_EmblemCloee1stHead], //Gauge emblem 1
+						emblem2: [spr_EmblemCloee2nd, spr_EmblemCloee2ndHead], //Gauge emblem 2
+						emblem3: [spr_EmblemCloee3rd, spr_EmblemCloee3rdHead], //Gauge emblem 3
+						emblem4: [spr_EmblemCloee4th, spr_EmblemCloee4thHead], //Gauge emblem 3
+						rushEmblem: [spr_EmblemCloeeRush, spr_EmblemCloeeRushHead], //RUSH version of emblem (also used as Trinkets)
 					},
 				},
 				
@@ -2066,11 +2167,11 @@
 					},
 					
 					results: { //Results Screen
-						pre: mus_AlFine, //Before ranks
-						shit: mus_NotAllBad, //Shit (F, D-Rank)
-						good: mus_Allegro, //Good (C, B, A-Rank)
-						sick: mus_HonorWithin, //Sick (S-Rank)
-						perfect: mus_HonorWithin, //Perfect (P-Rank)
+						pre: mus_ResultsL, //Before ranks
+						shit: mus_ResultsCShit, //Shit (F, D-Rank)
+						good: mus_ResultsLGood, //Good (C, B, A-Rank)
+						sick: mus_ResultsNSick, //Sick (S-Rank)
+						perfect: mus_ResultsNSick, //Perfect (P-Rank)
 					},
 					
 					invincibility: mus_InvincC, //Invincibility
@@ -2089,6 +2190,7 @@
 					locked: false, //Check if character is locked
 					girly: false, //Check if character is a girl (for GIRLY mixes)
 					askGirly: false, //Check if the character can be asked to have GIRLY mixes or not (overides the "girly" tag)
+					leftFace: false, //Check if the character uses separate sprites for looking left (this is specifically for character-swapping, since left-facers and non-left-facers use different systems)
 				},
 				
 				rooms: { //Character-specific rooms
@@ -2140,9 +2242,16 @@
 					},
 					
 					boost: { //TENSION Gauge sprites
-						meter: spr_BoostMeterAkira, //Actual gauge
-						emblem: spr_BoostEmblemAkira, //Gauge emblem
-						rushEmblem: spr_BoostEmblemAkiraRush, //RUSH version of emblem (also used as Trinkets)
+						meter1: [spr_MeterAkiraEmpty, spr_MeterAkiraEmptyHead], //Actual gauge 1
+						meter2: [spr_MeterAkira1st, spr_MeterAkira1stHead], //Actual gauge 2
+						meter3: [spr_MeterAkira2nd, spr_MeterAkira2ndHead], //Actual gauge 3
+						meter4: [spr_MeterAkira3rd, spr_MeterAkira3rdHead], //Actual gauge 4
+						meter5: [spr_MeterAkiraGold, spr_MeterAkiraGoldHead], //Actual gauge 5
+						emblem1: [spr_EmblemAkira1st, spr_EmblemAkira1stHead], //Gauge emblem 1
+						emblem2: [spr_EmblemAkira2nd, spr_EmblemAkira2ndHead], //Gauge emblem 2
+						emblem3: [spr_EmblemAkira3rd, spr_EmblemAkira3rdHead], //Gauge emblem 3
+						emblem4: [spr_EmblemAkira4th, spr_EmblemAkira4thHead], //Gauge emblem 3
+						rushEmblem: [spr_EmblemAkiraRush, spr_EmblemAkiraRushHead], //RUSH version of emblem (also used as Trinkets)
 					},
 				},
 				
@@ -2194,14 +2303,401 @@
 					},
 					
 					results: { //Results Screen
-						pre: mus_Lit, //Before ranks
-						shit: mus_Diminished, //Shit (F, D-Rank)
-						good: mus_Lighter, //Good (C, B, A-Rank)
-						sick: mus_LitUp2HOT, //Sick (S-Rank)
-						perfect: mus_LitUp2HOT, //Perfect (P-Rank)
+						pre: mus_ResultsA, //Before ranks
+						shit: mus_ResultsAShit, //Shit (F, D-Rank)
+						good: mus_ResultsAGood, //Good (C, B, A-Rank)
+						sick: mus_ResultsASick, //Sick (S-Rank)
+						perfect: mus_ResultsASick, //Perfect (P-Rank)
 					},
 					
 					invincibility: mus_InvincA, //Invincibility
+				},
+			},
+				
+			{ //Taylor
+				naming: { //Character Names
+					full: "name_Taylor", //Full name
+					first: "name_TJ", //First name
+					charID: "taylor", //ID for shit
+				},
+				
+				check: { //Multiple Checks for the character
+					playable: true, //Check if character is playable
+					locked: true, //Check if character is locked
+					girly: true, //Check if character is a girl (for GIRLY mixes)
+					askGirly: false, //Check if the character can be asked to have GIRLY mixes or not (overides the "girly" tag)
+					leftFace: true, //Check if the character uses separate sprites for looking left (this is specifically for character-swapping, since left-facers and non-left-facers use different systems)
+				},
+				
+				rooms: { //Character-specific rooms
+					tut: rm_CharTutKappa, //Tutorial Room
+				},
+				
+				col: { //RGB color values
+					main: [198, 025, 064], //Main RGB colors
+					alt: [198, 025, 064], //Alt RGB colors
+				},
+				
+				players: { //Player Objects
+					speedStage: { //SPEED STAGE Objects
+						main: obj_KappaSpeed, //Main SPEED STAGE object
+						freeFall: obj_SarahFreeFall, //Free-Fall SPEED STAGE object
+					},
+					
+					actionStage: { //ACTION STAGE Objects
+						main: obj_ActionPlayer, //Main ACTION STAGE object
+					},
+				},
+				
+				costume: [ //Player Costumes
+					{ //UZI-Style (Default)
+						locked: false,
+						idleSpr: spr_KappaIdle,
+						name: "cost_Tay1",
+						discordIcon: "kappa_icon",
+					},
+				],
+				
+				level: { //Stuff used for levels
+					goalRingIcon: spr_RingAkiraIcon, //GOAL Ring icon
+					goalRingHand: spr_RingAkiraHand, //GOAL Ring Hands
+				},
+				
+				hud: { //General HUD Shit (Usually for STAGES)
+					life: { //Extra Life Icon
+						normal: spr_LifeTaylorSet, //Base
+						cheer: spr_LifeTaylorSet, //Cheering
+						hurt: spr_LifeTaylorSet, //Taking damage
+						low: spr_LifeTaylorSet, //Low health (usually less than 3 bars of health)
+						
+						rush: { //While in RUSH Mode
+							start: spr_LifeTaylorSet, //Starting animation
+							loop: spr_LifeTaylorSet, //Looping animation
+							ending: spr_LifeTaylorSet, //Ending animation
+						},
+					},
+					
+					boost: { //TENSION Gauge sprites
+						meter: spr_MeterAkiraEmpty, //Actual gauge
+						emblem: spr_EmblemAkira1st, //Gauge emblem
+						rushEmblem: spr_EmblemAkiraRush, //RUSH version of emblem (also used as Trinkets)
+					},
+				},
+				
+				ui: { //General UI shit (Usually outside of STAGES)
+					box: spr_TaylorTextbox, //Char textbox
+					cursor: spr_MCursorTaylor, //Char hand cursor
+					charLogo: spr_CharNameAkira, //Char name logo
+					charSelectLogo: spr_CharSelectTaylorIcon, //Char select silhouette
+					charQuote: spr_IntroQuoteTaylor, //STAGE Quote
+				},
+				
+				renders: { //Hand-Drawn renders
+					charSelect: { //Character select
+						list: { //In the actual running
+							idle: spr_LevelCardTaylorSet, //Idle
+							cheer: spr_LevelCardTaylorSet, //Cheer when chosen
+						},
+						
+						chosen: { //Extra renders when characters are chosen
+							base: spr_FreeplayTaylorSet, //Base (no special interaction with other chars)
+						},
+					},
+					
+					freeplay: { //Freeplay
+						idle: spr_FreeplayTaylorSet, //Idle
+						cheer: spr_FreeplayTaylorSet, //Cheer when level is chosen
+						mind: spr_FreeplayTaylorSet, //MIND Version
+					},
+					
+					introCard: { //STAGE intro card
+						speedStage: spr_LevelCardTaylorSet, //SPEED STAGE
+						actionStage: spr_LevelCardTaylorSet, //ACTION STAGE
+						mind: spr_LevelCardTaylorSet, //MIND
+					},
+					
+					resultsScreen: {
+						pre: spr_LevelCardTaylorSet, //Waiting for rank
+						shit: spr_LevelCardTaylorSet, //Shit (F, D-Rank)
+						good: spr_LevelCardTaylorSet, //Good (C, B, A-Rank)
+						sick: spr_LevelCardTaylorSet, //Sick (S-Rank)
+						perfect: spr_LevelCardTaylorSet, //Perfect (P-Rank)
+					},
+				},
+				
+				music: { //Unique music
+					freeplay: { //Freeplay
+						main: mus_FreeplayTMvt, //Main
+						pause: mus_Knuckleblaster, //Alt/Pause ver.
+					},
+					
+					results: { //Results Screen
+						pre: mus_ResultsA, //Before ranks
+						shit: mus_ResultsAShit, //Shit (F, D-Rank)
+						good: mus_ResultsAGood, //Good (C, B, A-Rank)
+						sick: mus_ResultsTSick, //Sick (S-Rank)
+						perfect: mus_ResultsTSick, //Perfect (P-Rank)
+					},
+					
+					invincibility: mus_InvincT, //Invincibility
+				},
+			},
+				
+			{ //Ayana
+				naming: { //Character Names
+					full: "name_Ayana", //Full name
+					first: "name_AA", //First name
+					charID: "ayana", //ID for shit
+				},
+				
+				check: { //Multiple Checks for the character
+					playable: true, //Check if character is playable
+					locked: true, //Check if character is locked
+					girly: true, //Check if character is a girl (for GIRLY mixes)
+					askGirly: false, //Check if the character can be asked to have GIRLY mixes or not (overides the "girly" tag)
+					leftFace: false, //Check if the character uses separate sprites for looking left (this is specifically for character-swapping, since left-facers and non-left-facers use different systems)
+				},
+				
+				rooms: { //Character-specific rooms
+					tut: rm_CharTutKappa, //Tutorial Room
+				},
+				
+				col: { //RGB color values
+					main: [207, 046, 087], //Main RGB colors
+					alt: [207, 046, 087], //Alt RGB colors
+				},
+				
+				players: { //Player Objects
+					speedStage: { //SPEED STAGE Objects
+						main: obj_KappaSpeed, //Main SPEED STAGE object
+						freeFall: obj_SarahFreeFall, //Free-Fall SPEED STAGE object
+					},
+					
+					actionStage: { //ACTION STAGE Objects
+						main: obj_ActionPlayer, //Main ACTION STAGE object
+					},
+				},
+				
+				costume: [ //Player Costumes
+					{ //UZI-Style (Default)
+						locked: false,
+						idleSpr: spr_KappaIdle,
+						name: "cost_Aya1",
+						discordIcon: "kappa_icon",
+					},
+				],
+				
+				level: { //Stuff used for levels
+					goalRingIcon: spr_RingAkiraIcon, //GOAL Ring icon
+					goalRingHand: spr_RingAkiraHand, //GOAL Ring Hands
+				},
+				
+				hud: { //General HUD Shit (Usually for STAGES)
+					life: { //Extra Life Icon
+						normal: spr_LifeAyanaSet, //Base
+						cheer: spr_LifeAyanaSet, //Cheering
+						hurt: spr_LifeAyanaSet, //Taking damage
+						low: spr_LifeAyanaSet, //Low health (usually less than 3 bars of health)
+						
+						rush: { //While in RUSH Mode
+							start: spr_LifeAyanaSet, //Starting animation
+							loop: spr_LifeAyanaSet, //Looping animation
+							ending: spr_LifeAyanaSet, //Ending animation
+						},
+					},
+					
+					boost: { //TENSION Gauge sprites
+						meter: spr_MeterAkiraEmpty, //Actual gauge
+						emblem: spr_EmblemAkira1st, //Gauge emblem
+						rushEmblem: spr_EmblemAkiraRush, //RUSH version of emblem (also used as Trinkets)
+					},
+				},
+				
+				ui: { //General UI shit (Usually outside of STAGES)
+					box: spr_AyanaTextbox, //Char textbox
+					cursor: spr_MCursorAyana, //Char hand cursor
+					charLogo: spr_CharNameAkira, //Char name logo
+					charSelectLogo: spr_CharSelectAyanaIcon, //Char select silhouette
+					charQuote: spr_IntroQuoteAyana, //STAGE Quote
+				},
+				
+				renders: { //Hand-Drawn renders
+					charSelect: { //Character select
+						list: { //In the actual running
+							idle: spr_LevelCardAyanaSet, //Idle
+							cheer: spr_LevelCardAyanaSet, //Cheer when chosen
+						},
+						
+						chosen: { //Extra renders when characters are chosen
+							base: spr_FreeplayAyanaSet, //Base (no special interaction with other chars)
+						},
+					},
+					
+					freeplay: { //Freeplay
+						idle: spr_FreeplayAyanaSet, //Idle
+						cheer: spr_FreeplayAyanaSet, //Cheer when level is chosen
+						mind: spr_FreeplayAyanaSet, //MIND Version
+					},
+					
+					introCard: { //STAGE intro card
+						speedStage: spr_LevelCardAyanaSet, //SPEED STAGE
+						actionStage: spr_LevelCardAyanaSet, //ACTION STAGE
+						mind: spr_LevelCardAyanaSet, //MIND
+					},
+					
+					resultsScreen: {
+						pre: spr_LevelCardAyanaSet, //Waiting for rank
+						shit: spr_LevelCardAyanaSet, //Shit (F, D-Rank)
+						good: spr_LevelCardAyanaSet, //Good (C, B, A-Rank)
+						sick: spr_LevelCardAyanaSet, //Sick (S-Rank)
+						perfect: spr_LevelCardAyanaSet, //Perfect (P-Rank)
+					},
+				},
+				
+				music: { //Unique music
+					freeplay: { //Freeplay
+						main: mus_FreeplayAYMvt, //Main
+						pause: mus_Sharpshooter, //Alt/Pause ver.
+					},
+					
+					results: { //Results Screen
+						pre: mus_ResultsA, //Before ranks
+						shit: mus_ResultsAShit, //Shit (F, D-Rank)
+						good: mus_ResultsAYShit, //Good (C, B, A-Rank)
+						sick: mus_ResultsAYSick, //Sick (S-Rank)
+						perfect: mus_ResultsAYSick, //Perfect (P-Rank)
+					},
+					
+					invincibility: mus_InvincAY, //Invincibility
+				},
+			},
+				
+			{ //Roxxane
+				naming: { //Character Names
+					full: "name_Roxxane", //Full name
+					first: "name_Rocks", //First name
+					charID: "roxxane", //ID for shit
+				},
+				
+				check: { //Multiple Checks for the character
+					playable: true, //Check if character is playable
+					locked: true, //Check if character is locked
+					girly: true, //Check if character is a girl (for GIRLY mixes)
+					askGirly: false, //Check if the character can be asked to have GIRLY mixes or not (overides the "girly" tag)
+					leftFace: false, //Check if the character uses separate sprites for looking left (this is specifically for character-swapping, since left-facers and non-left-facers use different systems)
+				},
+				
+				rooms: { //Character-specific rooms
+					tut: rm_CharTutKappa, //Tutorial Room
+				},
+				
+				col: { //RGB color values
+					main: [241, 139, 176], //Main RGB colors
+					alt: [241, 139, 176], //Alt RGB colors
+				},
+				
+				players: { //Player Objects
+					speedStage: { //SPEED STAGE Objects
+						main: obj_KappaSpeed, //Main SPEED STAGE object
+						freeFall: obj_SarahFreeFall, //Free-Fall SPEED STAGE object
+					},
+					
+					actionStage: { //ACTION STAGE Objects
+						main: obj_ActionPlayer, //Main ACTION STAGE object
+					},
+				},
+				
+				costume: [ //Player Costumes
+					{ //UZI-Style (Default)
+						locked: false,
+						idleSpr: spr_KappaIdle,
+						name: "cost_Rox1",
+						discordIcon: "kappa_icon",
+					},
+				],
+				
+				level: { //Stuff used for levels
+					goalRingIcon: spr_RingAkiraIcon, //GOAL Ring icon
+					goalRingHand: spr_RingAkiraHand, //GOAL Ring Hands
+				},
+				
+				hud: { //General HUD Shit (Usually for STAGES)
+					life: { //Extra Life Icon
+						normal: spr_LifeRoxxaneSet, //Base
+						cheer: spr_LifeRoxxaneSet, //Cheering
+						hurt: spr_LifeRoxxaneSet, //Taking damage
+						low: spr_LifeRoxxaneSet, //Low health (usually less than 3 bars of health)
+						
+						rush: { //While in RUSH Mode
+							start: spr_LifeRoxxaneSet, //Starting animation
+							loop: spr_LifeRoxxaneSet, //Looping animation
+							ending: spr_LifeRoxxaneSet, //Ending animation
+						},
+					},
+					
+					boost: { //TENSION Gauge sprites
+						meter: spr_MeterAkiraEmpty, //Actual gauge
+						emblem: spr_EmblemAkira1st, //Gauge emblem
+						rushEmblem: spr_EmblemAkiraRush, //RUSH version of emblem (also used as Trinkets)
+					},
+				},
+				
+				ui: { //General UI shit (Usually outside of STAGES)
+					box: spr_RoxxaneTextbox, //Char textbox
+					cursor: spr_MCursorRoxxane, //Char hand cursor
+					charLogo: spr_CharNameRoxxane, //Char name logo
+					charSelectLogo: spr_CharSelectRoxxaneIcon, //Char select silhouette
+					charQuote: spr_IntroQuoteRoxxane, //STAGE Quote
+				},
+				
+				renders: { //Hand-Drawn renders
+					charSelect: { //Character select
+						list: { //In the actual running
+							idle: spr_LevelCardRoxxaneSet, //Idle
+							cheer: spr_LevelCardRoxxaneSet, //Cheer when chosen
+						},
+						
+						chosen: { //Extra renders when characters are chosen
+							base: spr_FreeplayAyanaSet, //Base (no special interaction with other chars)
+						},
+					},
+					
+					freeplay: { //Freeplay
+						idle: spr_FreeplayAyanaSet, //Idle
+						cheer: spr_FreeplayAyanaSet, //Cheer when level is chosen
+						mind: spr_FreeplayAyanaSet, //MIND Version
+					},
+					
+					introCard: { //STAGE intro card
+						speedStage: spr_LevelCardRoxxaneSet, //SPEED STAGE
+						actionStage: spr_LevelCardRoxxaneSet, //ACTION STAGE
+						mind: spr_LevelCardRoxxaneSet, //MIND
+					},
+					
+					resultsScreen: {
+						pre: spr_LevelCardRoxxaneSet, //Waiting for rank
+						shit: spr_LevelCardRoxxaneSet, //Shit (F, D-Rank)
+						good: spr_LevelCardRoxxaneSet, //Good (C, B, A-Rank)
+						sick: spr_LevelCardRoxxaneSet, //Sick (S-Rank)
+						perfect: spr_LevelCardRoxxaneSet, //Perfect (P-Rank)
+					},
+				},
+				
+				music: { //Unique music
+					freeplay: { //Freeplay
+						main: mus_FreeplayRXMvt, //Main
+						pause: mus_PerraCulo, //Alt/Pause ver.
+					},
+					
+					results: { //Results Screen
+						pre: mus_ResultsRX, //Before ranks
+						shit: mus_ResultsRXShit, //Shit (F, D-Rank)
+						good: mus_ResultsAYShit, //Good (C, B, A-Rank)
+						sick: mus_ResultsRXSick, //Sick (S-Rank)
+						perfect: mus_ResultsRXSick, //Perfect (P-Rank)
+					},
+					
+					invincibility: mus_InvincRX, //Invincibility
 				},
 			},
 		]
@@ -2271,9 +2767,16 @@
 					},
 					
 					boost: { //TENSION Gauge sprites
-						meter: spr_BoostMeterIvy, //Actual gauge
-						emblem: spr_BoostEmblemIvy, //Gauge emblem
-						rushEmblem: spr_BoostEmblemIvyRush, //RUSH version of emblem (also used as Trinkets)
+						meter1: [spr_MeterIvyEmpty, spr_MeterIvyEmptyHead], //Actual gauge 1
+						meter2: [spr_MeterIvy1st, spr_MeterIvy1stHead], //Actual gauge 2
+						meter3: [spr_MeterIvy2nd, spr_MeterIvy2ndHead], //Actual gauge 3
+						meter4: [spr_MeterIvy3rd, spr_MeterIvy3rdHead], //Actual gauge 4
+						meter5: [spr_MeterIvyGold, spr_MeterIvyGoldHead], //Actual gauge 5
+						emblem1: [spr_EmblemIvy1st, spr_EmblemIvy1stHead], //Gauge emblem 1
+						emblem2: [spr_EmblemIvy2nd, spr_EmblemIvy2ndHead], //Gauge emblem 2
+						emblem3: [spr_EmblemIvy3rd, spr_EmblemIvy3rdHead], //Gauge emblem 3
+						emblem4: [spr_EmblemIvy4th, spr_EmblemIvy4thHead], //Gauge emblem 3
+						rushEmblem: [spr_EmblemIvyRush, spr_EmblemIvyRushHead], //RUSH version of emblem (also used as Trinkets)
 					},
 				},
 				
@@ -2323,11 +2826,11 @@
 					},
 					
 					results: { //Results Screen
-						pre: mus_GunSlinger, //Before ranks
-						shit: mus_ShotDown, //Shit (F, D-Rank)
-						good: mus_ArrightPardner, //Good (C, B, A-Rank)
-						sick: mus_JUSTICE, //Sick (S-Rank)
-						perfect: mus_JUSTICE, //Perfect (P-Rank)
+						pre: mus_ResultsI, //Before ranks
+						shit: mus_ResultsIShit, //Shit (F, D-Rank)
+						good: mus_ResultsIGood, //Good (C, B, A-Rank)
+						sick: mus_ResultsISick, //Sick (S-Rank)
+						perfect: mus_ResultsISick, //Perfect (P-Rank)
 					},
 					
 					invincibility: mus_InvincI, //Invincibility
@@ -2398,9 +2901,16 @@
 					},
 					
 					boost: { //TENSION Gauge sprites
-						meter: spr_BoostMeterIvy, //Actual gauge
-						emblem: spr_BoostEmblemIvy, //Gauge emblem
-						rushEmblem: spr_BoostEmblemIvyRush, //RUSH version of emblem (also used as Trinkets)
+						meter1: [spr_MeterIvyEmpty, spr_MeterIvyEmptyHead], //Actual gauge 1
+						meter2: [spr_MeterIvy1st, spr_MeterIvy1stHead], //Actual gauge 2
+						meter3: [spr_MeterIvy2nd, spr_MeterIvy2ndHead], //Actual gauge 3
+						meter4: [spr_MeterIvy3rd, spr_MeterIvy3rdHead], //Actual gauge 4
+						meter5: [spr_MeterIvyGold, spr_MeterIvyGoldHead], //Actual gauge 5
+						emblem1: [spr_EmblemIvy1st, spr_EmblemIvy1stHead], //Gauge emblem 1
+						emblem2: [spr_EmblemIvy2nd, spr_EmblemIvy2ndHead], //Gauge emblem 2
+						emblem3: [spr_EmblemIvy3rd, spr_EmblemIvy3rdHead], //Gauge emblem 3
+						emblem4: [spr_EmblemIvy4th, spr_EmblemIvy4thHead], //Gauge emblem 3
+						rushEmblem: [spr_EmblemIvyRush, spr_EmblemIvyRushHead], //RUSH version of emblem (also used as Trinkets)
 					},
 				},
 				
@@ -2427,13 +2937,11 @@
 					freeplay: { //Freeplay
 						idle: spr_FreeplayIvySet, //Idle
 						cheer: spr_FreeplayIvySet, //Cheer when level is chosen
-						mind: spr_FreeplayIvyHead //MIND Version
 					},
 					
 					introCard: { //STAGE intro card
 						speedStage: spr_LevelCardIvySet, //SPEED STAGE
 						actionStage: spr_LevelCardIvySet, //ACTION STAGE
-						mind: spr_LevelCardIvyHead, //MIND
 					},
 					
 					resultsScreen: {
@@ -2452,11 +2960,11 @@
 					},
 					
 					results: { //Results Screen
-						pre: mus_GunSlinger, //Before ranks
-						shit: mus_ShotDown, //Shit (F, D-Rank)
-						good: mus_ArrightPardner, //Good (C, B, A-Rank)
-						sick: mus_JUSTICE, //Sick (S-Rank)
-						perfect: mus_JUSTICE, //Perfect (P-Rank)
+						pre: mus_ResultsI, //Before ranks
+						shit: mus_ResultsIShit, //Shit (F, D-Rank)
+						good: mus_ResultsIGood, //Good (C, B, A-Rank)
+						sick: mus_ResultsISick, //Sick (S-Rank)
+						perfect: mus_ResultsISick, //Perfect (P-Rank)
 					},
 					
 					invincibility: mus_InvincI, //Invincibility
@@ -2476,6 +2984,9 @@
 	global.ExtraChar = false;
 	global.ExtraPart = false;
 	
+	global.SetExtraChar = false;
+	global.SetExtraPart = false;
+	
 	global.PlayerNum = array_length(global.PlayerSelection);
 	global.ExtraNum = array_length(global.ExtraSelection);
 	
@@ -2485,12 +2996,6 @@
 
 #region ///-----RGB Shit-----///
 	scr_CreateRBG();
-
-	//Kane Shit
-	changeColTimer = 0;
-	changeColFrames = 300;
-	changeColBlue = true;
-	
 	
 	global.ColorBase = [
 		[c_white, "col_White"],
@@ -2511,28 +3016,30 @@
 		[c_navy, "col_Navy"],
 		[c_purple, "col_Purple"],
 		[c_fuchsia, "col_Magenta"],
-		[COLORS.KAPPA, "name_Kap"],
-		[COLORS.LUCIFER, "name_Luci"],
-		[COLORS.SARAH, "name_Sar"],
-		[COLORS.SARAHALT, "name_Sar"],
-		[COLORS.LONE, "name_Lone"],
-		[COLORS.BROCK, "name_Bro"],
-		[COLORS.NEEGI, "name_Nee"],
-		[COLORS.CLOEE, "name_Clo"],
-		[COLORS.AKIRA, "name_AK"],
-		[COLORS.TAYLOR, "name_TJ"],
-		[COLORS.AYANA, "name_AA"],
-		[COLORS.ROXXANE, "name_Rocks"],
-		[COLORS.RUSH, "name_Ru"],
-		[COLORS.EDGE, "name_Ed"],
-		[COLORS.EDGEALT, "name_Ed"],
-		[COLORS.IVY, "name_Ivy"],
+		[global.Colors.KAPPA, "name_Kap"],
+		[global.Colors.LUCIFER, "name_Luci"],
+		[global.Colors.SARAH, "name_Sar"],
+		[global.Colors.SARAHALT, "name_Sar"],
+		[global.Colors.LONE, "name_Lone"],
+		[global.Colors.BROCK, "name_Bro"],
+		[global.Colors.NEEGI, "name_Nee"],
+		[global.Colors.CLOEE, "name_Clo"],
+		[global.Colors.AKIRA, "name_AK"],
+		[global.Colors.TAYLOR, "name_TJ"],
+		[global.Colors.AYANA, "name_AA"],
+		[global.Colors.ROXXANE, "name_Rocks"],
+		[global.Colors.RUSH, "name_Ru"],
+		[global.Colors.EDGE, "name_Ed"],
+		[global.Colors.EDGEALT, "name_Ed"],
+		[global.Colors.IVY, "name_Ivy"],
 	]
 #endregion
 
 #region ///-----Dying BS-----///
 	global.Health = 1000000;
 	global.MaxHealth = 1000000;
+	global.PHealth = 1000000;
+	global.PMaxHealth = 1000000;
 
 	global.DeathCountdown = 120;
 	global.GameOverCountdown = 180;
@@ -2593,90 +3100,433 @@
 	]
 	
 	global.JukeboxPlaylist = [
-		[mus_MindnBody, "mus_MindBody", [spr_AlbumPlaceholder, "alb_Bullshitttttttt tttttttt ttttt tttt tttt ttttttttt"], false, 120],
-		[mus_MINDWAVE, "mus_MINDWAVE", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 90],
-		[mus_MINDWAVE_A, "mus_MINDWAVE2", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 90],
-		[mus_DISCONNECTED, "mus_Dis", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 70],
-		[mus_MyMind, "mus_Mind", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 103],
-		[mus_MyMindGirly, "mus_MindG", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 103],
-		[mus_DisturbingMind, "mus_Dist", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 165],
-		[mus_DisturbingMindAllegro, "mus_DistAllegro", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 165],
-		[mus_DisturbingMindGirly, "mus_DistG", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 165],
-		[mus_DisturbingMindGirlyAllegro, "mus_DistGAllegro", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 165],
-		[mus_LostReason, "mus_Lost", [spr_AlbumPlaceholder, "alb_Bullshit"], true, 120],
+		{ //MIND 'N' BODY
+			mus: mus_MindnBody,
+			name: "mus_MindBody",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 120,
+		},
+			
+		{ //MINDWAVE
+			mus: mus_MINDWAVE,
+			name: "mus_MINDWAVE",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 90,
+		},
+			
+		{ //MINDWAVE (Allegro)
+			mus: mus_MINDWAVE_A,
+			name: "mus_MINDWAVEA",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 90,
+		},
 		
-		[mus_CestLaVie, "mus_Cest", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 140],
-		[mus_RoundNRound_Full, "mus_RoundN", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 165],
-		[mus_WrapItUpK, "mus_WrapK", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 165],
-		[mus_WrapItUpL, "mus_WrapL", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 165],
-		[mus_FunknRushNew, "mus_Funk", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 140],
-		[mus_UnwindaBit, "mus_Unwind", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 83],
-		[mus_Backstreet, "mus_Backstreet", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 90],
+		{ //DISCONNECTED
+			mus: mus_DISCONNECTED,
+			name: "mus_Dis",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 70,
+		},
 		
-		[mus_FreeplayKMvt, "mus_FKap", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 160],
-		[mus_FreeplayLuMvt, "mus_FLuc", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 160],
-		[mus_FreeplaySMvt, "mus_FSar", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 160],
-		[mus_FreeplayLMvt, "mus_FLon", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 160],
-		[mus_FreeplayBMvt, "mus_FBro", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 160],
-		[mus_FreeplayNMvt, "mus_FNee", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 160],
-		[mus_FreeplayCMvt, "mus_FClo", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 160],
-		[mus_FreeplayAMvt, "mus_FAki", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 160],
-		[mus_FreeplayTMvt, "mus_FTay", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 160],
-		[mus_FreeplayAYMvt, "mus_FAya", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 160],
-		[mus_FreeplayRXMvt, "mus_FRox", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 160],
-		[mus_FreeplayRMvt, "mus_FRus", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 160],
-		[mus_FreeplayEMvt, "mus_FEdg", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 160],
-		[mus_FreeplayIMvt, "mus_FIvy", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 160],
+		{ //MIND
+			mus: mus_MyMind,
+			name: "mus_Mind",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 103,
+		},
 		
-		[mus_NextTime, "mus_NextTime", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 120],
-		[mus_StandProud, "mus_Stand", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 160],
-		[mus_HonorarySonic, "mus_Sonic", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 165],
+		{ //MIND (Girly Mix)
+			mus: mus_MyMindGirly,
+			name: "mus_MindG",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 103,
+		},
 		
-		[mus_BeenBetter, "mus_BeenBetter", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 120],
-		[mus_YouStrong, "mus_YouStrong", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 160],
-		[mus_HonoraryBlaze, "mus_Blaze", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 140],
+		{ //DISTURBIN' THE MIND
+			mus: mus_DisturbingMind,
+			name: "mus_Dist",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 165,
+		},
 		
-		[mus_DidYourBest, "mus_YourBest", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 120],
-		[mus_KnewYouHadIt, "mus_InYou", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 120],
-		[mus_HeartsAround, "mus_Hearts", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 160],
+		{ //DISTURBIN' THE MIND (Allegro)
+			mus: mus_DisturbingMindAllegro,
+			name: "mus_DistAllegro",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 165,
+		},
 		
-		[mus_Diminuendo, "mus_Diminuendo", [spr_AlbumPlaceholder, "alb_Bullshit"], true],
-		[mus_Allegro, "mus_Allegro", [spr_AlbumPlaceholder, "alb_Bullshit"], true],
-		[mus_Crescendo, "mus_Crescendo", [spr_AlbumPlaceholder, "alb_Bullshit"], true],
+		{ //DISTURBIN' THE MIND (Girly Mix)
+			mus: mus_DisturbingMindGirly,
+			name: "mus_DistG",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 165,
+		},
 		
-		[mus_Knuckles, "mus_Knuckles", [spr_AlbumPlaceholder, "alb_Bullshit"], true],
-		[mus_Fisticuffs, "mus_Fisticuffs", [spr_AlbumPlaceholder, "alb_Bullshit"], true],
+		{ //DISTURBIN' THE MIND (Allegro) (Girly Mix)
+			mus: mus_DisturbingMindGirlyAllegro,
+			name: "mus_DistGAllegro",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 165,
+		},
 		
-		[mus_HonorWithin, "mus_Honor", [spr_AlbumPlaceholder, "alb_Bullshit"], true],
 
-		[mus_NotAllBad, "mus_NotAllBad", [spr_AlbumPlaceholder, "alb_Bullshit"], true],
+		{ //C'est La Vie
+			mus: mus_CestLaVie,
+			name: "mus_Cest",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 140,
+		},
 		
-		[mus_Diminished, "mus_Diminished", [spr_AlbumPlaceholder, "alb_Bullshit"], true],
-		[mus_Lighter, "mus_Lighter", [spr_AlbumPlaceholder, "alb_Bullshit"], true],
-		[mus_LitUp2HOT, "mus_FeelinNice", [spr_AlbumPlaceholder, "alb_Bullshit"], true],
+		{ //Round 'N' Round
+			mus: mus_RoundNRound_Full,
+			name: "mus_RoundN",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 165,
+		},
 		
-		[mus_FeelDaWind, "mus_Hurricane", [spr_AlbumPlaceholder, "alb_Bullshit"], true],
+		{ //Wrap It Up (K. Mvt.)
+			mus: mus_WrapItUpK,
+			name: "mus_WrapK",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 165,
+		},
 		
-		[mus_Playmate, "mus_Playmate", [spr_AlbumPlaceholder, "alb_Bullshit"], true],
-		[mus_D4NG3R, "mus_D4NG3R", [spr_AlbumPlaceholder, "alb_Bullshit"], true],
+		{ //Wrap It Up (L. Mvt.)
+			mus: mus_WrapItUpL,
+			name: "mus_WrapL",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 165,
+		},
 		
-		[mus_HijoDePuta, "mus_HijoDePuta", [spr_AlbumPlaceholder, "alb_Bullshit"], true],
-		[mus_JoderSi, "mus_JoderSi", [spr_AlbumPlaceholder, "alb_Bullshit"], true],
+		{ //Funk 'N' Rush
+			mus: mus_FunknRushNew,
+			name: "mus_Funk",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 140,
+		},
 		
-		[mus_KiddinMe, "mus_Kiddin", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 120],
-		[mus_NotBad, "mus_NotBad", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 186],
-		[mus_TalkinAbout, "mus_Talkin", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 140],
+		{ //Unwind a Bit, Yeah?
+			mus: mus_UnwindaBit,
+			name: "mus_Unwind",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 83,
+		},
 		
-		[mus_BrokenChaos, "mus_BrokenChaos", [spr_AlbumPlaceholder, "alb_Bullshit"], true],
+		{ //Backstreet Newgrounds
+			mus: mus_Backstreet,
+			name: "mus_Backstreet",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 90,
+		},
 		
-		[mus_ShotDown, "mus_Shot", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 60],
-		[mus_ArrightPardner, "mus_Pardner", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 120],
-		[mus_JUSTICE, "mus_JUSTICE", [spr_AlbumPlaceholder, "alb_Bullshit"], false, 120],
+		
+		{ //Waitin' (Freeplay K. Mvt.)
+			mus: mus_FreeplayKMvt,
+			name: "mus_FreeK",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 160,
+		},
+		
+		{ //Waiting (Freeplay LU. Mvt.)
+			mus: mus_FreeplayLuMvt,
+			name: "mus_FreeLU",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 160,
+		},
+		
+		{ //No Rush (Freeplay S. Mvt.)
+			mus: mus_FreeplaySMvt,
+			name: "mus_FreeS",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 160,
+		},
+		
+		{ //Arpeggio (Freeplay L. Mvt.)
+			mus: mus_FreeplayLMvt,
+			name: "mus_FreeL",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 160,
+		},
+		
+		{ //Fightin' Glove (Freeplay B. Mvt.)
+			mus: mus_FreeplayBMvt,
+			name: "mus_FreeB",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 160,
+		},
+		
+		{ //Slidin' (Freeplay N. Mvt.)
+			mus: mus_FreeplayNMvt,
+			name: "mus_FreeN",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 160,
+		},
+		
+		{ //Star-Bright (Freeplay C. Mvt.)
+			mus: mus_FreeplayCMvt,
+			name: "mus_FreeC",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 160,
+		},
+		
+		{ //Flamerunner (Freeplay A. Mvt.)
+			mus: mus_FreeplayAMvt,
+			name: "mus_FreeA",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 160,
+		},
+		
+		{ //Knuckleblaster (Freeplay T. Mvt.)
+			mus: mus_FreeplayTMvt,
+			name: "mus_FreeT",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 160,
+		},
+		
+		{ //Sharpshooter (Freeplay AY. Mvt.)
+			mus: mus_FreeplayAYMvt,
+			name: "mus_FreeAY",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 160,
+		},
+		
+		{ //Guadaña (Freeplay RX. Mvt.)
+			mus: mus_FreeplayRXMvt,
+			name: "mus_FreeRX",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 160,
+		},
+		
+		{ //Holster (Freeplay I. Mvt.)
+			mus: mus_FreeplayIMvt,
+			name: "mus_FreeI",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 160,
+		},
+			
+			
+		{ //You'll Get 'em Next Time (Results K. SHIT)
+			mus: mus_ResultsKShit,
+			name: "mus_NextTime",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 120,
+		},
+		
+		{ //Stand Proud (Results K. GOOD)
+			mus: mus_ResultsKGood,
+			name: "mus_Stand",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 160,
+		},
+		
+		{ //Honorary Sonic (Results K. SICK)
+			mus: mus_ResultsKSick,
+			name: "mus_Sonic",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 165,
+		},
+		
+		
+		{ //That Could've Been Better (Results LU. SHIT)
+			mus: mus_ResultsLUShit,
+			name: "mus_BeenBetter",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 120,
+		},
+		
+		{ //You're Strong (Results LU. GOOD)
+			mus: mus_ResultsLUGood,
+			name: "mus_YouStrong",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 160,
+		},
+		
+		{ //Honorary Blaze (Results LU. SICK)
+			mus: mus_ResultsLUSick,
+			name: "mus_Blaze",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 140,
+		},
+	
+	
+		{ //You Did Your Best (Results S. SHIT)
+			mus: mus_ResultsSShit,
+			name: "mus_YourBest",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 120,
+		},
+		
+		{ //I Knew You Had it in You (Results S. GOOD)
+			mus: mus_ResultsSGood,
+			name: "mus_InYou",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 120,
+		},
+		
+		{ //Hearts All Around (Results S. SICK)
+			mus: mus_ResultsSSick,
+			name: "mus_Hearts",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 160,
+		},
+		
+		
+		{ //Shot Down (Results I. SHIT)
+			mus: mus_ResultsIShit,
+			name: "mus_ShotDown",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 60,
+		},
+		
+		{ //It's Arright, Pardner (Results I. GOOD)
+			mus: mus_ResultsIGood,
+			name: "mus_Pardner",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 120,
+		},
+		
+		{ //JUSTICE (Results I. SICK)
+			mus: mus_ResultsISick,
+			name: "mus_JUSTICE",
+			cred: "comp_Nerd",
+			album: spr_AlbumPlaceholder,
+			albumName: "Place",
+			locked: false,
+			bpm: 160,
+		},
 	]
 	
-	global.CustomJukeboxPlaylist = [
-		
-	]
+	global.CustomJukeboxPlaylist = [];
+#endregion
+
+#region ///-----Radio-----///
+	global.RadioChoice = 0;
+	global.RadioCustChoice = 0;
+	global.CustomRadioShow = true;
+	
+	global.RadioStations = [];
+	global.CustomRadios = [];
 #endregion
 
 #region ///-----Options BS-----///
@@ -2730,7 +3580,6 @@
 			discord: true, //Discord Rich Prescence
 			ghost: true, //SPEED Stage Ghost Replay
 		},
-
 	]
 
 	global.optionsControls = [
@@ -2806,32 +3655,30 @@
 	]
 #endregion
 
-#region ///-----More Save BS-----///
-	global.statData = [ //Kinda pullin' an UNDERTALE/DELTARUNE with this one.
-		{ //Player Data
-			fileName : "fs_Empty",
-			timeSeconds: 00.00,
-			timeMinutes: 00,
-			timeHours: 00,
+#region ///-----Main Save BS-----///
+	global.statData = { //Kinda pullin' an UNDERTALE/DELTARUNE with this one.
+		//Player Data
+		fileName: "fs_Empty",
+		gameTime: 0,
 	
-			save_x: 0,
-			save_y: 0,
-			save_rm: "fs_Empty",
+		saveX: 0,
+		saveY: 0,
+		saveRM: "fs_Empty",
 	
-			player_Char: 0,
-			player_Cost: 0,
-			player_Spr: spr_StageCharNone,
+		playerChar: 0,
+		playerCost: 0,
+		playerSpr: spr_StageCharNone,
 	
-			partner_Char: -1,
-			partner_Cost: 0,
-			partner_Spr: spr_StageCharNone,
+		partnerChar: 0,
+		partnerCost: 0,
+		partnerSpr: spr_StageCharNone,
 	
-			extraLives: 0,
-			money: 0,
+		money: 0,
 			
-			difficulty: 2,
-		},
-	]
+		difficulty: 2,
+		
+		mind: true,
+	}
 #endregion
 
 #region ///-----Stickers-----///
@@ -2882,7 +3729,7 @@
 	global.speedStageData = 
 	[
 		[ //Mind Levels (I keep switchin' between "Mind" and "Head." I don't know why.)
-			[spr_LevelIconMind, spr_LevelMindHead, false],
+			{stageIcon: spr_LevelIconMind, stageName: spr_LevelMindHead, locked: false},
 		
 			{ //MIND Level 1
 				//Level Name & Number
@@ -2954,8 +3801,6 @@
 				
 				//Game Counters
 				totalTime: 99999,
-				minutes: 10,
-				seconds: 00.00,
 				gameTime: 600,
 				gameScore: 0000000,
 				rings: 0,
@@ -3039,8 +3884,6 @@
 				
 				//Game Counters
 				totalTime: 99999,
-				minutes: 10,
-				seconds: 00.00,
 				gameTime: 600,
 				gameScore: 0000000,
 				rings: 0,
@@ -3124,8 +3967,6 @@
 				
 				//Game Counters
 				totalTime: 99999,
-				minutes: 10,
-				seconds: 00.00,
 				gameTime: 600,
 				gameScore: 0000000,
 				rings: 0,
@@ -3209,8 +4050,6 @@
 				
 				//Game Counters
 				totalTime: 99999,
-				minutes: 10,
-				seconds: 00.00,
 				gameTime: 348,
 				gameScore: 0000000,
 				rings: 0,
@@ -3225,27 +4064,27 @@
 			},
 		],
 		
-		[ //Mind Levels (I keep switchin' between "Mind" and "Head." I don't know why.)
-			[spr_LevelIconOTD, spr_LevelOthertownDay, false],
+		[ //Hometown Levels
+			{stageIcon: spr_LevelIconOTD, stageName: spr_LevelOthertownDay, locked: false},
 			
-			{ //MIND Level 1
+			{ //OTHERTOWN (Day) Level 1
 				//Level Name & Number
-				stage_Name: "level_MIND",
+				stage_Name: "level_OTD",
 				stage_Type: "freeplay_Level",
 				stage_Desc: "freeplay_DescMind",
 				level_Num: 1, 
 				
 				//Level Sprites
-				level_Icon: spr_LevelIconMind,
-				stage_Sprite: spr_LevelMindHead,
-				level_Sprite: spr_Level1Head,
+				level_Icon: spr_LevelIconOTD,
+				stage_Sprite: spr_LevelOthertownDay,
+				level_Sprite: spr_Level1Norm,
 				
 				//Room & Checks
-				stage_RM: rm_HeadSpeed1,
+				stage_RM: rm_HometownDSpeed1,
 				levelForced: false,
 				locked: false,
 				complete: false,
-				mind: true,
+				mind: false,
 				
 				//Rank Requirements
 				rankS_Time: 140,
@@ -3254,16 +4093,16 @@
 				rankS_Enemy: 28,
 				
 				//Music Tracks
-				musicTrack: mus_MyMind,
-				musicTrackGirly: mus_MyMindGirly,
+				musicTrack: mus_Sunlight,
+				musicTrackGirly: mus_SunlightGirly,
 				
 				//Requirements & Files
 				requirement: "condit_StoryMode",
-				record_File: "mind1_Ghost",
-				folder_Name: "/mind1/",
+				record_File: "othertownD1_Ghost",
+				folder_Name: "/othertownD1/",
 				
 				//Level ID & Room Amount
-				levelID: "Mind1",
+				levelID: "OthertownD1",
 				ghostRooms: 1,
 				
 				//Secrets
@@ -3297,10 +4136,8 @@
 					player_CostumeEnemy: 0, partner_CostumeEnemy: 0,
 				
 				//Game Counters
-				totalTime: 99999,
-				minutes: 99,
-				seconds: 59.99,
-				gameScore: 0000000,
+				gameTime: 600,
+				gameScore: 0,
 				rings: 0,
 				enemies: 0,
 				
@@ -3314,11 +4151,11 @@
 		],
 		
 		[ //Mind Levels (I keep switchin' between "Mind" and "Head." I don't know why.)
-			[spr_LevelIconOTN, spr_LevelOthertownNight, false],
+			{stageIcon: spr_LevelIconOTN, stageName: spr_LevelOthertownNight, locked: false},
 			
-			{ //MIND Level 1
+			{ //OTHERTOWN (Night) Level 1
 				//Level Name & Number
-				stage_Name: "level_MIND",
+				stage_Name: "level_OTN",
 				stage_Type: "freeplay_Level",
 				stage_Desc: "freeplay_DescMind",
 				level_Num: 1, 
@@ -3329,7 +4166,7 @@
 				level_Sprite: spr_Level1Norm,
 				
 				//Room & Checks
-				stage_RM: rm_HeadSpeed1,
+				stage_RM: rm_HometownNSpeed1,
 				levelForced: false,
 				locked: false,
 				complete: false,
@@ -3342,16 +4179,16 @@
 				rankS_Enemy: 28,
 				
 				//Music Tracks
-				musicTrack: mus_MyMind,
-				musicTrackGirly: mus_MyMindGirly,
+				musicTrack: mus_Moonlight,
+				musicTrackGirly: mus_MoonlightGirly,
 				
 				//Requirements & Files
 				requirement: "condit_StoryMode",
-				record_File: "mind1_Ghost",
-				folder_Name: "/mind1/",
+				record_File: "othertownN1_Ghost",
+				folder_Name: "/othertownN1/",
 				
 				//Level ID & Room Amount
-				levelID: "Mind1",
+				levelID: "OthertownN1",
 				ghostRooms: 1,
 				
 				//Secrets
@@ -3385,11 +4222,8 @@
 					player_CostumeEnemy: 0, partner_CostumeEnemy: 0,
 				
 				//Game Counters
-				totalTime: 99999,
-				minutes: 99,
-				seconds: 59.99,
 				gameTime: 600,
-				gameScore: 0000000,
+				gameScore: 0,
 				rings: 0,
 				enemies: 0,
 				

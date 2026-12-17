@@ -26,8 +26,8 @@
   "nineSlice":null,
   "origin":7,
   "parent":{
-    "name":"Boost Pads",
-    "path":"folders/Sprites/Environments/General/Gimmicks/Boost Pads.yy",
+    "name":"Gimmicks",
+    "path":"folders/Sprites/Environments/Head/Gimmicks.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

@@ -9,9 +9,7 @@ boxX = 192;
 boxY = 600;
 
 custAlbum = spr_AlbumPlaceholder;
-
-
-	custNum = -1;
+custNum = -1;
 
 speakerScale = 4;
 speakerTimer = ceil(random(20));

@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"Head",
-    "path":"folders/Sprites/Level Cards/Characters/Head.yy",
+    "name":"Old",
+    "path":"folders/Sprites/Level Cards/Old.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

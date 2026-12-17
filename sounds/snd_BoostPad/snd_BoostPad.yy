@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"snd_BoostPad",
   "parent":{
-    "name":"Rush & Edge",
-    "path":"folders/Sounds/Sound Effects/Characters/Rush & Edge.yy",
+    "name":"Sonic Rush Shit",
+    "path":"folders/Sounds/Sound Effects/Sonic Rush Shit.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

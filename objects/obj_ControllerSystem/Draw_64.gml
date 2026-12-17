@@ -132,30 +132,11 @@ if gamepad_is_connected(global.Player2Con) {
 	draw_text_transformed_color(0, 340, "Player 2: " + string(gamepad_get_description(global.Player2Con)) + " Connected", _scale, _scale, 0, c_white, c_white, c_white, c_white, textAlphaP2);
 } else {
 	draw_text_transformed_color(0, 340, "Player 2: Controller Disconnected", _scale, _scale, 0, c_white, c_white, c_white, c_white, textAlphaP2);
-}
-
-
-//Player 3
-if gamepad_is_connected(global.Player3Con) {
-	draw_text_transformed_color(0, 350, "Player 3: " + string(gamepad_get_description(global.Player3Con)) + " Connected", _scale, _scale, 0, c_white, c_white, c_white, c_white, textAlphaP3);
-} else {
-	draw_text_transformed_color(0, 350, "Player 3: Controller Disconnected", _scale, _scale, 0, c_white, c_white, c_white, c_white, textAlphaP3);
 }*/
-
 
 //Speedrun Timer
 if global.SpeedCount {
-	global.SpeedSec += 1 / 60;
-	
-	if global.SpeedSec >= 60 {
-		global.SpeedSec = 0;
-		global.SpeedMin++;
-	}
-	
-	if global.SpeedMin >= 60 {
-		global.SpeedMin = 0;
-		global.SpeedHour++;
-	}
+	global.SpeedCount += 1 / 60;
 }
 
 if global.Speedrun {

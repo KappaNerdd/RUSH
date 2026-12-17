@@ -18,18 +18,6 @@ if p2Timer > 0 {
 	}
 }
 
-if p3Timer > 0 {
-	p3Timer--;
-} else {
-	p3Timer = 0;
-	
-	if textAlphaP3 > 0 {
-		textAlphaP3 -= 0.01;
-	}
-}
-
-
-
 if global.ControllerOnly {
 	if !gamepad_is_connected(global.Player1Con) {
 		if !instance_exists(obj_ControllerDC) {
@@ -37,3 +25,11 @@ if global.ControllerOnly {
 		}
 	}
 }
+
+if rumbleTimer > 0 {
+	rumbleTimer--;
+} else {
+	rumblePower = lerp(rumblePower, 0, 0.1);
+}
+
+gamepad_set_vibration(global.Player1Con, rumblePower, rumblePower);

@@ -11,7 +11,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Misc",
-    "path":"folders/Objects/HUD/General/Misc.yy",
+    "path":"folders/Objects/HUD/Stages/Misc.yy",
   },
   "parentObjectId":null,
   "persistent":false,
@@ -32,8 +32,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_EnemyComboNames",
-    "path":"sprites/spr_EnemyComboNames/spr_EnemyComboNames.yy",
+    "name":"spr_StyleRankS",
+    "path":"sprites/spr_StyleRankS/spr_StyleRankS.yy",
   },
   "spriteMaskId":null,
   "visible":true,

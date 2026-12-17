@@ -13,5 +13,5 @@ if room == rm_Eggman {
 	global.MIND = true;
 }
 
-instance_change(global.PlayerSelection[global.PlayerChar].players.speedStage.main, true);
+instance_change(global.PlayerID, true);
 scr_SetCamFollow(global.PlayerID);

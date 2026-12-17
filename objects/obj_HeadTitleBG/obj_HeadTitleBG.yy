@@ -10,8 +10,8 @@
   "name":"obj_HeadTitleBG",
   "overriddenProperties":[],
   "parent":{
-    "name":"Parallax",
-    "path":"folders/Objects/Environments/Head/Parallax.yy",
+    "name":"Old",
+    "path":"folders/Objects/Environments/Head/Old.yy",
   },
   "parentObjectId":{
     "name":"obj_ParaBGParent",

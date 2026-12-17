@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"mus_ResultsKShit",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":1,
+  "compression":3,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":64.0,
+  "exportDir":"",
+  "name":"mus_ResultsKShit",
+  "parent":{
+    "name":"Kappa",
+    "path":"folders/Sounds/Music/Results/Kappa.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"mus_ResultsKShit.ogg",
+  "volume":0.7,
+}

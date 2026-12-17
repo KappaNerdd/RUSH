@@ -39,10 +39,6 @@ if place_meeting(x, y, obj_Player) && !goal && !global.Death {
 		}
 	}
 	
-	with (instance_create_depth(-100000, 0, 0, obj_MoreBonus)) {
-		bonus3 = other.spinBonus;
-	}
-	
 	scr_StopPlayerHurt();
 	obj_Player.can_Move = false;
 }
@@ -276,7 +272,7 @@ if goalTimer <= 0 {
 
 
 
-if global.MIND or global.PlayerChar == 0 {
+if global.MIND {
 	mindFrames += mindAnim;
 }
 

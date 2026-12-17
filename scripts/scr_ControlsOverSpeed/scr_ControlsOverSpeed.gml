@@ -62,7 +62,6 @@ function scr_jumpKeyBuffering() {
 	railRushTrickBufferTimer = 0;
 }
 
-
 function scr_JumpKeyBufferingStep() {
 	//Jump Buffering
 	if jump_Key {
@@ -254,9 +253,80 @@ function getCharacterControlsP2() {
 	select_Key_Held = clamp(select_Key_Held, 0, 1);
 	
 }
+	
+function getCharacterControlsP2Alt() {
+	//Movement
+	right_Key2 = gamepad_button_check(global.Player2Con, global.RightPadSpeed) or (gamepad_axis_value(global.Player2Con, gp_axislh) > global.ConDeadZone);
+	right_Key2 = clamp(right_Key2, 0, 1);
+	right_Key_Once2 = gamepad_button_check_pressed(global.Player2Con, global.RightPadSpeed) or (gamepad_axis_value(global.Player2Con, gp_axislh) > global.ConDeadZone);
+	right_Key_Once2 = clamp(right_Key_Once2, 0, 1);
+	
+
+	left_Key2 = gamepad_button_check(global.Player2Con, global.LeftPadSpeed) or (gamepad_axis_value(global.Player2Con, gp_axislh) < -global.ConDeadZone);
+	left_Key2 = clamp(left_Key2, 0, 1);
+	left_Key_Once2 = gamepad_button_check_pressed(global.Player2Con, global.LeftPadSpeed) or (gamepad_axis_value(global.Player2Con, gp_axislh) < -global.ConDeadZone);
+	left_Key_Once2 = clamp(left_Key_Once2, 0, 1);
 
 
-//Player 2 Controls
+	//Directional
+	down_Key2 = gamepad_button_check(global.Player2Con, global.DownPadSpeed) or (gamepad_axis_value(global.Player2Con, gp_axislv) > global.ConDeadZone);
+	down_Key2 = clamp(down_Key2, 0, 1);
+	down_Key_Once2 = gamepad_button_check_pressed(global.Player2Con, global.DownPadSpeed) or (gamepad_axis_value(global.Player2Con, gp_axislv) > global.ConDeadZone);
+	down_Key_Once2 = clamp(down_Key_Once2, 0, 1);
+	
+
+	up_Key2 = gamepad_button_check(global.Player2Con, global.UpPadSpeed) or (gamepad_axis_value(global.Player2Con, gp_axislv) < -global.ConDeadZone);
+	up_Key2 = clamp(up_Key2, 0, 1);
+	up_Key_Once2 = gamepad_button_check_pressed(global.Player2Con, global.UpPadSpeed) or (gamepad_axis_value(global.Player2Con, gp_axislv) < -global.ConDeadZone);
+	up_Key_Once2 = clamp(up_Key_Once2, 0, 1);
+
+
+	//Actions
+	jump_Key2 = gamepad_button_check_pressed(global.Player2Con, global.JumpButtonSpeed);
+	jump_Key2 = clamp(jump_Key2, 0, 1);
+	jump_Key_Held2 = gamepad_button_check(global.Player2Con, global.JumpButtonSpeed);
+	jump_Key_Held2 = clamp(jump_Key_Held2, 0, 1);
+	
+	action_Key2 = gamepad_button_check_pressed(global.Player2Con, global.ActionButtonSpeed);
+	action_Key2 = clamp(action_Key2, 0, 1);
+	action_Key_Held2 = gamepad_button_check(global.Player2Con, global.ActionButtonSpeed);
+	action_Key_Held2 = clamp(action_Key_Held2, 0, 1);
+	
+	action1_Key2 = gamepad_button_check_pressed(global.Player2Con, global.Action1ButtonSpeed);
+	action1_Key2 = clamp(action1_Key2, 0, 1);
+	action1_Key_Held2 = gamepad_button_check(global.Player2Con, global.Action1ButtonSpeed);
+	action1_Key_Held2 = clamp(action1_Key_Held2, 0, 1);
+
+	action2_Key2 = gamepad_button_check_pressed(global.Player2Con, global.Action2ButtonSpeed);
+	action2_Key2 = clamp(action2_Key2, 0, 1);
+	action2_Key_Held2 = gamepad_button_check(global.Player2Con, global.Action2ButtonSpeed);
+	action2_Key_Held2 = clamp(action2_Key_Held2, 0, 1);
+	action2_Key_Released2 = gamepad_button_check_released(global.Player2Con, global.Action2ButtonSpeed);
+	action2_Key_Released2 = clamp(action2_Key_Released2, 0, 1);
+	
+	action3_Key2 = gamepad_button_check_pressed(global.Player2Con, global.Action3ButtonSpeed);
+	action3_Key2 = clamp(action3_Key2, 0, 1);
+	action3_Key_Held2 = gamepad_button_check(global.Player2Con, global.Action3ButtonSpeed);
+	action3_Key_Held2 = clamp(action3_Key_Held2, 0, 1);
+	
+	action4_Key2 = gamepad_button_check_pressed(global.Player2Con, global.Action4ButtonSpeed);
+	action4_Key2 = clamp(action4_Key2, 0, 1);
+	action4_Key_Held2 = gamepad_button_check(global.Player2Con, global.Action4ButtonSpeed);
+	action4_Key_Held2 = clamp(action4_Key_Held2, 0, 1);
+	
+	pause_Key2 = gamepad_button_check_pressed(global.Player2Con, global.PauseButtonSpeed);
+	pause_Key2 = clamp(pause_Key2, 0, 1);
+	pause_Key_Held2 = gamepad_button_check(global.Player2Con, global.PauseButtonSpeed);
+	pause_Key_Held2 = clamp(pause_Key_Held2, 0, 1);
+	
+	select_Key2 = gamepad_button_check_pressed(global.Player2Con, global.SelectButtonSpeed);
+	select_Key2 = clamp(select_Key2, 0, 1);
+	select_Key_Held2 = gamepad_button_check(global.Player2Con, global.SelectButtonSpeed);
+	select_Key_Held2 = clamp(select_Key_Held2, 0, 1);
+}
+
+
+//Player 3 Controls
 function getCharacterControlsP3() {
 	//Movement
 	right_Key = gamepad_button_check(global.Player3Con, global.RightPadSpeed) or (gamepad_axis_value(global.Player3Con, gp_axislh) > global.ConDeadZone);

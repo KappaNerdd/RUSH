@@ -1,5 +1,7 @@
 //Get camera target coords
 if following != noone {
-	finalCamX = floor(following.x);
-	finalCamY = floor(following.y);
+	if instance_exists(following) {
+		finalCamX = floor(following.x);
+		finalCamY = floor(following.y);
+	}
 }

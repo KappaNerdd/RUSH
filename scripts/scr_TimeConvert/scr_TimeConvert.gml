@@ -19,9 +19,7 @@ function scr_ConvertTime(_minutes, _seconds, _milliseconds) {
 	+ ":" + string_format(_seconds, 2, 0)
 	+ "." + string_format(_milliseconds, 3, 0);
 	
-	_timeString = string_replace_all(_timeString, " ", "0");
-	
-	return _timeString;
+	return string_replace_all(_timeString, " ", "0");
 }
 
 function scr_ConvertTimeOther(_hours, _minutes, _seconds) {
@@ -29,7 +27,14 @@ function scr_ConvertTimeOther(_hours, _minutes, _seconds) {
 	+ ":" + string_format(_minutes, 2, 0)
 	+ ":" + string_format(_seconds, 2, 0);
 	
-	_timeString = string_replace_all(_timeString, " ", "0");
+	return string_replace_all(_timeString, " ", "0");
+}
+
+function scr_ConvertTimeAlt(_hours, _minutes, _seconds, _milliseconds) {
+	var _timeString = string_format(_hours, 3, 0)
+	+ "'" + string_format(_minutes, 2, 0)
+	+ "'" + string_format(_seconds, 2, 0)
+	+ "\"" + string_format(_milliseconds, 3, 0);
 	
-	return _timeString;
+	return string_replace_all(_timeString, " ", "0");
 }

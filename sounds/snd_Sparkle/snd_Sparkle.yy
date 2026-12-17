@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"snd_Sparkle",
+  "audioGroupId":{
+    "name":"Audio_CharGeneral",
+    "path":"audiogroups/Audio_CharGeneral",
+  },
+  "bitDepth":1,
+  "channelFormat":1,
+  "compression":2,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":6.0,
+  "exportDir":"",
+  "name":"snd_Sparkle",
+  "parent":{
+    "name":"General",
+    "path":"folders/Sounds/Sound Effects/Characters/Universal/General.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"snd_Sparkle.wav",
+  "volume":0.8,
+}

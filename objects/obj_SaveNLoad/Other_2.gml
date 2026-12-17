@@ -4,6 +4,8 @@ scr_LoadControls();
 scr_LoadFiles();
 //scr_LoadJuke();
 scr_LoadCustomMusic();
+scr_FindCustomRadios();
+scr_FindRadios();
 
 //---Crash Bullshit---//
 /*exception_unhandled_handler(function(_except) {

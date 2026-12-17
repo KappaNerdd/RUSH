@@ -6,7 +6,6 @@ var _ambVol = global.MASTER_VOL * global.AMBIENCE_VOL;
 
 //Break Sonic
 if breakSonic {
-	
 	//Play Sound
 	var _snd = audio_play_sound(snd_SpeedBreakSonic, 8, false);
 	audio_sound_gain(_snd, _sfxVol, 0);
@@ -16,7 +15,6 @@ if breakSonic {
 
 //Break Blaze
 if breakBlaze {
-	
 	//Play Sound
 	var _snd = audio_play_sound(snd_SpeedBreakBlaze, 8, false);
 	audio_sound_gain(_snd, _sfxVol, 0);
@@ -26,7 +24,6 @@ if breakBlaze {
 
 //Jump Dash
 if jumpDash {
-	
 	//Play Sound
 	var _snd = audio_play_sound(snd_JumpDash, 8, false);
 	audio_sound_gain(_snd, _sfxVol, 0);
@@ -36,7 +33,6 @@ if jumpDash {
 
 //Rail Trick Sonic 1
 if railTrickSonic1 {
-	
 	//Play Sound
 	var _snd = audio_play_sound(snd_RailTrickSonic1, 8, false);
 	audio_sound_gain(_snd, _sfxVol, 0);
@@ -46,7 +42,6 @@ if railTrickSonic1 {
 
 //Rail Trick Sonic 2
 if railTrickSonic2 {
-	
 	//Play Sound
 	var _snd = audio_play_sound(snd_RailTrickSonic2, 8, false);
 	audio_sound_gain(_snd, _sfxVol, 0);
@@ -56,7 +51,6 @@ if railTrickSonic2 {
 
 //Rail Trick Sonic 3
 if railTrickSonic3 {
-	
 	//Play Sound
 	var _snd = audio_play_sound(snd_RailTrickSonic2, 8, false);
 	audio_sound_gain(_snd, _sfxVol, 0);
@@ -68,7 +62,6 @@ if railTrickSonic3 {
 
 //Rail Trick Blaze 1
 if railTrickBlaze1 {
-	
 	//Play Sound
 	var _snd = audio_play_sound(snd_RailTrickBlaze1, 8, false);
 	audio_sound_gain(_snd, _sfxVol, 0);
@@ -78,7 +71,6 @@ if railTrickBlaze1 {
 
 //Rail Trick Blaze 2
 if railTrickBlaze2 {
-	
 	//Play Sound
 	var _snd = audio_play_sound(snd_RailTrickBlaze2, 8, false);
 	audio_sound_gain(_snd, _sfxVol, 0);
@@ -88,7 +80,6 @@ if railTrickBlaze2 {
 
 //Rail Trick Blaze 3
 if railTrickBlaze3 {
-	
 	//Play Sound
 	var _snd = audio_play_sound(snd_RailTrickBlaze2, 8, false);
 	audio_sound_gain(_snd, _sfxVol, 0);
@@ -100,7 +91,6 @@ if railTrickBlaze3 {
 
 //Dash Panel
 if dashPanel {
-	
 	//Play Sound
 	var _snd = audio_play_sound(snd_DashPanel, 8, false);
 	audio_sound_gain(_snd, _sfxVol, 0);
@@ -110,7 +100,6 @@ if dashPanel {
 
 //Trick Panel
 if trickPanel {
-	
 	//Play Sound
 	var _snd = audio_play_sound(snd_DashTrick, 8, false);
 	audio_sound_gain(_snd, _sfxVol, 0);
@@ -121,7 +110,6 @@ if trickPanel {
 
 //Rank Slam
 if rankSlam {
-	
 	//Play Sound
 	var _snd = audio_play_sound(snd_RankSlam, 8, false);
 	audio_sound_gain(_snd, _sfxVol, 0);
@@ -154,7 +142,7 @@ if rushDeath {
 if rushCheckpoint {
 	
 	//Play Sound
-	var _snd = audio_play_sound(snd_RushCheckpoint, 8, false);
+	var _snd = audio_play_sound(snd_OmegaConfirm, 8, false);
 	audio_sound_gain(_snd, _sfxVol, 0);
 	
 	rushCheckpoint = false;
@@ -728,7 +716,7 @@ if sonicRush == true {
 	
 	//Play Sound
 	var _snd = audio_play_sound(snd_Boost, 8, false);
-	audio_sound_gain(_snd, _sfxVol, 0);
+	audio_sound_gain(_snd, 1.5 * _sfxVol, 0);
 	
 	sonicRush = false;
 }
@@ -738,7 +726,7 @@ if blazeRush == true {
 	
 	//Play Sound
 	var _snd = audio_play_sound(snd_BoostFire, 8, false);
-	audio_sound_gain(_snd, _sfxVol, 0);
+	audio_sound_gain(_snd, 1.5 * _sfxVol, 0);
 	
 	blazeRush = false;
 }
@@ -773,9 +761,9 @@ if rushModeTrick == true {
 	rushModePitchTimer = rushModePitchFrames;
 	
 	//Play Sound
-	var _snd = audio_play_sound(snd_RushRushModeTrick, 8, false);
+	var _snd = audio_play_sound(snd_RushModeTrick, 8, false);
 	audio_sound_gain(_snd, _sfxVol, 0);
-	audio_sound_pitch(_snd, rushModePitch);
+	//audio_sound_pitch(_snd, rushModePitch);
 	
 	rushModeTrick = false;
 }
@@ -793,7 +781,7 @@ if rushModePitchTimer > 0 {
 if rushModeGain == true {
 	
 	//Play Sound
-	var _snd = audio_play_sound(snd_RushRushModeGain, 8, false);
+	var _snd = audio_play_sound(snd_RushModeGain, 8, false);
 	audio_sound_gain(_snd, _sfxVol, 0);
 	
 	rushModeGain = false;
@@ -803,7 +791,7 @@ if rushModeGain == true {
 if rushModeLose == true {
 	
 	//Play Sound
-	var _snd = audio_play_sound(snd_RushRushModeLose, 8, false);
+	var _snd = audio_play_sound(snd_RushModeLose, 8, false);
 	audio_sound_gain(_snd, _sfxVol, 0);
 	
 	rushModeLose = false;
@@ -840,7 +828,7 @@ if airDashSound == true {
 if railGrindOn == true {
 	
 	//Play Sound
-	var _snd = audio_play_sound(snd_RushRailGrindOn, 8, false);
+	var _snd = audio_play_sound(snd_RailOn, 8, false);
 	audio_sound_gain(_snd, _sfxVol, 0);
 	
 	railGrindOn = false;
@@ -849,7 +837,7 @@ if railGrindOn == true {
 
 //Rail Grinding (Loop)
 if railGrinding == true && !audio_is_playing(railGrindingInst) {
-	railGrindingInst = audio_play_sound(snd_RushRailGrind, 1, true);
+	railGrindingInst = audio_play_sound(snd_RailGrind, 1, true);
 }
 
 if railGrinding == false && audio_is_playing(railGrindingInst) {
@@ -936,7 +924,7 @@ if omegaConfirm == true {
 if menuPop == true {
 	
 	//Play Sound
-	var _snd = audio_play_sound(snd_FunkinCS_Select, 8, false);
+	var _snd = audio_play_sound(snd_Trinket, 8, false);
 	audio_sound_gain(_snd, _sfxVol, 0);
 	
 	menuPop = false;
@@ -958,7 +946,7 @@ if funkinLocked == true {
 if funkinScreenshot == true {
 	
 	//Play Sound
-	var _snd = audio_play_sound(snd_FunkinScreenshot, 8, false);
+	var _snd = audio_play_sound(snd_Screenshot, 8, false);
 	audio_sound_gain(_snd, _sfxVol, 0);
 	
 	funkinScreenshot = false;
@@ -996,7 +984,7 @@ if deltaAudioIntro == true {
 if funkinCheckpoint == true {
 	
 	//Play Sound
-	var _snd = audio_play_sound(snd_FunkinCS_Confirm, 8, false);
+	var _snd = audio_play_sound(snd_RankSick, 8, false);
 	audio_sound_gain(_snd, _sfxVol, 0);
 	
 	funkinCheckpoint = false;
@@ -1082,7 +1070,7 @@ if lowTierGod == true {
 if funkinFav == true {
 	
 	//Play Sound
-	var _snd = audio_play_sound(snd_FunkinFav, 8, false);
+	var _snd = audio_play_sound(snd_Trinket, 8, false);
 	audio_sound_gain(_snd, _sfxVol, 0);
 	audio_sound_pitch(_snd, funkinFavPitch);
 	
@@ -1145,7 +1133,7 @@ if springBounce == true {
 	
 	//Play Sound
 	var _snd = audio_play_sound(snd_FunkinRankinBad, 8, false);
-	audio_sound_gain(_snd, _sfxVol, 0);
+	audio_sound_gain(_snd, _sfxVol * 1.1, 0);
 	
 	springBounce = false;
 }

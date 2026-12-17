@@ -2,6 +2,8 @@ depth = -25;
 
 
 //Cam Shit
+camNum = 0;
+
 baseX = 0;
 baseY = 0;
 

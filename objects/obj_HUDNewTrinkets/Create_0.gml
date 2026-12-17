@@ -1,7 +1,5 @@
-global.Rings = 0;
-
 ringsX = 20;
-ringsY = 60;
+ringsY = 55;
 
 twinkX = 20;
 twinkY = 5;
@@ -10,10 +8,16 @@ textAngle = -5;
 
 altRings = 0;
 
-image_speed = 0.25;
+redTime = false;
+redTimer = 0;
+redTimeFrames = 30;
+redTimeCol = c_white;
 
 if global.MIND {
-	sprite_index = spr_HeadCollectable;
+	sprite_index = scr_GetCharEmblem("player", global.PlayerChar, 4);
+} else {
+	sprite_index = scr_GetCharTrinket();
+	image_speed = 0.25;
 }
 
 rankFrames = irandom(60);
@@ -26,5 +30,13 @@ rankY = 16;
 rankScale = 1;
 
 tracker = obj_StageTrackerSpeed;
+
+hiding = true;
+hideTimer = 0;
+hideFrames = 15;
+scaling = 0;
+
+startX = 20;
+startY = 55;
 
 scr_FontCreate();

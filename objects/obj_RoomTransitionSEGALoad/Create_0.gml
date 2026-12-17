@@ -13,7 +13,3 @@ division = 1.5;
 
 target_rm = 0;
 spawnPlayer = false;
-
-if instance_exists(obj_Player) {
-	obj_Player.can_Move = false;
-}

@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_SaveSpeedStage",
   "parent":{
-    "name":"Save & Load System",
-    "path":"folders/Scripts/Systems/Save & Load System.yy",
+    "name":"Old",
+    "path":"folders/Scripts/Systems/Save & Load System/Old.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

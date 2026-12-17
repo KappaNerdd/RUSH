@@ -186,11 +186,11 @@
 	
 		#region //Stop Cam
 			if resetTimer > 0 {
-				resetTimer -= 1;
+				resetTimer--;
 			}
 
 			if inactiveTimer > 0 {
-				inactiveTimer -= 1;
+				inactiveTimer--;
 			}
 		#endregion
 		
@@ -234,76 +234,78 @@
 
 	#region //Variables
 		//Get Camera Size
-		var _camWidth = camera_get_view_width(view_camera[0]);
-		var _camHeight = camera_get_view_height(view_camera[0]);
+		var _camWidth = camera_get_view_width(view_camera[camNum]);
+		var _camHeight = camera_get_view_height(view_camera[camNum]);
 		
 		#region //Check if it's Following the Player
-			if following == global.PlayerID {
-				var _char = following;
-				var _dir = sign(_char.vel);
-				var _extraX = (_char.vel * _char.angleCos) * 10;
-				var _extraY = (_char.vel * -_char.angleSin) * 8;
-				var _airY = _char.yspd * 7;
-				var _fxMod = 3;
+			if following == global.PlayerID or following == global.PartnerID {
+				if instance_exists(following) {
+					var _char = following;
+					var _dir = sign(_char.vel);
+					var _extraX = (_char.vel * _char.angleCos) * 10;
+					var _extraY = (_char.vel * -_char.angleSin) * 8;
+					var _airY = _char.yspd * 7;
+					var _fxMod = 3;
 				
-				if !global.ExtendCamera {
-					_extraX = 0;
-					_extraY = 0;
-					_airY = 0;
-				}
+					if !global.ExtendCamera {
+						_extraX = 0;
+						_extraY = 0;
+						_airY = 0;
+					}
 				
-				if !camHori {
-					_extraX = 0;
-				}
+					if !camHori {
+						_extraX = 0;
+					}
 				
-				if !camVerti {
-					_extraY = 0;
-				}
+					if !camVerti {
+						_extraY = 0;
+					}
 				
-				//Up & Down Camera Pan
-				camDown = _char.ducking;
-				camUp = _char.look_up;
+					//Up & Down Camera Pan
+					camDown = _char.ducking;
+					camUp = _char.look_up;
 				
-				//Rotate Camera
-				if followAngle {
-					camAngle = scr_Approach(camAngle, round(-_char.angle), 10);
-				} else {
-					camAngle = scr_Approach(camAngle, 0, 10);
-				}
+					//Rotate Camera
+					if followAngle {
+						camAngle = scr_Approach(camAngle, round(-_char.angle), 10);
+					} else {
+						camAngle = scr_Approach(camAngle, 0, 10);
+					}
 				
-				//Player Movement Camera
-				if _char.ground {
-					if _char.vel != 0 {
-						if !blackBars {
-							_changeX = lerp(_changeX, _extraX, _effect / _fxMod);
-							_changeY = lerp(_changeY, _extraY, _effect / _fxMod);
+					//Player Movement Camera
+					if _char.ground {
+						if _char.vel != 0 {
+							if !blackBars {
+								_changeX = lerp(_changeX, _extraX, _effect / _fxMod);
+								_changeY = lerp(_changeY, _extraY, _effect / _fxMod);
+							} else {
+								_changeX = lerp(_changeX, 0, _effect / _fxMod);
+								_changeY = lerp(_changeY, 0, _effect / _fxMod);
+							}
 						} else {
 							_changeX = lerp(_changeX, 0, _effect / _fxMod);
-							_changeY = lerp(_changeY, 0, _effect / _fxMod);
+							_changeY = scr_Approach(_changeY, 200 * _bot, 10);
 						}
 					} else {
-						_changeX = lerp(_changeX, 0, _effect / _fxMod);
-						_changeY = scr_Approach(_changeY, 200 * _bot, 10);
+						_changeX = lerp(_changeX, _extraX, _effect / _fxMod);
+						_changeY = lerp(_changeY, _airY, _effect / _fxMod);
 					}
+				} else if following == noone {
+					var _fxMod = 3;
+				
+					_changeX = lerp(_changeX, 0, _effect / _fxMod);
+					_changeY = lerp(_changeY, 0, _effect / _fxMod);
+					camAngle = lerp(camAngle, 0, _effect / _fxMod);
+				
+					cutCamX = ease(cutCamX, targetCutX, targetEffect, easeType);
+					cutCamY = ease(cutCamY, targetCutY, targetEffect, easeType);
 				} else {
-					_changeX = lerp(_changeX, _extraX, _effect / _fxMod);
-					_changeY = lerp(_changeY, _airY, _effect / _fxMod);
+					var _fxMod = 3;
+				
+					_changeX = lerp(_changeX, 0, _effect / _fxMod);
+					_changeY = lerp(_changeY, 0, _effect / _fxMod);
+					camAngle = lerp(camAngle, 0, _effect / _fxMod);
 				}
-			} else if following == noone {
-				var _fxMod = 3;
-				
-				_changeX = lerp(_changeX, 0, _effect / _fxMod);
-				_changeY = lerp(_changeY, 0, _effect / _fxMod);
-				camAngle = lerp(camAngle, 0, _effect / _fxMod);
-				
-				cutCamX = ease(cutCamX, targetCutX, targetEffect, easeType);
-				cutCamY = ease(cutCamY, targetCutY, targetEffect, easeType);
-			} else {
-				var _fxMod = 3;
-				
-				_changeX = lerp(_changeX, 0, _effect / _fxMod);
-				_changeY = lerp(_changeY, 0, _effect / _fxMod);
-				camAngle = lerp(camAngle, 0, _effect / _fxMod);
 			}
 		#endregion
 		
@@ -311,7 +313,7 @@
 		var _camX = floor((cutCamX + _changeX));
 		var _camY = floor((cutCamY + _changeY));
 		
-		if following != noone {
+		if following != noone && instance_exists(following) {
 			_camX = floor((following.x + _changeX) - _camWidth / 2);
 			_camY = floor((following.y + _changeY) - _camHeight / 2);
 		}
@@ -335,10 +337,10 @@
 		camX2 = lerp(camX2, ingameCamX, barSpd);
 		camY2 = lerp(camY2, ingameCamY, barSpd);
 		
-		camera_set_view_size(view_camera[0], global.CamWidth * camX2, global.CamHeight * camY2);
+		camera_set_view_size(view_camera[camNum], global.CamWidth * camX2, global.CamHeight * camY2);
 		
 		//Set Camera Angle
-		camera_set_view_angle(view_camera[0], camAngle);
+		camera_set_view_angle(view_camera[camNum], camAngle);
 		
 		//Set Camera Coordinates
 		if inactiveTimer <= 0 or resetTimer > 0 {
@@ -366,7 +368,7 @@
 			finalCamY += _moveY;
 		}
 		
-		camera_set_view_pos(view_camera[0], finalCamX, finalCamY);
+		camera_set_view_pos(view_camera[camNum], finalCamX, finalCamY);
 
 		x = finalCamX;
 		y = finalCamY;

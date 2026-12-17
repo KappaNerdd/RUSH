@@ -13,8 +13,8 @@
   "For3D":false,
   "frames":[
     {"$GMSpriteFrame":"v1","%Name":"267524e9-953e-48c7-bed8-a4d7eddbbe61","name":"267524e9-953e-48c7-bed8-a4d7eddbbe61","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
-    {"$GMSpriteFrame":"v1","%Name":"1a9d9eb3-f7f8-4b5a-9dd0-7179e2e028fd","name":"1a9d9eb3-f7f8-4b5a-9dd0-7179e2e028fd","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"8ac4ff97-117c-4a5b-b554-b85987855e4f","name":"8ac4ff97-117c-4a5b-b554-b85987855e4f","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"1a9d9eb3-f7f8-4b5a-9dd0-7179e2e028fd","name":"1a9d9eb3-f7f8-4b5a-9dd0-7179e2e028fd","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
@@ -27,8 +27,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"New",
-    "path":"folders/Sprites/Collectables/Power-Ups/New.yy",
+    "name":"Head",
+    "path":"folders/Sprites/Collectables/Power-Ups/New/Head.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",
@@ -76,11 +76,11 @@
                 "0":{"$SpriteFrameKeyframe":"","Id":{"name":"267524e9-953e-48c7-bed8-a4d7eddbbe61","path":"sprites/spr_PowerTEN100Head/spr_PowerTEN100Head.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"dc008516-6bdd-4ebb-8977-b4112b21af07","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"1a9d9eb3-f7f8-4b5a-9dd0-7179e2e028fd","path":"sprites/spr_PowerTEN100Head/spr_PowerTEN100Head.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"a5f99f61-f34b-41b1-b774-45f8720fa79c","IsCreationKey":false,"Key":1.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
-            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
                 "0":{"$SpriteFrameKeyframe":"","Id":{"name":"8ac4ff97-117c-4a5b-b554-b85987855e4f","path":"sprites/spr_PowerTEN100Head/spr_PowerTEN100Head.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"0bc6d89e-48f3-44dd-8157-0395aee31c56","IsCreationKey":false,"Key":2.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+              },"Disabled":false,"id":"0bc6d89e-48f3-44dd-8157-0395aee31c56","IsCreationKey":false,"Key":1.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"1a9d9eb3-f7f8-4b5a-9dd0-7179e2e028fd","path":"sprites/spr_PowerTEN100Head/spr_PowerTEN100Head.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"a5f99f61-f34b-41b1-b774-45f8720fa79c","IsCreationKey":false,"Key":2.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,

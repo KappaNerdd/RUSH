@@ -1,3 +1,5 @@
+var _extraY = lengthdir_y(35, charAngle);
+
 if afterTimer > 0 {
 	afterTimer--;
 } else {
@@ -8,6 +10,8 @@ if afterTimer > 0 {
 			sprite_index = other.sprite_index;
 			image_index = other.image_index;
 			image_angle = other.image_angle;
+			image_xscale = other.image_xscale;
+			image_yscale = other.image_yscale;
 		}
 	}
 }
@@ -94,7 +98,7 @@ if waitTimer > 0 {
 	waitTimer--;
 } else {
 	x = charX + lengthdir_x(250, charAngle);
-	y = charY + lengthdir_y(70, charAngle);
+	y = charY + _extraY;
 }
 
 if leave && !instance_exists(obj_FadeIntroText) && !instance_exists(obj_NameMakerNew) {
@@ -106,4 +110,13 @@ if leave && !instance_exists(obj_FadeIntroText) && !instance_exists(obj_NameMake
 	obj_FallinChar.yspd += 0.02;
 	obj_FallinChar.extraAngle += 0.02;
 	obj_HeadParallaxBack.extraY += 0.08;
+}
+
+image_xscale = 1.5 + (_extraY / 35) / 2;
+image_yscale = 1.5 + (_extraY / 35) / 2;
+
+if _extraY > 0 {
+	depth = setDepth - 1;
+} else {
+	depth = setDepth + 1;
 }

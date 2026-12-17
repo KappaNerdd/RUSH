@@ -31,8 +31,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_BoostEmblemKappaRush",
-    "path":"sprites/spr_BoostEmblemKappaRush/spr_BoostEmblemKappaRush.yy",
+    "name":"spr_EmblemKappaRush",
+    "path":"sprites/spr_EmblemKappaRush/spr_EmblemKappaRush.yy",
   },
   "spriteMaskId":null,
   "visible":true,

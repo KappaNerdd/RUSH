@@ -1,7 +1,14 @@
-#region //Attack based on moves
-	attacking = (realJumping or stomping or backTrick or upTrick) && !glide && !afterGlide;
-	megaAttacking = boost or sliding;
+#region //Set Variables Based on Shit
+	attacking = (realJumping or stomping or backTrick or upTrick or sliding) && !glide && !afterGlide && !playerHurt;
+	megaAttacking = boost;
+	
 	canAfterImage = speedBreak or stomping;
+	canIdle = !glide && !spindash;
+	
+	canMoveLeft = !stomping && !playerHurt && !railGrind && !stomped && !ducking && !prepare && !slow_Down && !sliding;
+	canMoveRight = !stomping && !playerHurt && !railGrind && !stomped && !ducking && !prepare && !slow_Down && !sliding;
+	
+	canSwap = !stomping && !stomped && !playerHurt && !spindash;
 #endregion
 	
 #region //Basic Speed 1	
@@ -10,9 +17,6 @@
 
 if can_MoveFULL {
 	#region //Movement
-		canMoveLeft = !stomping && !playerHurt && !railGrind && !stomped && !ducking && !prepare && !slow_Down && !sliding;
-		canMoveRight = !stomping && !playerHurt && !railGrind && !stomped && !ducking && !prepare && !slow_Down && !sliding;
-	
 		//Left Movement
 		if left_Key {
 			scr_PlayerMoveLeft();				
@@ -31,7 +35,6 @@ if can_MoveFULL {
 	#region //Sprite & Animation Handler
 		if !instance_exists(obj_CutsceneParent) {
 			#region //Ground
-				canIdle = !glide && !spindash;
 				scr_GroundAnimationSpeed();
 			#endregion
 			

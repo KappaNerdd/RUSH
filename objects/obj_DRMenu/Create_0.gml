@@ -30,8 +30,8 @@ menuY = 100;
 
 soulSpr = global.DRPlayerID.soulSpr[SOUL.IDLE];
 
-soulX = scr_GetCharCamX();
-soulY = scr_GetCharCamY();
+soulX = scr_GetCamObjPosX();
+soulY = scr_GetCamObjPosY();
 
 tarSOULX = 0;
 tarSOULY = 0;

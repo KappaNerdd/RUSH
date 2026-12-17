@@ -1,5 +1,3 @@
-global.GameScore = 0;
-
 pointsX = 20;
 pointsY = 25;
 
@@ -21,4 +19,26 @@ rankScale = 1;
 
 tracker = obj_StageTrackerSpeed;
 
+hiding = true;
+hideTimer = 0;
+hideFrames = 0;
+scaling = 0;
+
+startX = 20;
+startY = 25;
+
 scr_FontCreate();
+
+if !global.MIND {
+	if global.Girly {
+		sprite_index = spr_HUDPointsNewL;
+	} else {
+		sprite_index = spr_HUDPointsNewK;
+	}
+} else {
+	if global.Girly {
+		sprite_index = spr_HUDPointsNewHeadL
+	} else {
+		sprite_index = spr_HUDPointsNewHeadK;
+	}
+}

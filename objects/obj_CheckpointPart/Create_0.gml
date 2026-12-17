@@ -1,18 +1,30 @@
-grav = 0.1;
-sprColor = c_white;
-image_alpha = 1;
-vspeed = random_range(-1, -5);
-
-image_xscale = 1;
-image_yscale = 1;
-
 randomize();
 
-hspeed = random_range(-3, 3);
+xspd = random_range(-10, 10);
+yspd = random_range(-5, -15);
 
-image_speed = random_range(-1, 1);
+horiFloatAmplitude = 1;
+horiFloatSpeed = 1;
+horiFloatingOffset = 0;
+
+grav = random_range(0.05, 0.25);
+scale = random_range(0.5, 1);
+change = irandom_range(-grav * 2, grav * 2);
+
+dieTimer = 90;
+
+depth = irandom_range(0, -25);
+
+image_xscale = scale;
+image_yscale = scale;
+
+image_speed = random_range(-3, 3);
 image_index = random_range(0, 5);
 
-var _colRandom = round(random(array_length(global.ColorBase) - 1));
+var _colRandom = irandom(array_length(global.ColorBase) - 1);
 
-sprColor = global.ColorBase[_colRandom][0];
+image_blend = global.ColorBase[_colRandom][0];
+
+if global.MIND {
+	sprite_index = spr_ConfettiHead;
+}

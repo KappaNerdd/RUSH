@@ -2,27 +2,29 @@ getCharacterControls();
 
 display_set_gui_size(768, 432);
 
-confirm_key = jump_Key;
-skip_key = action_Key;
-wrist_key = action1_Key_Held;
+#region //Extras
+	confirm_key = jump_Key;
+	skip_key = action_Key;
+	wrist_key = action1_Key_Held;
 
-var _camX = camera_get_view_x(view_camera[0]);
-var _camY = camera_get_view_y(view_camera[0]);
+	var _camX = camera_get_view_x(view_camera[0]);
+	var _camY = camera_get_view_y(view_camera[0]);
 
-if setGUI {
-	_camX = 0;
-	_camY = 0;
-} else {
-	depth = -10000;
-}
+	if setGUI {
+		_camX = 0;
+		_camY = 0;
+	} else {
+		depth = -10000;
+	}
 
-txtb_spr_w = sprite_get_width(txtb_spr[page]);
-txtb_spr_h = sprite_get_height(txtb_spr[page]);
-txtb_XFull = textbox_width / txtb_spr_w + 0.15;
+	txtb_spr_w = sprite_get_width(txtb_spr[page]);
+	txtb_spr_h = sprite_get_height(txtb_spr[page]);
+	txtb_XFull = textbox_width / txtb_spr_w + 0.15;
 
-var _finalVol = global.TEXT_VOL * global.MASTER_VOL;
+	var _finalVol = global.TEXT_VOL * global.MASTER_VOL;
 
-scr_Defaults_for_Text();
+	scr_Defaults_for_Text();
+#endregion
 
 #region //Setup
 	if !setup && !setupComplete {
@@ -40,11 +42,11 @@ scr_Defaults_for_Text();
 		draw_set_halign(fa_left);
 	
 		//Loop through pages
-		for (var p = 0; p < page_number; p++) {
+		for(var p = 0; p < page_number; p++) {
 			//Find how many characters are on each page and store the number in text length array.
 			text_length[p] = string_length(text[p]);
 		
-			//Get x position for textbox
+			//Set X position for textbox
 			text_x_offset[p] = 17;
 			
 			#region //Check Special Chars
@@ -85,7 +87,7 @@ scr_Defaults_for_Text();
 					        var _tag = string_char_at(text[p], c + 2);
 							var _gradCheck = string_char_at(text[p], c + 3);
 
-					        switch (_tag) {
+					        switch(_tag) {
 								#region //Change Speaker Sprite
 									case "0":
 										_cSprite = _speaker[0];
@@ -348,8 +350,7 @@ scr_Defaults_for_Text();
 					    _vIndex++;
 
 						text_length[p] = _vIndex;
-					#endregion
-			
+					#endregion			
 				}
 			#endregion
 			
@@ -357,18 +358,18 @@ scr_Defaults_for_Text();
 				var _cLine = 0;
 				var _lineX = 0;
 
-				for (var c = 0; c < text_length[p]; c++) {
+				for(var c = 0; c < text_length[p]; c++) {
 				    var _char_pos = c + 1;
 
 				    if line_break_num[p] > 0 {
-				        for (var lb = 0; lb < line_break_num[p]; lb++) {
+				        for(var lb = 0; lb < line_break_num[p]; lb++) {
 				            if c >= line_break_pos[lb, p] {
 				                _cLine = lb + 1;
 				            }
 				        }
 				    }
 
-				    if c == 0 or (_cLine > 0 && c == line_break_pos[_cLine - 1, p]) {
+				    if c == 0 or _cLine > 0 && c == line_break_pos[_cLine - 1, p] {
 				        _lineX = 0;
 				    }
 
@@ -616,8 +617,6 @@ scr_Defaults_for_Text();
 				
 				if i >= 0 && i < text_length[page] {
 					if i < array_length(speakerSpriteAt) {
-						//show_debug_message("Sprite at i: " + string(speakerSpriteAt[i, page]));
-						
 						if sprite_index != speakerSpriteAt[i, page] {
 							sprite_index = speakerSpriteAt[i, page];
 							increaseY = true;
@@ -653,8 +652,6 @@ scr_Defaults_for_Text();
 				
 				if i >= 0 && i < text_length[page] {
 					if i < array_length(speakerSpriteAt) {
-						//show_debug_message("Sprite at i: " + string(speakerSpriteAt[i, page]));
-						
 						if _speakerChar != speakerSpriteAt[i, page] {
 							_speakerChar = speakerSpriteAt[i, page];
 							increaseY = true;
@@ -898,7 +895,7 @@ scr_Defaults_for_Text();
 	}
 	
 	if draw_char == text_length[page] && !setupComplete {
-		scr_GetCharRushBoostIcon();
+		_charCheck3 = scr_GetCharEmblemRush();
 		var _sprIndex = sprite_get_number(_charCheck3);
 		
 		if iconIndex < _sprIndex {

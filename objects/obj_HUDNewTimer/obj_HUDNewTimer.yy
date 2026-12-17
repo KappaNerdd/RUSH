@@ -10,8 +10,8 @@
   "name":"obj_HUDNewTimer",
   "overriddenProperties":[],
   "parent":{
-    "name":"Stages",
-    "path":"folders/Objects/HUD/Stages.yy",
+    "name":"Trackers",
+    "path":"folders/Objects/HUD/Stages/Trackers.yy",
   },
   "parentObjectId":null,
   "persistent":false,

@@ -26,7 +26,7 @@
   "origin":0,
   "parent":{
     "name":"Old",
-    "path":"folders/Sprites/Level Cards/Characters/Old.yy",
+    "path":"folders/Sprites/Level Cards/Old.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

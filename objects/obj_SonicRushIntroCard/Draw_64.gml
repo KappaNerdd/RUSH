@@ -55,8 +55,8 @@ if !global.MIND && global.PlayerChar != 0 {
 }
 
 var _level = global.speedStageData[global.S_StageSelected][global.SpeedSelected];
-var _timeSeconds = _level.seconds;
-var _timeMinutes = _level.minutes;
+var _timeSeconds = 0;
+var _timeMinutes = 0;
 var _extra0Minutes = "0";
 var _extra0Seconds = "0";
 

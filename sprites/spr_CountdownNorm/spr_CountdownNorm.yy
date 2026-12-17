@@ -72,8 +72,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Normal",
-    "path":"folders/Sprites/Level Cards/Normal.yy",
+    "name":"Old",
+    "path":"folders/Sprites/Level Cards/Old.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

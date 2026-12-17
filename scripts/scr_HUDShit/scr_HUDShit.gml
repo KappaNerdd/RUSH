@@ -35,10 +35,3 @@ function scr_CreateSpeedHUD(_timer = true, _resetTime = true, _countUp = false, 
 	//instance_create_depth(-10000, 0, -9, obj_InputRecorder);
 	//instance_create_depth(-10000, 0, -9, obj_LevelCoords);
 }
-
-function scr_CreateEnemyCounter(_enemies = 1) {
-	with(instance_create_depth(-100, 0, -10, obj_EnemyCounter)) {
-		enemyCount = _enemies;
-		baseCount = _enemies;
-	}
-}

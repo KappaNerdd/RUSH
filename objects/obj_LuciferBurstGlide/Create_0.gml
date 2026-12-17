@@ -2,7 +2,7 @@ charID = noone;
 follow = false;
 angleCheck = false;
 
-if global.MIND or global.PlayerChar == 0 {
+if global.MIND {
 	sprite_index = spr_LuciferBurstGlideHeadVFX;
 }
 

@@ -1,15 +1,5 @@
 display_set_gui_size(768, 432);
 
-#region //Checks
-	var _mindCheck = global.speedStageData[global.S_StageSelected][global.SpeedSelected].mind;
-
-	if speedStage {
-		global.MIND = _mindCheck;
-	} else {
-		global.MIND = false;
-	}
-#endregion
-
 #region //Background
 	var _srBG = spr_TextboxSonicRushWhite;
 	var _srCol = c_white;
@@ -66,8 +56,7 @@ display_set_gui_size(768, 432);
 	draw_sprite_ext(spr_MainMenuBall, 3 * extraScale, menuX + 650, -menuY + 332, 2 + extraScale / 1.5, 2 + extraScale / 1.5, 0, srSpikesCol, 0.75);
 	draw_sprite_ext(spr_MainMenuBall, 4, menuX + 650, -menuY + 332, 2 + extraScale / 4, 2 + extraScale / 4, 0, c_white, 1);
 	
-	draw_sprite_ext(spr_SonicRushBG, changeCharFrames, 0, 0, 12, 12, 0, c_black, changeCharAlpha * 3);
-	draw_sprite_ext(spr_SonicRushBG, changeCharFrames, 0, 0, 12, 12, 0, global.fullRGB, changeCharAlpha);
+	draw_sprite_ext(spr_SonicRushBG, changeCharFrames, 0, 0, 12, 12, 0, merge_color(global.fullRGB, c_black, 0.5), changeCharAlpha);
 #endregion
 
 #region //Character Renders
@@ -96,19 +85,33 @@ display_set_gui_size(768, 432);
 		var _ballCol = global.fullRGB2;
 		var _ballLineCol = global.fullRGB;
 		var _ballScale = 1.25 + (extraScale * 0.1);
+		var _blackX = 0;
+		var _blackY = -5;
 		
-		//draw_sprite_ext(spr_CharSelectRushBall2, 0, menuBallX, menuBallY + 3, _ballScale, _ballScale, menuBallAngle, c_black, 1);
-		//draw_sprite_ext(spr_CharSelectRushBall2, 1, menuBallX, menuBallY + 3, _ballScale, _ballScale, menuBallAngle, c_black, 1);
+		if speedStaging or actionStage {
+			_blackX = 0;
+			_blackY = 5;
+		}
+		
+		if speedLevel {
+			_blackX = 5;
+			_blackY = 0;
+		}
+		
+		draw_sprite_ext(spr_CharSelectRushBall2, 0, menuBallX + _blackX, menuBallY + _blackY, _ballScale, _ballScale, menuBallAngle, c_black, 1);
+		draw_sprite_ext(spr_CharSelectRushBall2, 1, menuBallX + _blackX, menuBallY + _blackY, _ballScale, _ballScale, menuBallAngle, c_black, 1);
 		
 		draw_sprite_ext(spr_CharSelectRushBall2, 0, menuBallX, menuBallY, _ballScale, _ballScale, menuBallAngle, _ballCol, 1);
 		draw_sprite_ext(spr_CharSelectRushBall2, 1, menuBallX, menuBallY, _ballScale, _ballScale, menuBallAngle, _ballLineCol, 1);
 		
-		if speedStage or actionStage {
+		if (speedStaging or actionStage) && !speedLevel && !actionLevel {
+			draw_sprite_ext(mode[modeChoice].icon, 0, modeX, modeY + 5, modeScale + (extraScale / 4), modeScale + (extraScale / 4), 0, c_black, 1);
 			draw_sprite_ext(mode[modeChoice].icon, 0, modeX, modeY, modeScale + (extraScale / 4), modeScale + (extraScale / 4), 0, c_white, 1);
 		}
 		
 		if speedLevel {
-			draw_sprite_ext(global.speedStageData[global.S_StageSelected][0][0], 0, mode2X, mode2Y, modeScale + (extraScale / 4), modeScale + (extraScale / 4), 0, c_white, 1);
+			draw_sprite_ext(scr_SStageCheck()[0].stageIcon, 0, mode2X - 5, mode2Y - 5, modeScale + (extraScale / 4), modeScale + (extraScale / 4), 0, c_black, 1);
+			draw_sprite_ext(scr_SStageCheck()[0].stageIcon, 0, mode2X, mode2Y, modeScale + (extraScale / 4), modeScale + (extraScale / 4), 0, c_white, 1);
 		}
 	#endregion
 	
@@ -120,18 +123,18 @@ display_set_gui_size(768, 432);
 		var _nameX = nameX;
 		var _nameY = nameY + (extraScale * 5);
 		
-		if speedStage {
+		if speedStaging {
 			if !speedLevel {
-				_check = global.speedStageData[global.S_StageSelected][0];
-				_locking = _check[2];
-				_nameThing = _check[1];
+				_check = scr_SStageCheck()[0];
+				_locking = _check.locked;
+				_nameThing = _check.stageName;
 				_scale = 0.5;
 				_nameY = nameY - (extraScale * 5);
 			} else {
 				_check = global.speedStageData[global.S_StageSelected][global.SpeedSelected];
 				_locking = _check.locked;
 				_nameThing = _check.level_Sprite;
-				_nameX = nameX + (extraScale * 3);
+				_nameX = nameX + (extraScale * 5);
 				_nameY = nameY;
 			}
 		} else if actionStage {
@@ -139,13 +142,13 @@ display_set_gui_size(768, 432);
 		}
 		
 		if !_locking {
-			//draw_sprite_ext(_nameThing, mindFrames, _nameX, _nameY + 3, _scale, _scale, 0, c_black, nameAlpha);
+			draw_sprite_ext(_nameThing, mindFrames, _nameX + _blackX, _nameY + _blackY, _scale, _scale, 0, c_black, nameAlpha);
 			draw_sprite_ext(_nameThing, mindFrames, _nameX, _nameY, _scale, _scale, 0, c_white, nameAlpha);
 		}
 	#endregion
 	
 	#region //Modes
-		if !speedStage && !actionStage {
+		if !speedStaging && !actionStage {
 			for(var i = 0; i < array_length(mode); i++) {
 				var _check = mode[i];
 				var _rotX = lengthdir_x(111 + (extraScale / 0.1), menuBallAngle + ((360 / array_length(mode)) * i) - 90);
@@ -163,7 +166,7 @@ display_set_gui_size(768, 432);
 					}
 				}
 			
-				//draw_sprite_ext(_check.icon, 0, menuBallX + _rotX, 3 + menuBallY + _rotY, 1, 1, 0, c_black, 1);
+				draw_sprite_ext(_check.icon, 0, menuBallX + _rotX, menuBallY + _rotY - 5, 1, 1, 0, c_black, 1);
 				draw_sprite_ext(_check.icon, 0, menuBallX + _rotX, menuBallY + _rotY, 1, 1, 0, _modeCol, 1);
 			
 				if _check.locked {
@@ -171,10 +174,11 @@ display_set_gui_size(768, 432);
 				}
 			}
 		} else
-	#endregion //Speed Stage
+	#endregion
 	
+	//Speed Stage
 	#region //Stage Choices
-		if speedStage {
+		if speedStaging {
 			#region //Stages
 				if !speedLevel {
 					for(var i = 0; i < array_length(global.speedStageData); i++) {
@@ -184,9 +188,9 @@ display_set_gui_size(768, 432);
 						var _modeCol = c_grey;
 						var _lockFrames = 0;
 			
-						if i == global.S_StageSelected && !_checkAlt[2] {
+						if i == global.S_StageSelected && !_checkAlt.locked {
 							_modeCol = c_white;
-						} else if _checkAlt[2] {
+						} else if _checkAlt.locked {
 							_modeCol = c_dkgrey;
 				
 							if lock && global.S_StageSelected == i {
@@ -194,9 +198,10 @@ display_set_gui_size(768, 432);
 							}
 						}
 						
-						draw_sprite_ext(_checkAlt[0], 0, menuBallX + _rotX, 241 + menuBallY + _rotY, 1, 1, 0, _modeCol, 1);
+						draw_sprite_ext(_checkAlt.stageIcon, 0, menuBallX + _rotX, 241 + menuBallY + _rotY + 5, 1, 1, 0, c_black, 1);
+						draw_sprite_ext(_checkAlt.stageIcon, 0, menuBallX + _rotX, 241 + menuBallY + _rotY, 1, 1, 0, _modeCol, 1);
 			
-						if _checkAlt[2] {
+						if _checkAlt.locked {
 							draw_sprite_ext(spr_FreeplayLock, _lockFrames, menuBallX + _rotX, 241 + menuBallY + _rotY, 1, 1, 0, c_white, 1);
 						}
 					}
@@ -222,6 +227,7 @@ display_set_gui_size(768, 432);
 							}
 						}
 						
+						draw_sprite_ext(_checkAlt.level_Icon, 0, menuBallX + _rotX - 5, menuBallY + _rotY, 1, 1, 0, c_black, 1);
 						draw_sprite_ext(_checkAlt.level_Icon, 0, menuBallX + _rotX, menuBallY + _rotY, 1, 1, 0, _modeCol, 1);
 			
 						if _checkAlt.locked {
@@ -229,7 +235,8 @@ display_set_gui_size(768, 432);
 						}
 					}
 					
-					draw_sprite_ext(global.speedStageData[global.S_StageSelected][0][1], mindFrames, otherNameX + (extraScale * 3), otherNameY, 0.5, 0.5, 0, c_white, 1);
+					draw_sprite_ext(scr_SStageCheck()[0].stageName, mindFrames, otherNameX + (extraScale * 3) - 5, otherNameY, 0.5, 0.5, 0, c_black, 1);
+					draw_sprite_ext(scr_SStageCheck()[0].stageName, mindFrames, otherNameX + (extraScale * 3), otherNameY, 0.5, 0.5, 0, c_white, 1);
 				}
 			#endregion
 		}
@@ -260,6 +267,9 @@ display_set_gui_size(768, 432);
 			}
 				
 			if descScaleX <= -0.35 {
+				draw_sprite_ext(spr_TextboxRushMenu, image_index, _levelX - 30, _levelY - 200 + 5, descScaleX, 1, 0, c_black, 1);
+				draw_sprite_ext(spr_TextboxRushMenu, image_index, _levelX - 30, _levelY - 130 + 5, -3 * (abs(descScaleX) / 7), 1, 0, c_black, 1);
+				
 				draw_sprite_ext(spr_TextboxRushMenu, image_index, _levelX - 30, _levelY - 200, descScaleX, 1, 0, _boxCol, 1);
 				draw_sprite_ext(spr_TextboxRushMenu, image_index, _levelX - 30, _levelY - 130, -3 * (abs(descScaleX) / 7), 1, 0, _boxCol, 1);
 				
@@ -322,11 +332,17 @@ display_set_gui_size(768, 432);
 		#endregion
 		
 		if levelScaleX > 0.05 {
+			draw_sprite_ext(spr_TextboxSonicRush, image_index, _levelX - 5, _levelY, levelScaleX, levelScaleY, 0, c_black, 1);
 			draw_sprite_ext(spr_TextboxSonicRush, image_index, _levelX, _levelY, levelScaleX, levelScaleY, 0, _boxCol, 1);
 		}
 			
 		if levelScaleX > 8.9 {
 			#region //Speed
+				levTime = scr_Approach(levTime, ceil(_checkSpeed.gameTime), 5);
+				levScore = scr_Approach(levScore, ceil(_checkSpeed.gameScore), 5);
+				levRing = scr_Approach(levRing, ceil(_checkSpeed.rings), 5);
+				levEnemy = scr_Approach(levEnemy, ceil(_checkSpeed.enemies), 5);
+			
 				draw_sprite_ext(ranks[_checkSpeed.rank][_checkSpeed.mind], _frameShit, _levelX - 85, _levelY - 165, 1.25, 1.25, 0, c_white, 1);
 				draw_sprite_ext(_checkSpeed.partner_Sprite, _checkSpeed.partner_Costume, _levelX + 85, _levelY - 165, 1.25, 1.25, 0, c_white, 1);
 				draw_sprite_ext(_checkSpeed.player_Sprite, _checkSpeed.player_Costume, _levelX, _levelY - 165, 1.25, 1.25, 0, c_white, 1);
@@ -335,14 +351,14 @@ display_set_gui_size(768, 432);
 				draw_set_font(global.Freeplay);
 					for(var l = 0; l < 4; l++) {
 						var _levelCheck = scr_SLevelCheck();
-						var _gapY = 80;
+						var _gapY = 81;
 						var _newY = -120 + _levelY + (_gapY * l);
 						var _scaleShit = 1;
 						var _textWidth = 0;
 						var _reqSpr = spr_HUDClockNew;
 						var _reqSpr2 = spr_HUDClockNew;
 						var _reqCol = global.fullRGB;
-						var _reqCol2 = global.fullRGB2;
+						var _reqCol2 = merge_color(global.fullRGB2, c_black, 0.5);
 						var _reqScale = 1;
 						var _reqExtraX = 0;
 						var _fullText = " ";
@@ -356,9 +372,9 @@ display_set_gui_size(768, 432);
 						
 						//Time
 						if l == 0 {
-							var _min = scr_ConvertMinutes(_levelCheck.gameTime);
-							var _sec = scr_ConvertSeconds(_levelCheck.gameTime);
-							var _milliSec = scr_ConvertMilliseconds(_levelCheck.gameTime);
+							var _min = scr_ConvertMinutes(levTime);
+							var _sec = scr_ConvertSeconds(levTime);
+							var _milliSec = scr_ConvertMilliseconds(levTime);
 							
 							_fullText = scr_ConvertTime(_min, _sec, _milliSec);
 							_textWidth = string_width(_fullText);
@@ -373,14 +389,14 @@ display_set_gui_size(768, 432);
 						
 						//Score
 						if l == 1 {
-							var _gScore = _levelCheck.gameScore;
+							var _gScore = levScore;
 							
 							_rankCheck = _levelCheck.rankScore;
 							_charCheck = _levelCheck.player_SpriteScore;
 							_costCheck = _levelCheck.player_CostumeScore;
 							_partCheck = _levelCheck.partner_SpriteScore;
 							_pCostCheck = _levelCheck.partner_CostumeScore;
-							_fullText = scr_ConvertVars(_gScore)
+							_fullText = scr_ConvertVars(_gScore);
 							_textWidth = string_width(_fullText);
 							_reqScale = 1;
 							_reqExtraX = -65;
@@ -424,7 +440,7 @@ display_set_gui_size(768, 432);
 						
 						//Trinkets
 						if l == 2 {
-							var _tRings = _levelCheck.rings;
+							var _tRings = levRing;
 							
 							_rankCheck = _levelCheck.rings_Rank;
 							_charCheck = _levelCheck.player_SpriteRings;
@@ -437,21 +453,21 @@ display_set_gui_size(768, 432);
 							_reqExtraX = -18;
 							
 							if global.MIND {
-								_reqSpr = spr_HeadCollectable;
+								_reqSpr = spr_EmblemKappa4thHead;
 							} else {
 								if _checkSpeed.player_Char == -1 {
-									_reqSpr = spr_BoostEmblemKappaRush;
+									_reqSpr = spr_EmblemKappaRush;
 								} else {
 									_reqSpr = global.PlayerSelection[_checkSpeed.player_Char].hud.boost.rushEmblem;
 								}
 							}
 							
 							if global.MIND {
-								_reqSpr2 = spr_HeadCollectable;
+								_reqSpr2 = spr_EmblemLucifer4thHead;
 							} else {
 								if _checkSpeed.partner_Char == -1 {
 									if _checkSpeed.player_Char == -1 {
-										_reqSpr2 = spr_BoostEmblemLuciferRush;
+										_reqSpr2 = spr_EmblemLuciferRush;
 									} else {
 										_reqSpr2 = global.PlayerSelection[_checkSpeed.player_Char].hud.boost.rushEmblem;
 									}
@@ -463,7 +479,7 @@ display_set_gui_size(768, 432);
 						
 						//Enemies
 						if l == 3 {
-							var _eggman = _levelCheck.enemies;
+							var _eggman = levEnemy;
 							
 							_rankCheck = _levelCheck.enemy_Rank;
 							_charCheck = _levelCheck.player_SpriteEnemy;
@@ -500,6 +516,11 @@ display_set_gui_size(768, 432);
 				draw_set_font(global.font_main);
 				draw_set_halign(fa_left);
 			#endregion
+		} else {
+			levTime = 0;
+			levScore = 0;
+			levRing = 0;
+			levEnemy = 0;
 		}
 	#endregion
 #endregion
@@ -521,7 +542,7 @@ display_set_gui_size(768, 432);
 	if global.MIND {
 		_srBottom = spr_CharSelectBottomHead;
 	}
-
+	
 	draw_sprite_ext(_srBottom, 0, 0, -70 + srSpikesX - extraBottomY, 1.47977, -1, 0, srSpikesCol, 1);
 	draw_sprite_ext(_srBottom, 0, 0, 502 - srSpikesX + extraBottomY, 1.47977, 1, 0, srSpikesCol2, 1);
 	

@@ -11,9 +11,9 @@ if !skip && pause_Key && !instance_exists(obj_NameMakerNew) {
 		instance_destroy(obj_FadeIntroText);
 	}
 	
-	if !instance_exists(obj_FallinChar) {
-		instance_create_depth(x, y, depth, obj_NameMakerNew);
-			
+	instance_create_depth(x, y, depth, obj_NameMakerNew);
+	
+	if !instance_exists(obj_FallinChar) {	
 		with(instance_create_depth(384, -64, depth, obj_FallinChar)) {
 			xspd = 3;
 			obj_SFXManager.breakSonic = true;
@@ -24,7 +24,7 @@ if !skip && pause_Key && !instance_exists(obj_NameMakerNew) {
 		with(instance_create_depth(384, -64, depth, obj_FallinChar)) {
 			xspd = -3;
 			charAngle = 180;
-			sprite_index = spr_LuciferCDTwirlHead;
+			sprite_index = spr_LuciferCDTwirlIntro;
 			image_speed = -1;
 			image_index = 1;
 			obj_SFXManager.breakBlaze = true;

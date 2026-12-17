@@ -525,7 +525,14 @@ if !finished {
 	
 	if ballScale <= 0.01 {
 		global.PlayerID = global.PlayerSelection[global.PlayerChar].players.speedStage.main;
-		//global.PartnerID = global.PlayerSelection[global.PartnerChar].players.speedStage.main;
+		global.SetPlayerID = global.PlayerSelection[global.PlayerChar].players.speedStage.main;
+		
+		global.PartnerID = global.PlayerSelection[global.PartnerChar].players.speedStage.main;
+		global.SetPartnerID = global.PlayerSelection[global.PartnerChar].players.speedStage.main;
+		
+		global.SetExtraChar = global.ExtraChar;
+		global.SetExtraPart = global.ExtraPart;
+		
 		room_goto(rm_FreeplayNewer);
 	}
 }

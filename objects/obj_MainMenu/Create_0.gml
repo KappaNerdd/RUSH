@@ -81,7 +81,7 @@ story = [
 
 extra = [
 	["title_Achievements", spr_GameplayRender, false],
-	["title_Boombox", spr_GameplayRender, true],
+	["title_Radio", spr_GameplayRender, true],
 	["title_Gallery", spr_GameplayRender, false],
 	["title_Bios", spr_GameplayRender, true],
 	["title_Enemy", spr_GameplayRender, true],
@@ -139,6 +139,7 @@ goCredits = false;
 goBio = false;
 goEnemy = false;
 goGallery = false;
+goRadio = false;
 
 newGameWarning = false;
 goNewGame = false;

@@ -10,8 +10,8 @@
   "name":"obj_TrickCombo",
   "overriddenProperties":[],
   "parent":{
-    "name":"Trick UI",
-    "path":"folders/Objects/HUD/General/Trick UI.yy",
+    "name":"Tricking",
+    "path":"folders/Objects/HUD/Stages/Tricking.yy",
   },
   "parentObjectId":null,
   "persistent":false,
@@ -31,7 +31,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_EmblemKappa1st",
+    "path":"sprites/spr_EmblemKappa1st/spr_EmblemKappa1st.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }

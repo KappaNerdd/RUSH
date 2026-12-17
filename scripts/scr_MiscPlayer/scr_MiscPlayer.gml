@@ -2,12 +2,6 @@ function scr_RingsPlayer(_amount = 1, _enemComb = true) {
 	global.Rings += _amount;
 	obj_SFXManager.funkinFav = true;
 	
-	if instance_exists(obj_Timer) {
-		obj_Timer.trinket = true;
-		obj_Timer.trinketFrames = 0;
-		obj_Timer.trinketScale = 1.5;
-	}
-	
 	if _enemComb {
 		scr_EnemyCombo(0, 15, 1);
 	}			
@@ -26,6 +20,7 @@ function scr_TrickCombo(_check = "") {
 						case "complete":
 							charTrick++;
 							completed = true;
+							scr_PlaySound(snd_StarComboTrick);
 						break;
 				
 						case "die":
@@ -45,6 +40,20 @@ function scr_BoostShake() {
 				boostShake = true;
 				boostShakeTimer = boostShakeFrames;
 			}
+		}
+	}
+}
+	
+function scr_TrackPlayerEN(_dawg = global.PlayerID) {
+	with(obj_NewTENSIONHUD) {
+		trackChar = _dawg;
+	}
+}
+
+function scr_SetTrickChar(_blud) {
+	if instance_exists(obj_TrickCombo) {
+		with(obj_TrickCombo) {
+			trickChar = _blud;
 		}
 	}
 }

@@ -1,171 +1,176 @@
 //New Shit
-var _charTrick = trickChar.rushTrickCombo;
+if trickChar != noone && instance_exists(trickChar) {
+	var _charTrick = trickChar.rushTrickCombo;
 
-if !completed && !died {
-	charTrick = _charTrick;
-}
-
-#region //Completing Trick Combo
-	if completed {
-		textWhite = true;
-		
-		if completeSpinTimer > 0 {
-			completeSpinTimer--;
-			numberScale = scr_Approach(numberScale, 2, 0.25);
-		} else {
-			if changeAngle < 20 {
-				changeAngle++;
-			}
-			
-			if charTrick < iconLimit {
-				if startIY[charTrick - 1] >= iconThreshY {
-					if completeTimer > 0 {
-						completeTimer--;
-					} else {
-						numberScale = scr_Approach(numberScale, 0, 0.25);
-						
-						if numberScale <= 0 {
-							instance_destroy();
-						}
-					}
-				}
-			} else {
-				if startIY[iconLimit - 1] >= iconThreshY {
-					if completeTimer > 0 {
-						completeTimer--;
-					} else {
-						numberScale = scr_Approach(numberScale, 0, 0.25);
-						
-						if numberScale <= 0 {
-							instance_destroy();
-						}
-					}
-				}
-			}
-		}
-	} else
-#endregion
-
-#region //Killin' the Trick Combo
-	{
-		if died {
-			if !global.DisableHUD {
-				if !global.SimplifyVFX {
-					if dyingTimer > 0 {
-						dyingTimer--;
-					} else {
-						dyingTimer = 1;
-						visible = !visible;
-					}
-				}
-			}
-	
-			if diedTimer > 0 {
-				diedTimer--;
-			} else {
-				instance_destroy();
-			}
-	
-			addedY += 0.75;
-			textY += addedY;
-		} else {
-			visible = !global.DisableHUD;
-		}
+	if !completed && !died {
+		charTrick = _charTrick;
 	}
-#endregion
 
-#region //Actual Icon Positions
-	for(var i = 0; i < iconLimit; i++) {
-		var _posX = textX + lengthdir_x(50, iconAngle[i] - ((360 / iconLimit) * i) + 90);
-		var _posY = textY + lengthdir_y(50, iconAngle[i] - ((360 / iconLimit) * i) + 90);
-	
-		if completeSpinTimer > 0 {
-			#region //Move Icons into Position
-				if charTrick >= i + 1 {
-					startIX[i] = scr_Approach(startIX[i], _posX, 40);
-					startIY[i] = scr_Approach(startIY[i], _posY, 4);
+	#region //Completing Trick Combo
+		if completed {
+			textWhite = true;
+		
+			if completeSpinTimer > 0 {
+				completeSpinTimer--;
+				numberScale = scr_Approach(numberScale, 2, 0.25);
+			} else {
+				if changeAngle < 20 {
+					changeAngle++;
 				}
-			#endregion
-		} else {
-			#region //Angle Changing
-				if iconAngle[i] < 420 + ((360 / iconLimit) * i) {
-					iconAngle[i] += changeAngle;
-					
-					if charTrick >= i + 1 {
-						startIX[i] = scr_Approach(startIX[i], _posX, 40);
-						startIY[i] = scr_Approach(startIY[i], _posY, 40);
-					}
-				} else {
-					if charTrick >= i + 1 {
-						startIX[i] = scr_Approach(startIX[i], iconThreshX, 11);
-						startIY[i] = scr_Approach(startIY[i], iconThreshY, 10.05);
-					}
-				
-					if startIY[i] >= iconThreshY && !iconBoost[i] {
-						if giveScore {
-							scr_GivePoints(300 * (i + 1));
-						}
-					
-						iconBoost[i] = true;
-						scr_EnergyPlayer(10, trickChar);
+			
+				if charTrick < iconLimit {
+					if startIY[charTrick - 1] >= iconThreshY {
+						if completeTimer > 0 {
+							completeTimer--;
+						} else {
+							numberScale = scr_Approach(numberScale, 0, 0.25);
 						
-						with(instance_create_depth(x, y, depth, obj_TrickSparkles)) {
-							with(obj_NewTENSIONHUD) {
-								other.baseX = iconX + random_range(-5, 5);
-								other.baseY = iconY + random_range(-5, 5);
+							if numberScale <= 0 {
+								instance_destroy();
 							}
 						}
-						
-						if !trickChar.rushMode {
-							obj_SFXManager.funkinFav = true;
+					}
+				} else {
+					if startIY[iconLimit - 1] >= iconThreshY {
+						if completeTimer > 0 {
+							completeTimer--;
 						} else {
-							obj_SFXManager.rushModeTrick = true;
+							numberScale = scr_Approach(numberScale, 0, 0.25);
+						
+							if numberScale <= 0 {
+								instance_destroy();
+							}
 						}
 					}
 				}
-			#endregion
-		}
-	
-		if charTrick >= iconLimit {
-			#region //Icon Animations
-				if iconFrames[i] < 4 {
-					iconFrames[i] += iconAnim[i];
-				} else {
-					iconFrames[i] = 0;
+			}
+		} else
+	#endregion
+
+	#region //Killin' the Trick Combo
+		{
+			if died {
+				if !global.DisableHUD {
+					if !global.SimplifyVFX {
+						if dyingTimer > 0 {
+							dyingTimer--;
+						} else {
+							dyingTimer = 1;
+							visible = !visible;
+						}
+					}
 				}
-			#endregion
-		}
 	
-		if died {
-			startIY[i] += random_range(0.5, 5);
+				if diedTimer > 0 {
+					diedTimer--;
+				} else {
+					instance_destroy();
+				}
+	
+				addedY += 0.75;
+				textY += addedY;
+			} else {
+				visible = !global.DisableHUD;
+			}
 		}
-	}
-#endregion
+	#endregion
 
-#region //Icon Flash
-	if !global.SimplifyVFX && !completed && !died && charTrick >= iconLimit {
-		if iconWhiteTimer > 0 {
-			iconWhiteTimer--;
+	#region //Actual Icon Positions
+		for(var i = 0; i < iconLimit; i++) {
+			var _posX = textX + lengthdir_x(50, iconAngle[i] - ((360 / iconLimit) * i) + 90);
+			var _posY = textY + lengthdir_y(50, iconAngle[i] - ((360 / iconLimit) * i) + 90);
+	
+			if completeSpinTimer > 0 {
+				#region //Move Icons into Position
+					if charTrick >= i + 1 {
+						startIX[i] = scr_Approach(startIX[i], _posX, 40);
+						startIY[i] = scr_Approach(startIY[i], _posY, 4);
+					}
+				#endregion
+			} else {
+				if starComboTimer > 0 {
+					starComboTimer--;
+				} else {
+					if !starCombo {
+						starCombo = true;
+						scr_PlaySound(snd_StarComboFin);
+					}
+				}
+				
+				#region //Angle Changing
+					if iconAngle[i] < 420 + ((360 / iconLimit) * i) {
+						iconAngle[i] += changeAngle;
+					
+						if charTrick >= i + 1 {
+							startIX[i] = scr_Approach(startIX[i], _posX, 40);
+							startIY[i] = scr_Approach(startIY[i], _posY, 40);
+						}
+					} else {
+						if charTrick >= i + 1 {
+							startIX[i] = scr_Approach(startIX[i], iconThreshX, 22);
+							startIY[i] = scr_Approach(startIY[i], iconThreshY, 20.1);
+						}
+				
+						if startIY[i] >= iconThreshY && !iconBoost[i] {
+							if giveScore {
+								scr_GivePoints(300 * (i + 1));
+							}
+					
+							iconBoost[i] = true;
+							scr_EnergyPlayer(10, trickChar, false);
+						
+							with(instance_create_depth(x, y, depth, obj_TrickSparkles)) {
+								with(obj_NewTENSIONHUD) {
+									other.baseX = iconX + random_range(-5, 5);
+									other.baseY = iconY + random_range(-5, 5);
+								}
+							}
+						}
+					}
+				#endregion
+			}
+	
+			if charTrick >= iconLimit {
+				#region //Icon Animations
+					if iconFrames[i] < 4 {
+						iconFrames[i] += iconAnim[i];
+					} else {
+						iconFrames[i] = 0;
+					}
+				#endregion
+			}
+	
+			if died {
+				startIY[i] += random_range(0.5, 5);
+			}
+		}
+	#endregion
+
+	#region //Icon Flash
+		if !global.SimplifyVFX && !completed && !died && charTrick >= iconLimit {
+			if iconWhiteTimer > 0 {
+				iconWhiteTimer--;
+			} else {
+				iconWhiteTimer = 8;
+				iconWhite = !iconWhite;
+			}
 		} else {
-			iconWhiteTimer = 8;
-			iconWhite = !iconWhite;
+			iconWhite = false;
 		}
-	} else {
-		iconWhite = false;
-	}
 	
-	if textWhite {
-		if textWhiteTimer > 0 {
-			textWhiteTimer--;
+		if textWhite {
+			if textWhiteTimer > 0 {
+				textWhiteTimer--;
+			}
 		}
-	}
-#endregion
+	#endregion
 
-#region //Extra Shit
-	if !died {
-		extraTextY = scr_Approach(extraTextY, 0, 0.5);
-	}
-#endregion
+	#region //Extra Shit
+		if !died {
+			extraTextY = scr_Approach(extraTextY, 0, 0.5);
+		}
+	#endregion
+}
 
 #region //Old Shit
 	/*

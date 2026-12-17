@@ -50,7 +50,6 @@ function save_options() {
 	buffer_delete(_buffer);
 }
 	
-	
 function load_options() {
 	//Loading our save data
 	var _dir = working_directory + "/options/";

@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Head",
-    "path":"folders/Sprites/Freeplay/Freeplay Characters/Head.yy",
+    "name":"Old",
+    "path":"folders/Sprites/Freeplay/Freeplay Characters/Old.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

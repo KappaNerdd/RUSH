@@ -614,7 +614,7 @@ function PlayerJumpAct() {
 }
 
 function Approach(_start, _end, _shift) {
-	if (_start < _end) {
+	if _start < _end {
 	    return min(_start + _shift, _end); 
 	} else {
 	    return max(_start - _shift, _end);
@@ -622,11 +622,15 @@ function Approach(_start, _end, _shift) {
 }
 
 function ApproachAngle(val, to, amount) {
-    var delta = angle_difference(to, val)
-    if (abs(delta) < amount)
-        return to
-    var sp = amount * sign(delta)
-    return val + sp
+    var delta = angle_difference(to, val);
+	
+    if abs(delta) < amount {
+        return to;
+	}
+	
+    var sp = amount * sign(delta);
+	
+    return val + sp;
 }
 
 function PlayerHandleLayers() {

@@ -38,12 +38,16 @@ if boomChoice == 1 {
 if boomChoice == 0 && chosenBoom {
 	draw_set_halign(fa_center);
 		gpu_set_fog(true, c_white, 0, 1);
-			draw_sprite_ext(global.JukeboxPlaylist[normJukeChoice][2][0], 0, boxX + 330, 190 * (bgAlph * 2) + albumY * 2.5, 0.25, 0.25, -15, c_white, bgAlph * 2);
+			draw_sprite_ext(global.JukeboxPlaylist[normJukeChoice].album, 0, boxX + 330, 190 * (bgAlph * 2) + albumY * 2.5, 0.25, 0.25, -15, c_white, bgAlph * 2);
 		gpu_set_fog(false, c_black, 0, 1);
 		
-		draw_sprite_ext(global.JukeboxPlaylist[normJukeChoice][2][0], 0, boxX + 320, 180 * (bgAlph * 2) + albumY, 0.25, 0.25, -5, c_white, bgAlph * 2);
+		draw_sprite_ext(global.JukeboxPlaylist[normJukeChoice].album, 0, boxX + 320, 180 * (bgAlph * 2) + albumY, 0.25, 0.25, -5, c_white, bgAlph * 2);
 	draw_set_halign(fa_left);
 } else if boomChoice == 1 && chosenBoom {
+	if custAlbum != noone {
+		sprite_set_offset(custAlbum, sprite_get_width(custAlbum) / 2, sprite_get_height(custAlbum) / 2);
+	}
+	
 	gpu_set_fog(true, c_white, 0, 1);
 		draw_sprite_ext(custAlbum, 0, boxX + 330, 190 * (bgAlph * 2) + albumY * 2.5, 0.25, 0.25, -15, c_white, bgAlph * 2);
 	gpu_set_fog(false, c_black, 0, 1);
@@ -52,7 +56,7 @@ if boomChoice == 0 && chosenBoom {
 }
 
 if chosenBoom {
-	var _altText = global.JukeboxPlaylist[normJukeChoice][2][1];
+	var _altText = global.JukeboxPlaylist[normJukeChoice].albumName;
 	
 	if boomChoice == 1 {
 		_altText = string(filename_name(global.NewJukes[playChoice]));
@@ -65,7 +69,7 @@ if chosenBoom {
 }
 
 gpu_set_scissor(0, 0, 96 * 8, 64 * 15);
-	var _track = global.JukeboxPlaylist[normJukeChoice][1];
+	var _track = global.JukeboxPlaylist[normJukeChoice].name;
 
 	if boomChoice == 1 {
 		if chosenPlay {
@@ -153,7 +157,7 @@ var _buttScale = 1;
 
 if chosenBoom {
 	if boomChoice == 0 {
-		if audio_is_playing(global.JukeboxPlaylist[normJukeChoice][0]) {
+		if audio_is_playing(global.JukeboxPlaylist[normJukeChoice].mus) {
 			_playIndex = 1;
 		}
 	} else {

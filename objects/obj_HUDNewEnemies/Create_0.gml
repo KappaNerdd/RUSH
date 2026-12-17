@@ -1,7 +1,5 @@
-global.EnemyCount = 0;
-
 eggmanX = 20;
-eggmanY = 95;
+eggmanY = 85;
 
 enemyX = 20;
 enemyY = 5;
@@ -24,5 +22,13 @@ rankY = 13;
 rankScale = 1;
 
 tracker = obj_StageTrackerSpeed;
+
+hiding = true;
+hideTimer = 0;
+hideFrames = 30;
+scaling = 0;
+
+startX = 20;
+startY = 85;
 
 scr_FontCreate();

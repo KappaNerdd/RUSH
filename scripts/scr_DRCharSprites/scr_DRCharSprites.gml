@@ -1,6 +1,6 @@
 function scr_DRKrisSprite() {
 	//Color
-	charCol = COLORS.LONE;
+	charCol = global.Colors.LONE;
 	
 	//SOUL
 	soulSpr[SOUL.IDLE] = spr_DRSOULLone;
@@ -39,7 +39,7 @@ function scr_DRKrisSprite() {
 
 function scr_DRSusieSprite() {
 	//Color
-	charCol = COLORS.ROXXANE;
+	charCol = global.Colors.ROXXANE;
 	
 	//SOUL
 	soulSpr[SOUL.IDLE] = spr_DRSOULRoxxane;

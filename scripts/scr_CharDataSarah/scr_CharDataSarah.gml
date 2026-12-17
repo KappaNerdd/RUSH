@@ -1,14 +1,8 @@
 function scr_CharDataSarah() {
 	///-----RGB Colors-----///
-	if !global.MIND && global.PlayerChar != 0 {
-		charR = 255; 
-		charG = 054; 
-		charB = 144;
-	} else {
-		charR = 255;
-		charG = 255;
-		charB = 255;
-	}
+	charR = 255; 
+	charG = 054; 
+	charB = 144;
 	
 	///-----Number Variables-----///
 	
@@ -50,4 +44,21 @@ function scr_CharDataSarah() {
 	//360 Movement
 	acos = 1;
 	asin = 0;
+	
+	//Animation Speeds
+	walkSpd1 = 0.25;
+	walkSpd2 = 0.4;
+	walkSpd3 = 0.75;
+	walkSpd4 = 1;
+	walkSpd5 = 1.25;
+		
+	runSpd1 = 1.25;
+	runSpd2 = 1.5;
+	runSpd3 = 1.75;
+	runSpd4 = 2;
+	runSpd5 = 2.25;
+		
+	fullSpd1 = 2.25;
+	fullSpd2 = 2.5;
+	fullSpd3 = 2.75;
 }

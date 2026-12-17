@@ -8,9 +8,11 @@ function scr_SLevelCheck() {
 
 //Find Speed Stage ID
 function scr_SpeedStageID(_id) {
-	for(var i = 1; i < array_length(scr_SStageCheck()); i++) {
-		if scr_SStageCheck()[i].levelID == _id {
-			return i;
+	for(var c = 0; c < array_length(global.speedStageData); c++) {
+		for(var i = 1; i < array_length(global.speedStageData[c]); i++) {
+			if global.speedStageData[c][i].levelID == _id {
+				return i;
+			}
 		}
 	}
 
@@ -41,5 +43,14 @@ function scr_SpeedCassette(_id) {
 
 	if is_struct(_level) {
 		return _level.musicSecret;
+	}
+}
+
+//Check Speed Stage Locked
+function scr_SpeedIsLocked(_id) {
+	var _level = scr_SpeedStageID(_id);
+
+	if is_struct(_level) {
+		return _level.locked;
 	}
 }

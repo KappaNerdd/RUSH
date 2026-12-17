@@ -1,6 +1,10 @@
 //Extra Shit
 x = -10000;
 
+if global.MIND {
+	sprite_index = spr_EmblemKappa1stHead;
+}
+
 //Text Shit
 textX = 700;
 textY = 110;
@@ -20,6 +24,10 @@ completed = false;
 completeSpinTimer = 30;
 completeTimer = 15;
 
+//Star Combo
+starComboTimer = 25;
+starCombo = false;
+
 //Die
 died = false;
 dyingTimer = 1;
@@ -37,9 +45,12 @@ for(var i = 0; i < iconLimit; i++) {
 	iconAnim[i] = (1 / 12) * random_range(0.5, 2);
 }
 
+iconSpr = 1;
 iconWhite = false;
 iconWhiteTimer = 10;
 changeAngle = 0;
 
 iconThreshX = obj_NewTENSIONHUD.iconX;
 iconThreshY = obj_NewTENSIONHUD.iconY;
+
+scr_FontCreate();

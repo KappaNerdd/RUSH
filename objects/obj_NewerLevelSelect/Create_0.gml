@@ -161,6 +161,11 @@ menuAngle = -720;
 iconScale = 0;
 extraScale = 1;
 
+levTime = 0;
+levScore = 0;
+levRing = 0;
+levEnemy = 0;
+
 //Char Positions & Angles
 char1X = -500;
 char1XAlt = 0;
@@ -204,7 +209,7 @@ changeCharAlpha = 0;
 changeCharFrames = 0;
 
 //Choosing
-speedStage = false;
+speedStaging = false;
 speedLevel = false;
 
 actionStage = false;

@@ -6,7 +6,7 @@ var _col1 = c_white;
 var _col2 = c_black;
 var _jacobAlpharad = image_alpha;
 	
-if global.MIND or global.PlayerChar == 0 {
+if global.MIND {
 	_col1 = c_black;
 	_col2 = c_white;
 }

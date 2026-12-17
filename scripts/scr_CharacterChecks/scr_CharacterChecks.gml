@@ -1,3 +1,54 @@
+//Set IDs
+function scr_SetPlayerIDs(_ver = "s", _type = "main") {
+	if _ver == "s" {
+		if _type == "fall" {
+			if global.PlayerChar != 0 {
+				global.PlayerID = scr_GetOtherChar()[global.PlayerChar].players.speedStage.freeFall;
+				global.SetPlayerID = scr_GetOtherChar()[global.PlayerChar].players.speedStage.freeFall;
+			} else {
+				global.PlayerID = noone;
+				global.SetPlayerID = noone;
+			}
+	
+			if global.PartnerChar != 0 {
+				global.PartnerID = scr_GetOtherChar("p2")[global.PartnerChar].players.speedStage.freeFall;
+				global.SetPartnerID = scr_GetOtherChar("p2")[global.PartnerChar].players.speedStage.freeFall;
+			} else {
+				global.PartnerID = noone;
+				global.SetPartnerID = noone;
+			}
+		} else {
+			if global.PlayerChar != 0 {
+				global.PlayerID = scr_GetOtherChar()[global.PlayerChar].players.speedStage.main;
+				global.SetPlayerID = scr_GetOtherChar()[global.PlayerChar].players.speedStage.main;
+			} else {
+				global.PlayerID = noone;
+				global.SetPlayerID = noone;
+			}
+	
+			if global.PartnerChar != 0 {
+				global.PartnerID = scr_GetOtherChar("p2")[global.PartnerChar].players.speedStage.main;
+				global.SetPartnerID = scr_GetOtherChar("p2")[global.PartnerChar].players.speedStage.main;
+			} else {
+				global.PartnerID = noone;
+				global.SetPartnerID = noone;
+			}
+		}
+	}
+}
+
+function scr_ResetIDs(_p1 = true, _p2 = true) {
+	if _p1 {
+		global.PlayerID = noone;
+		global.SetPlayerID = noone;
+	}
+	
+	if _p2 {
+		global.PartnerID = noone;
+		global.SetPartnerID = noone;
+	}
+}
+
 //Variable Checks
 function scr_GetCharSel(_advanceCheck = true) {
 	if _advanceCheck {

@@ -32,8 +32,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_CheckpointParticle",
-    "path":"sprites/spr_CheckpointParticle/spr_CheckpointParticle.yy",
+    "name":"spr_Confetti",
+    "path":"sprites/spr_Confetti/spr_Confetti.yy",
   },
   "spriteMaskId":null,
   "visible":true,

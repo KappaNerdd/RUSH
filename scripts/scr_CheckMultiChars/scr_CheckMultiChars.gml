@@ -1,3 +1,17 @@
+//Character IDs
+function scr_GetCharID(_char = "player", _player = global.PlayerChar) {
+	var _base = scr_GetOtherChar(_char)[_player];
+	
+	return _base.naming.charID;
+}
+
+function scr_GetCharPairID() {
+	var _base = scr_GetOtherChar()[global.PlayerChar];
+	var _base2 = scr_GetOtherChar("p2")[global.PartnerChar];
+	
+	return string(_base.naming.charID) + "_" + string(_base2.naming.charID);
+}
+
 //Intro Card Character Renders
 function scr_GetCharIntro(_kind = "speed", _char = "player", _player = global.PlayerChar) {
 	var _base = scr_GetOtherChar(_char)[_player];
@@ -27,6 +41,66 @@ function scr_GetCharFreeplay(_kind = "idle", _char = "player", _player = global.
 	}
 }
 
+//Character Select Character Renders
+function scr_GetCharSelect(_kind = "normal", _char = "player", _player = global.PlayerChar) {
+	var _base = scr_GetOtherChar(_char)[_player];
+	
+	switch(_kind) {
+		case "normal": return _base.renders.charSelect.list.idle;
+		case "cheer": return _base.renders.freeplay.idle;
+		case "cancel": return _base.renders.introCard.mind;
+	}
+}
+
+//Character Select Duo Name
+function scr_GetDuoName(_char = "player", _player = global.PlayerChar) {
+	var _base = scr_GetOtherChar(_char)[_player];
+	var _chosen = _base.renders.charSelect.chosen;
+	var _pairID = scr_GetCharPairID();
+
+	if variable_struct_exists(_chosen, "pairs") {
+		var _pairs = _chosen.pairs;
+
+		if variable_struct_exists(_pairs, _pairID) {
+			var _duo = variable_struct_get(_pairs, _pairID);
+			
+			if variable_struct_exists(_duo, "duo") {
+				return variable_struct_get(_duo, "duo");
+			}
+		}
+	}
+	
+	return "Nathin'";
+}
+
+//Character Select Chosen Renders
+function scr_GetCharPairs(_char = "player", _player = global.PlayerChar) {
+	var _base = scr_GetOtherChar(_char)[_player];
+	var _chosen = _base.renders.charSelect.chosen;
+	var _pairID = scr_GetCharPairID();
+
+	if variable_struct_exists(_chosen, "pairs") {
+		var _pairs = _chosen.pairs;
+
+		if variable_struct_exists(_pairs, _pairID) {
+			var _duo = variable_struct_get(_pairs, _pairID);
+			
+			if variable_struct_exists(_duo, "piece") {
+				return variable_struct_get(_duo, "piece");
+			}
+		}
+	}
+	
+	return _base.renders.charSelect.chosen.base;
+}
+
+//Character Box Sprite
+function scr_GetCharBox(_kind = "normal", _char = "player", _player = global.PlayerChar) {
+	var _base = scr_GetOtherChar(_char)[_player];
+	
+	return _base.ui.box;
+}
+
 //Character LIFE Icons
 function scr_GetCharLife(_kind = "normal", _char = "player", _player = global.PlayerChar) {
 	var _base = scr_GetOtherChar(_char)[_player];
@@ -44,32 +118,41 @@ function scr_GetCharLife(_kind = "normal", _char = "player", _player = global.Pl
 }
 	
 //Character Boost Meters
-function scr_GetCharMeter(_char = "player", _player = global.PlayerChar) {
+function scr_GetCharMeter(_char = "player", _player = global.PlayerChar, _num = 0) {
 	var _base = scr_GetOtherChar(_char)[_player];
+	var _meter = _base.hud.boost;
 	
-	return _base.hud.boost.meter;
+	switch(floor(_num)) {
+		case 0: case 1: return _meter.meter1[global.MIND];
+		case 2: return _meter.meter2[global.MIND];
+		case 3: return _meter.meter3[global.MIND];
+		case 4: return _meter.meter4[global.MIND];
+		case 5: return _meter.meter5[global.MIND];
+	}
 }
 
 //Character TENSION Emblems
-function scr_GetCharEmblem(_char = "player", _player = global.PlayerChar) {
+function scr_GetCharEmblem(_char = "player", _player = global.PlayerChar, _num = 0) {
 	var _base = scr_GetOtherChar(_char)[_player];
+	var _emblem = _base.hud.boost;
 	
-	return _base.hud.boost.emblem;
+	switch(ceil(_num)) {
+		case 0: case 1: return _emblem.emblem1[global.MIND];
+		case 2: return _emblem.emblem2[global.MIND];
+		case 3: return _emblem.emblem3[global.MIND];
+		case 4: return _emblem.emblem4[global.MIND];
+	}
 }
 
 function scr_GetCharEmblemRush(_char = "player", _player = global.PlayerChar) {
 	var _base = scr_GetOtherChar(_char)[_player];
 	
-	return _base.hud.boost.rushEmblem;
+	return _base.hud.boost.rushEmblem[global.MIND];
 }
 
 //Character TRINKET Icons (Usually the TENSION emblems, but it changes for MIND levels)
 function scr_GetCharTrinket(_char = "player", _player = global.PlayerChar) {
 	var _base = scr_GetOtherChar(_char)[_player];
 	
-	if !global.MIND {
-		return _base.hud.boost.rushEmblem;
-	} else {
-		return spr_HeadCollectable;
-	}
+	return _base.hud.boost.rushEmblem[global.MIND];
 }

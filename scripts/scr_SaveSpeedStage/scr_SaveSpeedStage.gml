@@ -1,3 +1,4 @@
+//Old Shit (Purely for the sake of preservation)
 ///Speed Stage Saving
 function save_Speed_Stage(_fileNum = 0) {
 	if !instance_exists(obj_SavBox) {		

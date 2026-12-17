@@ -1,2 +1,2 @@
 thunderComplete = true;
-thunderCol = c_white;
+image_blend = c_white;

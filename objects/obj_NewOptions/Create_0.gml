@@ -1,5 +1,5 @@
-if !global.MIND && global.PlayerChar != 0 {
-	sprite_index = global.PlayerSelection[global.PlayerChar].ui.box;
+if !global.MIND {
+	sprite_index = scr_GetCharBox();
 } else {
 	sprite_index = spr_PauseMenuBGBasic;
 }

@@ -1,6 +1,11 @@
 function scr_HurtPlayer(_damage, _knockback, _imageXscale, _yKnockback, _ringsFly = true, _hitStop = 10, _ignore = false) {
 	if !invincible {
 		var _ringMult = 1;
+		var _player = "player";
+		
+		if localPlayerID == 1 {
+			_player = "p2";
+		}
 		
 		if instance_exists(obj_StageTrackerSpeed) {
 			if global.Rings >= 50 && !_ignore {
@@ -8,8 +13,19 @@ function scr_HurtPlayer(_damage, _knockback, _imageXscale, _yKnockback, _ringsFl
 			}
 		}
 		
-		global.Health -= _damage / _ringMult;
+		if instance_exists(obj_NewHealthHUD) {
+			if global.Player2Con == 13 {
+				obj_NewHealthHUD.hurt[0] = true;
+				obj_NewHealthHUD.hurtHealthTimer[0] = obj_NewHealthHUD.hurtHealthFrames[0];
+				obj_NewHealthHUD.hurtHealthCheck[0] = true;
+			} else {
+				obj_NewHealthHUD.hurt[localPlayerID] = true;
+				obj_NewHealthHUD.hurtHealthTimer[localPlayerID] = obj_NewHealthHUD.hurtHealthFrames[localPlayerID];
+				obj_NewHealthHUD.hurtHealthCheck[localPlayerID] = true;
+			}
+		}
 		
+		scr_DamageHealth(_damage / _ringMult, _player);
 		scr_StopCharShit();
 		scr_ScreenShake();
 		scr_ControllerRumble();
@@ -53,12 +69,13 @@ function scr_HurtPlayer(_damage, _knockback, _imageXscale, _yKnockback, _ringsFl
 		playerHurt = true;
 		invincible = true;
 		slowSkid = false;
+		angle = 0;
 		scr_HitStop(true, 10);
 		
 		event_user(0);
 		event_user(3);
 		
-		scr_EnemyKillCombo();
+		scr_LowerEnemyCombo();
 		
 		if rushTrickCombo > 0 {
 			obj_SFXManager.crowdAww = true;
@@ -70,6 +87,22 @@ function scr_HurtPlayer(_damage, _knockback, _imageXscale, _yKnockback, _ringsFl
 		
 		obj_SFXManager.playerHurt = true;
 		obj_SFXManager.lightHit = true;
+	}
+}
+
+function scr_DamageHealth(_damage = 100000, _player = "player") {
+	if _player == "p2" or _player == "partner" {
+		if global.PHealth > _damage {
+			global.PHealth -= _damage;
+		} else {
+			global.PHealth = 0;
+		}
+	} else {
+		if global.Health > _damage {
+			global.Health -= _damage;
+		} else {
+			global.Health = 0;
+		}
 	}
 }
 
@@ -96,7 +129,7 @@ function scr_LoseTrinkets(_loseRings = 50) {
 		    _ringID.ringYSpeed = -sin(_ringAngle) * _ringSpeed;
 			_ringID.terrainLayer = terrainLayer;
      
-		    //Every ring created will moving be at the same angle as the other in the current pair, but flipped the other side of the circle
+		    //Every ring created will be moving at the same angle as the other in the current pair, but flipped the other side of the circle
 		    if _ringFlip {
 		        _ringID.ringXSpeed = _ringID.ringXSpeed * -1;
 		        _ringAngle += 22.5;
@@ -114,7 +147,11 @@ function scr_LoseTrinkets(_loseRings = 50) {
 		        _ringAngle = _ringStartAngle;
 		    }
 		}
-	
+		
+		if global.Rings > 0 {
+			scr_PlaySound(snd_TrinkLose);
+		}
+		
 		if global.Rings > _ringCheck {
 			global.Rings -= _ringCheck;
 		} else {
@@ -134,3 +171,4 @@ function scr_HitStop(_stop = true, _stopTimer = 5) {
 		can_MoveFULL = false;
 	}
 }
+	

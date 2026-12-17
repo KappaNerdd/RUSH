@@ -26,8 +26,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Sarah",
-    "path":"folders/Sprites/Results Screen/Character Icons/New/Default/Sarah.yy",
+    "name":"Normal",
+    "path":"folders/Sprites/Results Screen/Character Icons/New/Default/Sarah/Normal.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

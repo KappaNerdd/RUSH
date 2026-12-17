@@ -11,7 +11,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Misc",
-    "path":"folders/Objects/HUD/General/Misc.yy",
+    "path":"folders/Objects/HUD/Stages/Misc.yy",
   },
   "parentObjectId":null,
   "persistent":false,
@@ -32,8 +32,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_PowerUps",
-    "path":"sprites/spr_PowerUps/spr_PowerUps.yy",
+    "name":"spr_PowerTEN100",
+    "path":"sprites/spr_PowerTEN100/spr_PowerTEN100.yy",
   },
   "spriteMaskId":null,
   "visible":true,

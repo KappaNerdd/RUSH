@@ -85,20 +85,12 @@ function scr_BasicVariablesSpeedCreate() {
 	#endregion
 	
 	#region //Some Extra Bullshits
-		if instance_exists(obj_RoomTransitionBasicStage) {
-			x = obj_RoomTransitionBasicStage.target_x;
-			y = obj_RoomTransitionBasicStage.target_y;
-		} else if instance_exists(obj_RoomTransitionBasicStage) {
-			x = obj_RoomTransitionBasic.target_x;
-			y = obj_RoomTransitionBasic.target_y;
-		}	
-
 		createTimer = 15;
 	#endregion
 
 	#region //Starting Frame for Animations
-		image_index = 0;
-		mask_index = idle_Mask;
+		//image_index = 0;
+		//mask_index = idle_Mask;
 	#endregion
 	
 	#region //Angles
@@ -162,7 +154,7 @@ function scr_BasicVariablesSpeedCreate() {
 		smallChar = false;
 	
 		xDirection = 1;
-		xMinSpeedToFall = 5;
+		xMinSpeedToFall = 4;
 		wallJumpTimer = 0;
 
 		//Terrain
@@ -237,11 +229,6 @@ function scr_BasicVariablesSpeedCreate() {
 		boostChargeFrames = 60;
 	#endregion
 	
-	#region //Swap Characters
-		canSwap = false;
-		swapping = false;
-	#endregion
-	
 	#region //Run Animation Checks
 		canIdle = false;
 		anotherRun = false;
@@ -249,6 +236,7 @@ function scr_BasicVariablesSpeedCreate() {
 	#endregion
 	
 	#region //Other Checks
+		scr_CreateSwap();
 		canAfterImage = false;
 	#endregion
 }
@@ -544,6 +532,10 @@ function scr_BasicControlsSpeedStep4() {
 	#region //TENSION Charge
 		scr_PlayerCharge();
 	#endregion
+	
+	#region //Character Swapping
+		scr_SwapChars();
+	#endregion
 }
 
 function scr_BasicControlsSpeedStep5() {
@@ -835,16 +827,28 @@ function scr_GeneralAnimationsSpeed() {
 					}
 					
 					if !leftFacer {
-						image_speed = 1.5;
+						if yspd < 0 {
+							image_speed = 2;
+						} else {
+							image_speed = 1;
+						}
 					} else {
 						if face_Left {
-							image_speed = -1.5;
+							if yspd < 0 {
+								image_speed = -2;
+							} else {
+								image_speed = -1;
+							}
 						} else {
-							image_speed = 1.5;
+							if yspd < 0 {
+								image_speed = 2;
+							} else {
+								image_speed = 1;
+							}
 						}
 					}
 				} else {
-					if upLaunch {
+					if upLaunch && sideLaunch {
 						if !leftFacer {
 							sprite_index = sprUpLaunch;
 						} else {
@@ -864,9 +868,11 @@ function scr_GeneralAnimationsSpeed() {
 								image_index = image_number - 3;
 							}
 						}
+						
+						image_speed = 1;
 					}
 				
-					if sideLaunch {
+					if sideLaunch && !upLaunch {
 						if !leftFacer {
 							sprite_index = sprSideLaunch;
 						} else {
@@ -886,9 +892,41 @@ function scr_GeneralAnimationsSpeed() {
 								image_index = image_number - 3;
 							}
 						}
+						
+						image_speed = 1;
 					}
 				
-					image_speed = 1;
+					if upLaunch && !sideLaunch {
+						if yspd < 0 {
+							sprite_index = sprCDTwirl;
+							
+							if leftFacer {
+								if face_Left {
+									image_speed = -2;
+								} else {
+									image_speed = 2;
+								}
+							} else {
+								image_speed = 2;
+							}
+						} else {
+							if leftFacer {
+								if face_Left {
+									sprite_index = sprJumpLeft;
+								} else {
+									sprite_index = sprJumpRight;
+								}
+							} else {
+								sprite_index = sprJump;
+							}
+							
+							if floor(image_index) < image_number - 2 {
+								image_index = image_number - 2;
+							}
+							
+							image_speed = 1;
+						}
+					}
 				}
 					
 				mask_index = idle_Mask;
@@ -1331,6 +1369,10 @@ function scr_HealthSystemCreate() {
 	hitStopped = false;
 	hitStoppedTimer = 0;
 	
+	attackStarAngle = 0;
+	attackStarScale = 0;
+	attackStarScaled = false;
+	
 	with(instance_create_depth(x, y, depth, obj_PlayerHurtJump)) {
 		affectChar = other.id;
 	}
@@ -1352,26 +1394,25 @@ function scr_HealthSystemStep() {
 		image_alpha = 1;
 		visible = true;
 	} else {
-		if invincibleTimer > 0 && !playerHurt && !global.Death {
-			invincibleTimer -= 1;
-		}
-		
-		if invincibleTimer <= 0 {
-			invincible = false;
-			invincibleTimer = invincibleFrames;
-			image_alpha = 1;
-			visible = true;
+		if !playerHurt && !global.Death {
+			if invincibleTimer > 0 {
+				invincibleTimer--;
+			} else {
+				invincible = false;
+				invincibleTimer = invincibleFrames;
+				image_alpha = 1;
+				visible = true;
+			}
 		}
 		
 		if invincibleTimer > 1 {
 			if !global.SimplifyVFX {
 				if invincibleVisibleTimer > 0 && !playerHurt && !global.Death {
-					invincibleVisibleTimer -= 1;
+					invincibleVisibleTimer--;
 				}
 				
 				if invincibleVisibleTimer <= 0 {
 					invincibleVisibleTimer = 5;
-					
 					visible = !visible;
 				}
 			} else {
@@ -1382,13 +1423,7 @@ function scr_HealthSystemStep() {
 		}
 	}
 	
-	
 	//Death
-	if global.Health <= 0 {
-		global.Health = 0;
-		global.Death = true;
-	}
-	
 	if global.Death {
 		if !leftFacer {
 			x += 6 * visXScale;
@@ -1565,7 +1600,7 @@ function scr_AngleShitStep() {
 	
 	if jumping {
 		if jumpinTimer > 0 {
-			jumpinTimer -= 1;
+			jumpinTimer--;
 		}
 	} else {
 		jumpinTimer = 2;
@@ -1736,7 +1771,7 @@ function scr_PlayerCharge() {
 	#endregion
 	
 	#region //Start Charging
-		if canCharge && !preCharge && look_up && action_Key_Held {
+		if canCharge && !preCharge && ducking && action_Key_Held {
 			image_index = 0;
 			preCharge = true;
 			look_up = false;
@@ -1782,22 +1817,22 @@ function scr_PlayerCharge() {
 						
 						if altChargeTimer > 0 {
 							altChargeTimer--;
-							scr_ScreenShake(0.1);
+							scr_ScreenShake(0.05);
 							scr_ControllerRumble(0.05);
 						} else {
 							altChargeTimer = altChargeFrames;
 							boostEnergy += 5;
-							obj_SFXManager.rushModeTrick = true;
+							obj_SFXManager.funkinFav = true;
 						}
 					} else {
 						if altChargeTimer > 0 {
 							altChargeTimer--;
-							scr_ScreenShake(0.25);
+							scr_ScreenShake(0.1);
 							scr_ControllerRumble();
 						} else {
 							altChargeTimer = round(altChargeFrames / 2);
 							boostEnergy += 5;
-							obj_SFXManager.rushModeTrick = true;
+							obj_SFXManager.funkinFav = true;
 						}
 					}
 				} else {
@@ -1806,11 +1841,7 @@ function scr_PlayerCharge() {
 							rushChargeTimer--;
 							
 							if rushChargeTimer >= rushChargeFrames - 1 {
-								if sonicRush {
-									obj_SFXManager.sonicRush = true;
-								} else if blazeRush {
-									obj_SFXManager.blazeRush = true;
-								}
+								scr_PlaySound(snd_RankSick);
 							}
 							
 							if altChargeTimer > 0 {
@@ -1820,42 +1851,26 @@ function scr_PlayerCharge() {
 							} else {
 								altChargeTimer = altChargeFrames * 2;
 								scr_StompedVFX(-5);
-								obj_SFXManager.funkinFav = true;
 							}
 						} else {
 							scr_EnergyPlayer(10, self);
 							scr_StompedVFX(-5, 1.5);
 							preCharge = false;
 							charging = false;
-							
-							if sonicRush {
-								obj_SFXManager.breakSonic = true;
-							} else if blazeRush {
-								obj_SFXManager.breakBlaze = true;
-							}
+							scr_PlaySound(snd_RankSick);
 						}
 					} else {
 						scr_EnergyPlayer(10, self);
 						scr_StompedVFX(-5, 1.5);
 						preCharge = false;
 						charging = false;
-						
-						if sonicRush {
-							obj_SFXManager.breakSonic = true;
-						} else if blazeRush {
-							obj_SFXManager.breakBlaze = true;
-						}
+						scr_PlaySound(snd_RankSick);
 					}
 				}
 			} else {
 				preCharge = false;
 				charging = false;
-				
-				if sonicRush {
-					obj_SFXManager.breakSonic = true;
-				} else if blazeRush {
-					obj_SFXManager.breakBlaze = true;
-				}
+				scr_PlaySound(snd_RankSick);
 			}
 		} else {
 			chargeTimer = chargeFrames;

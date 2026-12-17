@@ -10,8 +10,8 @@
   "name":"obj_HUDNewTrinkets",
   "overriddenProperties":[],
   "parent":{
-    "name":"Stages",
-    "path":"folders/Objects/HUD/Stages.yy",
+    "name":"Trackers",
+    "path":"folders/Objects/HUD/Stages/Trackers.yy",
   },
   "parentObjectId":null,
   "persistent":false,
@@ -32,8 +32,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_BoostEmblemLuciferRush",
-    "path":"sprites/spr_BoostEmblemLuciferRush/spr_BoostEmblemLuciferRush.yy",
+    "name":"spr_EmblemLuciferRush",
+    "path":"sprites/spr_EmblemLuciferRush/spr_EmblemLuciferRush.yy",
   },
   "spriteMaskId":null,
   "visible":true,

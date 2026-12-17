@@ -18,7 +18,7 @@ if global.DEBUG {
 	}
 	
 	if keyboard_check_pressed(ord("9")) {
-		scr_BattleStart();
+		room_goto(rm_RadioKappa);
 	}
 	
 	if keyboard_check_pressed(ord("Q")) {
@@ -38,7 +38,7 @@ if global.DEBUG {
 	}
 	
 	if keyboard_check_pressed(vk_ralt) {
-		room_goto(rm_FreeplayNew);
+		room_goto(rm_FreeplayNewer);
 	}
 	
 	if keyboard_check_pressed(vk_rshift) {
@@ -46,7 +46,7 @@ if global.DEBUG {
 	}
 	
 	if keyboard_check_pressed(ord("8")) {
-		room_goto(rm_CharSelectNew);
+		room_goto(rm_CharSelectNewer);
 	}
 	
 	if keyboard_check_pressed(ord("3")) {
@@ -59,9 +59,15 @@ if keyboard_check_pressed(ord("7")) {
 }
 
 if keyboard_check_pressed(ord("6")) {
-	global.DisableHUD = !global.DisableHUD;
+	global.PermaHideHUD = !global.PermaHideHUD;
 }
 
 if keyboard_check_pressed(ord("5")) {
-	global.PlayerID.extraAlpha = !global.PlayerID.extraAlpha;
+	if global.PlayerID != noone && instance_exists(global.PlayerID) {
+		global.PlayerID.extraAlpha = !global.PlayerID.extraAlpha;
+	}
+	
+	if global.PartnerID != noone && instance_exists(global.PartnerID) {
+		global.PartnerID.extraAlpha = !global.PartnerID.extraAlpha;
+	}
 }

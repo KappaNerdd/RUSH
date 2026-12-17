@@ -31,7 +31,7 @@ if global.DEBUG {
 	draw_text(_camX + _camXAdd, _camY + 60, "canMove: " + string(can_Move));
 	draw_text(_camX + _camXAdd, _camY + 80, "yspd: " + string(yspd));
 	draw_text(_camX + _camXAdd, _camY + 100, "groundAngle: " + string(angle));
-	draw_text(_camX + _camXAdd, _camY + 120, "edgeColl: " + string(edgeCollision));
-	draw_text(_camX + _camXAdd, _camY + 140, "bottomColl: " + string(bottomCollision));
+	draw_text(_camX + _camXAdd, _camY + 120, "invinc: " + string(invincible));
+	draw_text(_camX + _camXAdd, _camY + 140, "invincTimer: " + string(invincibleTimer));
 	draw_text(_camX + _camXAdd, _camY + 160, "disableHUD: " + string(global.DisableHUD));
 }

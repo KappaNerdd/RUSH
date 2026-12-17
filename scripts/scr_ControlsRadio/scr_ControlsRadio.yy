@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_ControlsRadio",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_ControlsRadio",
+  "parent":{
+    "name":"Gameplay",
+    "path":"folders/Scripts/Controls/Gameplay.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

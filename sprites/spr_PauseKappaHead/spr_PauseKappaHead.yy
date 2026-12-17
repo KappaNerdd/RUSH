@@ -26,7 +26,7 @@
   "origin":0,
   "parent":{
     "name":"Characters",
-    "path":"folders/Sprites/Pause Menu/Characters.yy",
+    "path":"folders/Sprites/Menus/Pause/Old/Characters.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

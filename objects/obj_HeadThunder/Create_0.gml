@@ -1,35 +1,21 @@
 randomize();
 
-extraX = random(global.CamWidth);
-
-image_alpha = 1;
-
-image_xscale = 1;
-image_yscale = 3;
-
-depth = random_range(400, -200);
-
 thunderComplete = false;
+extraX = irandom(global.CamWidth);
 
-thunderCrack1 = spr_Thunder1;
-thunderCrack2 = spr_Thunder2;
-thunderCrack3 = spr_Thunder3;
+image_yscale = 3;
+depth = irandom_range(obj_HeadParallaxBack.depth - 1, obj_HeadParallaxBack.depth - 400);
 
-thunderCol = c_white;
-
-var _thunRandom = ceil(random(3));
-
-if _thunRandom == 1 {
-	thunderSpr = thunderCrack1;
-	obj_SFXManager.thunder1 = true;
-} else if _thunRandom == 2 {
-	thunderSpr = thunderCrack2;
-	obj_SFXManager.thunder2 = true;
-} else if _thunRandom == 3 {
-	thunderSpr = thunderCrack3;
-	obj_SFXManager.thunder3 = true;
-}
+thunderSprs = [
+	[spr_Thunder1, snd_Thunder1],
+	[spr_Thunder2, snd_Thunder2],
+	[spr_Thunder3, snd_Thunder3]
+]
 
 alarm_set(0, 5);
-
 global.ThunderOpacity = 0.75;
+
+var _thunRandom = irandom(2);
+
+sprite_index = thunderSprs[_thunRandom][0];
+scr_PlaySound(thunderSprs[_thunRandom][1]);

@@ -22,29 +22,20 @@ if !transComplete {
 			}
 		}
 	}
-	
-	if image_alpha >= 0.9 {
-		global.PlayerChar = global.statData[0].player_Char;
-	}
 } else {
 	if image_alpha >= 0.99 {
-		global.PlayerChar = global.statData[0].player_Char;
-		
-		if instance_exists(obj_Player) {
-			obj_Player.can_Move = true;
-			obj_Player.can_MoveFULL = true;
-		}
-		
-		var _dir = working_directory + "/saves/" + string(global.saveFile) + "/";
-			
-		if file_exists(_dir + string(global.MainDataFile) + string(global.saveFile) + ".sav") {
-			if instance_exists(obj_Player) {
-				if !spawnPlayer {
-					obj_Player.x = global.statData[0].save_x;
-					obj_Player.y = global.statData[0].save_y;
-					spawnPlayer = true;
-				}
+		if !spawnPlayer {
+			if global.PlayerID != noone && instance_exists(global.PlayerID) {
+				global.PlayerID.x = global.statData.saveX;
+				global.PlayerID.y = global.statData.saveY;
 			}
+			
+			if global.PartnerID != noone && instance_exists(global.PartnerID) {
+				global.PartnerID.x = global.statData.saveX;
+				global.PartnerID.y = global.statData.saveY;
+			}
+			
+			spawnPlayer = true;
 		}
 	}
 	

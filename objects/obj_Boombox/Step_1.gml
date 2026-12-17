@@ -1,6 +1,6 @@
 getCharacterControls();
 
-var _stringWidth = scr_LocalText(global.JukeboxPlaylist[normJukeChoice][1]);
+var _stringWidth = scr_LocalText(global.JukeboxPlaylist[normJukeChoice].name);
 
 if boomChoice == 1 {
 	if chosenPlay {
@@ -159,21 +159,21 @@ if !ultrakilled {
 						
 					do {
 						if normJukeChoice > 0 {
-							if curSprite != global.JukeboxPlaylist[normJukeChoice - 1][2] {
-								curSprite = global.JukeboxPlaylist[normJukeChoice - 1][2];
+							if curSprite != global.JukeboxPlaylist[normJukeChoice - 1].album {
+								curSprite = global.JukeboxPlaylist[normJukeChoice - 1].album;
 								albumY = -10;
 							}
 							
 							normJukeChoice--;
 						} else {
-							if curSprite != global.JukeboxPlaylist[array_length(global.JukeboxPlaylist) - 1][2] {
-								curSprite = global.JukeboxPlaylist[array_length(global.JukeboxPlaylist) - 1][2];
+							if curSprite != global.JukeboxPlaylist[array_length(global.JukeboxPlaylist) - 1].album {
+								curSprite = global.JukeboxPlaylist[array_length(global.JukeboxPlaylist) - 1].album;
 								albumY = -10;
 							}
 							
 							normJukeChoice = array_length(global.JukeboxPlaylist) - 1;
 						}
-					} until !global.JukeboxPlaylist[normJukeChoice][3];
+					} until !global.JukeboxPlaylist[normJukeChoice].locked;
 				}
 				
 				if right_Key {
@@ -185,21 +185,21 @@ if !ultrakilled {
 					
 					do {
 						if normJukeChoice < array_length(global.JukeboxPlaylist) - 1 {
-							if curSprite != global.JukeboxPlaylist[normJukeChoice + 1][2] {
-								curSprite = global.JukeboxPlaylist[normJukeChoice + 1][2];
+							if curSprite != global.JukeboxPlaylist[normJukeChoice + 1].album {
+								curSprite = global.JukeboxPlaylist[normJukeChoice + 1].album;
 								albumY = 10;
 							}
 						
 							normJukeChoice++;
 						} else {
-							if curSprite != global.JukeboxPlaylist[0][2] {
-								curSprite = global.JukeboxPlaylist[0][2];
+							if curSprite != global.JukeboxPlaylist[0].album {
+								curSprite = global.JukeboxPlaylist[0].album;
 								albumY = 10;
 							}
 						
 							normJukeChoice = 0;
 						}
-					} until !global.JukeboxPlaylist[normJukeChoice][3];
+					} until !global.JukeboxPlaylist[normJukeChoice].locked;
 				}
 			} else if boomChoice == 1 {
 				if !chosenBoom && chosenPlay {
@@ -276,10 +276,10 @@ if !ultrakilled {
 					moveTextTimer = 60;
 					obj_SFXManager.menuPop = true;
 				} else {
-					if !audio_is_playing(global.JukeboxPlaylist[normJukeChoice][0]) {
-						set_song_ingame(global.JukeboxPlaylist[normJukeChoice][0]);
-						global.NormTrack = global.JukeboxPlaylist[normJukeChoice][0];
-						scr_BPMCreate(global.JukeboxPlaylist[normJukeChoice][4], 60);
+					if !audio_is_playing(global.JukeboxPlaylist[normJukeChoice].mus) {
+						set_song_ingame(global.JukeboxPlaylist[normJukeChoice].mus);
+						global.NormTrack = global.JukeboxPlaylist[normJukeChoice].mus;
+						scr_BPMCreate(global.JukeboxPlaylist[normJukeChoice].bpm, 60);
 					} else {
 						set_song_ingame(noone);
 					}

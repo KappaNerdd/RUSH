@@ -1,6 +1,6 @@
 function scr_SpriteDataKappaNormal() {
 	//Particles & VFX
-	trinkPart = spr_BoostEmblemKappa;
+	trinkPart = spr_EmblemKappa3rd;
 	trickFinalePart = spr_KappaTrickFinalVFX;
 	
 	//Palettes
@@ -89,7 +89,7 @@ function scr_SpriteDataKappaNormal() {
 	sprRailJump = spr_KappaRailJump;
 	sprUpLaunch = spr_KappaLauncherUp;
 	sprSideLaunch = spr_KappaLauncher;
-	
+	sprCDTwirl = spr_KappaCDTwirl;
 	
 	//Tricking
 	sprTrickUpPre = spr_KappaTrickUpPre;

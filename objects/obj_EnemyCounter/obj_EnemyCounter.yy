@@ -11,7 +11,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Misc",
-    "path":"folders/Objects/HUD/General/Misc.yy",
+    "path":"folders/Objects/HUD/Stages/Misc.yy",
   },
   "parentObjectId":null,
   "persistent":false,

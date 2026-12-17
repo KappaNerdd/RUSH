@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Stages",
-    "path":"folders/Sprites/Freeplay/Icons/Stages.yy",
+    "name":"OTHERTOWN",
+    "path":"folders/Sprites/Freeplay/Icons/Stages/OTHERTOWN.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

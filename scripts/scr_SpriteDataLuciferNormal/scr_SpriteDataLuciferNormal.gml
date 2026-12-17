@@ -1,6 +1,6 @@
 function scr_SpriteDataLuciferNormal() {
 	//Particles & VFX
-	trinkPart = spr_BoostEmblemLucifer;
+	trinkPart = spr_EmblemLucifer1st;
 	trickFinalePart = spr_LuciferTrickFinalVFX;
 	
 	//Palettes
@@ -85,7 +85,7 @@ function scr_SpriteDataLuciferNormal() {
 	sprRailJump = spr_LuciferRailJump;
 	sprUpLaunch = spr_LuciferLauncherUp;
 	sprSideLaunch = spr_LuciferLauncher;
-	
+	sprCDTwirl = spr_LuciferCDTwirl;
 	
 	//Tricking
 	sprTrickUpPre = spr_LuciferTrickPre;

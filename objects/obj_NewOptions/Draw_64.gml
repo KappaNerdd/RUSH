@@ -8,7 +8,7 @@ if global.MIND or global.PlayerChar == 0 {
 	_arrowCol = c_white;
 }
 
-var _spr = global.PlayerSelection[global.PlayerChar].hud.boost.rushEmblem;
+var _spr = scr_GetCharEmblemRush();
 
 draw_sprite_ext(sprite_index, image_index, setX, setY, 26, 12.5, 0, #232323, 1);
 draw_sprite_ext(spr_TextboxTrans, image_index, setX, setY, 26, 12.5, 0, c_white, 1);

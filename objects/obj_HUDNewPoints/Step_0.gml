@@ -39,3 +39,22 @@ if rankCheck != global.RankScore {
 }
 
 rankScale = lerp(rankScale, 0.5, 0.1);
+
+if hiding != global.DisableHUD {
+	hideTimer = hideFrames;
+	hiding = global.DisableHUD;
+}
+
+if hideTimer > 0 {
+	hideTimer--;
+} else {
+	if hiding {
+		scaling = lerp(scaling, 0, 0.05);
+	} else {
+		scaling = lerp(scaling, 1, 0.05);
+	}
+}
+
+pointsX = startX + (100 * (-1 + scaling));
+pointsY = startY + (100 * (-1 + scaling));
+textAngle = -5 + (480 * (-1 + scaling));

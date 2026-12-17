@@ -1,13 +1,3 @@
-cats = [
-	spr_RTSaiyan,
-	spr_RTLuna,
-	spr_RTSolar,
-	spr_RTTachi
-]
-
-catSpr = 0;
-
-sprite_index = cats[catSpr];
 image_index = 0;
 image_speed = 0;
 depth = -6;

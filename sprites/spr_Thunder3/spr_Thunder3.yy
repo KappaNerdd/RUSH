@@ -23,7 +23,7 @@
   ],
   "name":"spr_Thunder3",
   "nineSlice":null,
-  "origin":0,
+  "origin":1,
   "parent":{
     "name":"Weather",
     "path":"folders/Sprites/Ambience/Weather.yy",
@@ -75,7 +75,7 @@
     ],
     "visibleRange":null,
     "volume":1.0,
-    "xorigin":0,
+    "xorigin":29,
     "yorigin":0,
   },
   "swatchColours":null,
@@ -86,5 +86,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":60,
+  "width":58,
 }

@@ -26,6 +26,19 @@ if keyboard_check_pressed(ord("0")) {
 	load_game(3);
 }*/
 
+if keyboard_check_pressed(ord("Q")) {		
+	scr_SaveGame(0);
+}
+
+if keyboard_check_pressed(ord("E")) {		
+	scr_LoadGame(0);
+}
+
+//Check if HUD is active
+global.DisableHUD =
+	global.PermaHideHUD
+	or instance_exists(obj_RoomTransParent);
+
 //Screenshot Function
 if keyboard_check_pressed(vk_f3) {
 	instance_create_depth(x, y, depth, obj_CameraFlash);
@@ -34,22 +47,26 @@ if keyboard_check_pressed(vk_f3) {
 }
 
 //Global Timer
-global.PlayerTimeSeconds += 1 / 60;
+global.PlayerTime += 1 / 60;
 
-if global.PlayerTimeSeconds < 60 && global.PlayerTimeSeconds > 59.9 {
-	global.PlayerTimeSeconds = 0;
-	global.PlayerTimeMinutes++;
+//Health
+if global.Health >= global.MaxHealth {
+	global.Health = global.MaxHealth;
 }
 
-if global.PlayerTimeMinutes == 60 {
-	global.PlayerTimeMinutes = 0;
-	global.PlayerTimeHours++;
+if global.Health <= 0 {
+	global.Health = 0;
 }
 
+if global.PHealth >= global.PMaxHealth {
+	global.PHealth = global.PMaxHealth;
+}
 
-//Death
+if global.PHealth <= 0 {
+	global.PHealth = 0;
+}
 
-//Puttin' this here instead of makin' a separate object.
+/*//Puttin' this here instead of makin' a separate object.
 if global.Death {
 	if !global.Freeplay {
 		if global.PlayerExtraLives > 0 {
@@ -82,8 +99,4 @@ if global.Death {
 //If you DON'T have extra lives
 if global.GameOverCountdown <= 0 && !instance_exists(obj_GameOverTrans) && !instance_exists(obj_NewPauseMenu) {
 	instance_create_depth(x, y, depth, obj_GameOverTrans);
-}
-
-if global.Health >= global.MaxHealth {
-	global.Health = global.MaxHealth;
 }

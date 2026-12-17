@@ -1,5 +1,5 @@
 function scr_EnemyCreate() {
-	charKiller = global.PlayerID;
+	charKiller = noone;
 	
 	enemyHealth = 100;
 	enemyType = 1;
@@ -39,67 +39,68 @@ function scr_EnemyStep() {
 		}
 	}
 
-	if enemyHealth <= 0 {
-		enemyHealth = 0;
+	if charKiller != noone && instance_exists(charKiller) {
+		if enemyHealth <= 0 {
+			enemyHealth = 0;
 		
-		if !enemySonicDeath {
-			if !launched {
-				if global.Particles {
-					scr_EnemyDeathParticles(particleDeath, particleAmount);
-				}
+			if !enemySonicDeath {
+				if !launched {
+					if global.Particles {
+						scr_EnemyDeathParticles(particleDeath, particleAmount);
+					}
 				
-				scr_ScreenShake();
-				scr_ControllerRumble();
-				
-				scr_EnemyCombo();
+					scr_ScreenShake();
+					scr_ControllerRumble();
+					scr_EnemyCombo();
 					
-				if instance_exists(obj_GOALColl) {
-					if !obj_GOALColl.goal {
-						if scr_GetEnemyCombo() < 4 {
-							scr_EnergyPlayer(10, charKiller);
-						} else {
-							scr_EnergyPlayer(10 * scr_GetEnemyCombo() / 4, charKiller);
+					if instance_exists(obj_GOALColl) {
+						if !obj_GOALColl.goal {
+							if scr_GetEnemyCombo() < 4 {
+								scr_EnergyPlayer(10, charKiller);
+							} else {
+								scr_EnergyPlayer(10 * scr_GetEnemyCombo() / 4, charKiller);
+							}
+						}
+					} else {
+						if !global.FreeFall {
+							if scr_GetEnemyCombo() < 4 {
+								scr_EnergyPlayer(10, charKiller);
+							} else {
+								scr_EnergyPlayer(10 * scr_GetEnemyCombo() / 4, charKiller);
+							}
 						}
 					}
-				} else {
-					if !global.FreeFall {
-						if scr_GetEnemyCombo() < 4 {
-							scr_EnergyPlayer(10, charKiller);
-						} else {
-							scr_EnergyPlayer(10 * scr_GetEnemyCombo() / 4, charKiller);
-						}
+				
+					scr_GivePoints(100 * scr_GetEnemyCombo());
+				
+					if instance_exists(obj_StageTrackerSpeed) {
+						global.EnemyCount++;
 					}
+				
+					if instance_exists(obj_EnemyCounter) {
+						obj_EnemyCounter.enemyCount--;
+						obj_EnemyCounter.textScale += 0.5;
+					}
+				
+					if global.FreeFall {
+						global.EnemyCountCheck++;
+					}
+				
+					instance_destroy();
+					obj_SFXManager.UndertaleDamage = true;
 				}
-				
-				scr_GivePoints(100 * scr_GetEnemyCombo());
-				
-				if instance_exists(obj_StageTrackerSpeed) {
-					global.EnemyCount++;
+			} else {
+				if !launched {
+					obj_SFXManager.playerDeath = true;
 				}
-				
-				if instance_exists(obj_EnemyCounter) {
-					obj_EnemyCounter.enemyCount--;
-					obj_EnemyCounter.textScale += 0.5;
-				}
-				
-				if global.FreeFall {
-					global.EnemyCountCheck++;
-				}
-				
-				instance_destroy();
-				obj_SFXManager.UndertaleDamage = true;
-			}
-		} else {
-			if !launched {
-				obj_SFXManager.playerDeath = true;
 			}
 		}
-	}
 	
-	if launched && !killed {
-		killed = true;
-		vel = charKiller.vel;
-		yspd = -1;
+		if launched && !killed {
+			killed = true;
+			vel = charKiller.vel;
+			yspd = -1;
+		}
 	}
 	
 	if launched {
@@ -269,11 +270,17 @@ function scr_EnemyCombo(_combo = 1, _time = 300, _size = 1.3) {
 	}
 }
 
-function scr_EnemyKillCombo() {
+function scr_LowerEnemyCombo() {
 	with(obj_EnemyComboSpeed) {
-		createBonus = true;
-		enemyCombo = 0;
-		enemyComboTimer = 0;
+		if enemyCombo <= 10 {
+			createBonus = true;
+			enemyCombo = 0;
+			enemyComboTimer = 0;
+		} else {
+			sizeChange = 1.3;
+			enemyCombo -= 10;
+			enemyComboTimer = enemyComboFrames / 2;
+		}
 	}
 }
 	

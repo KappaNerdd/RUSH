@@ -1,15 +1,14 @@
-#region //Attacking	
-	if (realJumping or backTrick or stomping or hover) {
-		attacking = true;
-	} else {
-		attacking = false;
-	}
+#region //Set Variables Based on Shit
+	attacking = (realJumping or backTrick or stomping or sliding or hover) && !playerHurt;
+	megaAttacking = (boost) && !playerHurt;
 	
-	if boost or sliding {
-		megaAttacking = true;
-	} else {
-		megaAttacking = false;
-	}
+	canAfterImage = speedBreak or stomping or (hover && abs(vel) >= max_Speed);
+	canIdle = !hover;
+	
+	canMoveLeft = !stomping && !railGrind && !stomped && !ducking && !prepare && !slow_Down && !sliding;
+	canMoveRight = !stomping && !railGrind && !stomped && !ducking && !prepare && !slow_Down && !sliding;
+	
+	canSwap = !stomping && !stomped && !playerHurt;
 #endregion
 	
 #region //Basic Speed 1	
@@ -20,12 +19,12 @@
 if can_MoveFULL {
 	#region //Movement
 		//Left Movement
-		if left_Key && !stomping && !railGrind && !stomped && !ducking && !prepare && !slow_Down && !sliding {
+		if left_Key {
 			scr_PlayerMoveLeft();
 		}
 
 		//Right Movement
-		if right_Key && !stomping && !railGrind && !ducking && !stomped && !prepare && !slow_Down && !sliding {
+		if right_Key {
 			scr_PlayerMoveRight();
 		}
 	#endregion
@@ -37,57 +36,7 @@ if can_MoveFULL {
 	#region //Sprite & Animation Handler
 		if !instance_exists(obj_CutsceneParent) {
 			#region //Ground
-				if ground && !ducking && !sliding && !hover && !stomping && !stomped && !railGrind && !railGrindCrouch && !jumping && !dJumping && !skid && !prepare && !specialIdle {
-					if abs(vel) == 0 {
-						if face_Left {
-							sprite_index = sprIdleLeft;
-							image_speed = 1;
-						} else {
-						   sprite_index = sprIdleRight;
-						   image_speed = 1;
-						}
-				   } else if abs(vel) < max_Speed {
-						if face_Left {
-							sprite_index = sprWalkLeft;
-						} else {
-							sprite_index = sprWalkRight;
-						}
-					
-						if abs(vel) < max_Speed / 6 {
-							image_speed = 0.25;
-						} else if abs(vel) >= max_Speed / 6 && abs(vel) < max_Speed / 3 {
-							image_speed = 0.5;
-						} else if abs(vel) >= max_Speed / 3 && abs(vel) < max_Speed / 1.5 {
-							image_speed = 1;
-						} else if abs(vel) >= max_Speed / 1.5 && abs(vel) < max_Speed / 1.3 {
-							image_speed = 1.25;
-						} else if abs(vel) >= max_Speed / 1.3 && abs(vel) < max_Speed {
-							image_speed = 1.5;
-						}
-					} else if abs(vel) < full_Speed {
-						if face_Left {
-							sprite_index = sprRunLeft;
-						} else {
-							sprite_index = sprRunRight;
-						}
-				   
-						if abs(vel) < 2 + max_Speed {
-							image_speed = 1.75;
-						} else {
-							image_speed = 2;
-						}
-					} else {
-						if face_Left {
-							sprite_index = sprFullSpeedRunLeft;
-							image_speed = 2.5;
-						} else {
-							sprite_index = sprFullSpeedRunRight;
-							image_speed = 2.5;
-						}
-					}
-			   
-				   mask_index = idle_Mask;
-				}
+				scr_GroundAnimationSpeed();
 			#endregion
 			
 			#region //General Animations

@@ -1,6 +1,6 @@
 function scr_SpriteDataIvyNormal() {
 	//Particles & VFX
-	trinkPart = spr_BoostEmblemIvy;
+	trinkPart = spr_EmblemIvy1st;
 	trickFinalePart = spr_IvyTrickFinalVFX;
 	
 	//Palettes

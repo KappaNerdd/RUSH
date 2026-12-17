@@ -6,7 +6,7 @@
     "path":"audiogroups/Audio_CharGeneral",
   },
   "bitDepth":1,
-  "channelFormat":0,
+  "channelFormat":1,
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,

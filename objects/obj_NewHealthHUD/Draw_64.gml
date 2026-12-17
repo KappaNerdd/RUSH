@@ -44,7 +44,7 @@ if scr_GetCamObjPosX(global.PlayerID.x) <= 235 && scr_GetCamObjPosY(global.Playe
 			_angle = 90;
 		}
 		
-		if !hurt {
+		if !hurt[0] {
 			_ranX = 0;
 			_ranY = 0;
 		}
@@ -62,65 +62,155 @@ if scr_GetCamObjPosX(global.PlayerID.x) <= 235 && scr_GetCamObjPosY(global.Playe
 #endregion
 
 #region //Life Icons
-	draw_sprite_ext(spr_HUDRushBall, 1, lifeX + iconX - 3, lifeY + iconY + 3, 1, 1, iconBallAngle, c_black, image_alpha);
-	draw_sprite_ext(spr_HUDRushBall, 0, lifeX + iconX + 3, lifeY + iconY + 3, 1, 1, iconBallAngle, c_black, image_alpha);
+	/*draw_sprite_ext(spr_HUDRushBall, 1, lifeX + iconX - 3, lifeY + iconY + 3 + 10, 1, 1, iconBallAngle, c_black, image_alpha);
+	draw_sprite_ext(spr_HUDRushBall, 0, lifeX + iconX + 3, lifeY + iconY + 3 + 10, 1, 1, iconBallAngle, c_black, image_alpha);
 	
-	draw_sprite_ext(spr_HUDRushBall, 1, lifeX + iconX, lifeY + iconY, 1, 1, iconBallAngle, c_white, image_alpha);
-	draw_sprite_ext(spr_HUDRushBall, 0, lifeX + iconX, lifeY + iconY, 1, 1, iconBallAngle, scr_AltRGB(), image_alpha);
-
-	for(var i = 1; i >= 0; i--) {
-		var _charX = lifeX + lengthdir_x(20, iconAngle + ((360 / 2)) * i);
-		var _charY = lifeY + lengthdir_y(20, iconAngle + ((360 / 2)) * i);
+	draw_sprite_ext(spr_HUDRushBall, 1, lifeX + iconX, lifeY + iconY + 10, 1, 1, iconBallAngle, c_white, image_alpha);
+	draw_sprite_ext(spr_HUDRushBall, 0, lifeX + iconX, lifeY + iconY + 10, 1, 1, iconBallAngle, scr_AltRGB(), image_alpha);
+	*/
+	
+	if global.PartnerID == noone {
+		var _charX = lifeX - 10;
+		var _charY = lifeY + 20;
 		var _charCol = c_white;
-		var _char = scr_GetCharLife(iconType);
+		var _char = scr_GetCharLife(iconType[0]);
 		var _ranX = random_range(-shaking, shaking);
 		var _ranY = random_range(-shaking, shaking);
 		
-		if !hurt {
+		if !hurt[0] {
 			_ranX = 0;
 			_ranY = 0;
-		}
-		
-		if i == 1 {
-			_char = scr_GetCharLife(iconType, "p2", global.PartnerChar);
-			_charCol = c_ltgrey;
 		}
 		
 		var _sprFull = sprite_get_number(_char);
 		
-		if iconFrames[i] < _sprFull {
-			iconFrames[i] += iconAnim;
+		if iconFrames[0] < _sprFull {
+			iconFrames[0] += iconAnim[0];
 		} else {
-			iconFrames[i] = 0;
+			iconFrames[0] = 0;
 		}
 		
-		draw_sprite_ext(_char, iconFrames[i], _charX + _ranX - 3, _charY + _ranY + 3, 1, 1, 0, c_black, image_alpha);
-		draw_sprite_ext(_char, iconFrames[i], _charX + _ranX, _charY + _ranY, 1, 1, 0, _charCol, image_alpha);
+		draw_sprite_ext(_char, iconFrames[0], _charX + _ranX - 3, _charY + _ranY + 3, hideScale[0][0], hideScale[0][0], (-1 + hideScale[0][0]) * 360, c_black, image_alpha);
+		draw_sprite_ext(_char, iconFrames[0], _charX + _ranX, _charY + _ranY, hideScale[0][0], hideScale[0][0], (-1 + hideScale[0][0]) * 360, _charCol, image_alpha);
+	} else {
+		for(var i = 1; i >= 0; i--) {
+			var _charX = lifeX + lengthdir_x(18, 22 + iconAngle + ((360 / 2)) * i);
+			var _charY = lifeY + lengthdir_y(18, 22 + iconAngle + ((360 / 2)) * i) + 20;
+			var _charCol = c_white;
+			var _char = scr_GetCharLife(iconType[0]);
+			var _ranX = random_range(-shaking, shaking);
+			var _ranY = random_range(-shaking, shaking);
+			var _scale = hideScale[i * 3][0];
+		
+			if !hurt[i] {
+				_ranX = 0;
+				_ranY = 0;
+			}
+		
+			if i == 1 {
+				var _iconTimer = 0;
+				
+				if global.PlayerID != noone && instance_exists(global.PlayerID) && !global.PartnerDead {
+					_iconTimer = global.PlayerID.swapTimer / global.PlayerID.swapFrames;
+					
+					if global.PlayerID.swapTimer <= 0 && iconSwapped {
+						iconSwapped = false;
+						iconSwapScale = 2;
+						scr_PlaySound(snd_Appear);
+					}
+					
+					iconSwapScale = lerp(iconSwapScale, 1, 0.15);
+					_scale = hideScale[i * 3][0] * iconSwapScale;
+				}
+				
+				_char = scr_GetCharLife(iconType[1], "p2", global.PartnerChar);
+				_charCol = merge_color(c_white, c_black, 0.25 + (0.75 * _iconTimer));
+			}
+		
+			var _sprFull = sprite_get_number(_char);
+		
+			if iconFrames[i] < _sprFull {
+				iconFrames[i] += iconAnim[i];
+			} else {
+				iconFrames[i] = 0;
+			}
+		
+			draw_sprite_ext(_char, iconFrames[i], _charX + _ranX - 3, _charY + _ranY + 3, _scale, _scale, (-1 + hideScale[i * 3][0]) * 360, c_black, image_alpha);
+			draw_sprite_ext(_char, iconFrames[i], _charX + _ranX, _charY + _ranY, _scale, _scale, (-1 + hideScale[i * 3][0]) * 360, _charCol, image_alpha);
+		}
 	}
 #endregion
 
 #region //Health
-	for(var h = 0; h < healthLimit; h++) {
-		var _gap = 13;
-		var _hpX = lifeX + 60 + (_gap * h);
-		var _hpY = lifeY + 25;
-		
-		draw_sprite_ext(spr_HealthInactive, 0, _hpX - 3, _hpY + 3, 1, healthScale[h], 0, c_black, image_alpha);
-	}
+	var _gap = 12;
 
-	for(var h = 0; h < healthLimit; h++) {
-		var _gap = 13;
-		var _hpX = lifeX + 60 + (_gap * h);
-		var _hpY = lifeY + 25;
-		var _ranX = random_range(-shaking, shaking);
-		var _ranY = random_range(-shaking, shaking);
+	if global.PartnerID == noone {
+		for(var h = 0; h < healthLimit[0]; h++) {
+			var _hpX = lifeX + 35 + (_gap * h);
+			var _hpY = lifeY + 25;
 		
-		if !hurt {
-			_ranX = 0;
-			_ranY = 0;
+			draw_sprite_ext(inactive, image_index, _hpX - 3, _hpY + 3, 1, healthScale[h][0] * hideScale[h][0], 0, c_black, image_alpha);
 		}
 		
-		draw_sprite_ext(spr_HealthInactive, 0, _hpX, _hpY, 1, healthScale[h], 0, merge_colour(scr_AltRGB(), c_grey, 0.5), image_alpha);
-		draw_sprite_ext(sprite_index, image_index, _hpX + _ranX, _hpY + _ranY, 1, healthScale[h] * otherScale[h], 0, merge_color(scr_AltRGB(), c_red, lowHealthThing), image_alpha);
+		for(var h = 0; h < healthLimit[0]; h++) {
+			var _hpX = lifeX + 35 + (_gap * h);
+			var _hpY = lifeY + 25;
+			var _ranX = random_range(-shaking, shaking);
+			var _ranY = random_range(-shaking, shaking);
+			var _hpAltCol = scr_AltRGB();
+		
+			if !hurt[0] {
+				_ranX = 0;
+				_ranY = 0;
+			}
+		
+			draw_sprite_ext(inactive, image_index, _hpX, _hpY, 1, healthScale[h][0] * hideScale[h][0], 0, merge_colour(_hpAltCol, c_grey, 0.5), image_alpha);
+			draw_sprite_ext(sprite_index, image_index, _hpX + _ranX, _hpY + _ranY, 1, healthScale[h][0] * otherScale[h][0] * hideScale[h][0], 0, merge_color(_hpAltCol, c_red, lowHealthThing[0]), image_alpha);
+			draw_sprite_ext(outline, image_index, _hpX + _ranX, _hpY + _ranY, 1, healthScale[h][0] * hideScale[h][0], 0, c_white, image_alpha);
+		}
+	} else {
+		for(var l = 1; l >= 0; l--) {
+			var _fullX = lengthdir_x(6, 45 + iconAngle + ((360 / 2) * l));
+			var _fullY = lengthdir_y(6, 45 + iconAngle + ((360 / 2) * l));
+		
+			for(var h = 0; h < healthLimit[0]; h++) {
+				var _hpX = _fullX + lifeX + 60 + (_gap * h);
+				var _hpY = _fullY + lifeY + 25;
+		
+				draw_sprite_ext(inactive, image_index, _hpX - 3, _hpY + 3, 1, healthScale[h][0] * hideScale[h][0], 0, c_black, image_alpha);
+			}
+		}
+	
+		for(var l = 1; l >= 0; l--) {
+			var _fullX = lengthdir_x(6, 45 + iconAngle + ((360 / 2) * l));
+			var _fullY = lengthdir_y(6, 45 + iconAngle + ((360 / 2) * l));
+		
+			for(var h = 0; h < healthLimit[l]; h++) {
+				var _hpX = _fullX + lifeX + 60 + (_gap * h);
+				var _hpY = _fullY + lifeY + 25;
+				var _ranX = random_range(-shaking, shaking);
+				var _ranY = random_range(-shaking, shaking);
+				var _hpCol = "player";
+			
+				if l == 1 {
+					_hpCol = "p2";
+				}
+			
+				var _hpAltCol = scr_AltRGB(_hpCol);
+			
+				if l == 1 && global.Player2Con == 13 {
+					_hpAltCol = merge_color(scr_AltRGB(_hpCol), c_black, 0.5); //D-K! DONKEY KONG!!! (I original used the c_dkgrey color, but I changed it and now this joke doesn't work anymore.)
+				}
+		
+				if !hurt[l] {
+					_ranX = 0;
+					_ranY = 0;
+				}
+		
+				draw_sprite_ext(inactive, image_index, _hpX, _hpY, 1, healthScale[h][l] * hideScale[h][l], 0, merge_colour(_hpAltCol, c_grey, 0.5), image_alpha);
+				draw_sprite_ext(sprite_index, image_index, _hpX + _ranX, _hpY + _ranY, 1, healthScale[h][l] * otherScale[h][l] * hideScale[h][l], 0, merge_color(_hpAltCol, c_red, lowHealthThing[l]), image_alpha);
+				draw_sprite_ext(outline, image_index, _hpX + _ranX, _hpY + _ranY, 1, healthScale[h][l] * hideScale[h][l], 0, c_white, image_alpha);
+			}
+		}
 	}
 #endregion

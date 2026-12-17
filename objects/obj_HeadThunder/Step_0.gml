@@ -1,8 +1,6 @@
-sprite_index = thunderSpr;
-
 if thunderComplete {
 	if image_alpha > 0 {
-		image_alpha -= 0.01;
+		image_alpha -= 0.005;
 	} else {
 		instance_destroy();
 	}

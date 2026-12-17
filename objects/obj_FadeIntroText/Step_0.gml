@@ -37,14 +37,13 @@ if !changeText {
 				with(instance_create_depth(384, -64, depth, obj_FallinChar)) {
 					xspd = -3;
 					charAngle = 180;
-					sprite_index = spr_LuciferCDTwirlHead;
+					sprite_index = spr_LuciferCDTwirlIntro;
 					image_speed = -1;
 					image_index = 1;
 					obj_SFXManager.breakBlaze = true;
 					dir = -1;
 					createName = false;
 				}
-				
 			}
 			
 			if lowTaperFade {
